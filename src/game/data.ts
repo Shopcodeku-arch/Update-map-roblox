@@ -67,6 +67,7 @@ export interface WeaponDef {
   range: number;
   icon: string;
   color: string;
+  desc: string;
 }
 
 export interface TitleDef {
@@ -219,14 +220,14 @@ export const SKILLS: SkillDef[] = [
 export const SKILL_BY_ID: Record<string, SkillDef> = Object.fromEntries(SKILLS.map((s) => [s.id, s]));
 
 export const WEAPONS: WeaponDef[] = [
-  { n: 1, id: 'tinju', name: 'Tangan Kosong', price: 0, style: 'fist', dmg: 1, spd: 1, range: 0, icon: '✊', color: '#ffdcb4' },
-  { n: 2, id: 'sarung_emas', name: 'Sarung Tinju Emas', price: 600, style: 'fist', dmg: 1.15, spd: 1.05, range: 0.5, icon: '🥊', color: '#ffcd3c' },
-  { n: 3, id: 'pedang_besi', name: 'Pedang Besi', price: 400, style: 'blade', dmg: 1.1, spd: 1, range: 1.5, icon: '🗡', color: '#d2d7e6' },
-  { n: 4, id: 'katana_neon', name: 'Katana Neon', price: 900, style: 'blade', dmg: 1.15, spd: 1.15, range: 2, icon: '⚔', color: '#5ae6ff' },
-  { n: 5, id: 'tongkat_sihir', name: 'Tongkat Sihir', price: 700, style: 'blade', dmg: 1.05, spd: 1.05, range: 2.5, icon: '🪄', color: '#be78ff' },
-  { n: 6, id: 'kapak_viking', name: 'Kapak Viking', price: 800, style: 'heavy', dmg: 1.25, spd: 0.85, range: 1.5, icon: '🪓', color: '#be8c5a' },
-  { n: 7, id: 'palu_raksasa', name: 'Palu Raksasa', price: 1000, style: 'heavy', dmg: 1.35, spd: 0.8, range: 1.5, icon: '🔨', color: '#ff785a' },
-  { n: 8, id: 'sabit_bulan', name: 'Sabit Bulan', price: 1200, style: 'blade', dmg: 1.15, spd: 0.95, range: 3, icon: '🌙', color: '#dcc8ff' },
+  { n: 1, id: 'tinju', name: 'Tangan Kosong', price: 0, style: 'fist', dmg: 1, spd: 1, range: 0, icon: '✊', color: '#ffdcb4', desc: 'Kombo jab, cross, hook berputar, dan hantaman ganda.' },
+  { n: 2, id: 'sarung_emas', name: 'Sarung Tinju Emas', price: 600, style: 'fist', dmg: 1.15, spd: 1.05, range: 0.5, icon: '🥊', color: '#ffcd3c', desc: 'Tinju petinju juara: hook cepat, uppercut, rentetan cepat, dan pukulan meteor.' },
+  { n: 3, id: 'pedang_besi', name: 'Pedang Besi', price: 400, style: 'blade', dmg: 1.1, spd: 1, range: 1.5, icon: '🗡', color: '#d2d7e6', desc: 'Tebasan diagonal ksatria, tusukan lurus, dan putaran tebasan 360°.' },
+  { n: 4, id: 'katana_neon', name: 'Katana Neon', price: 900, style: 'blade', dmg: 1.15, spd: 1.15, range: 2, icon: '⚔', color: '#5ae6ff', desc: 'Gaya iaido super cepat, tebasan silang X-slash, dan kilatan sabit neon.' },
+  { n: 5, id: 'tongkat_sihir', name: 'Tongkat Sihir', price: 700, style: 'blade', dmg: 1.05, spd: 1.05, range: 2.5, icon: '🪄', color: '#be78ff', desc: 'Ayunan sihir, putaran tongkat mistik, tembakan kristal, dan hentakan nova.' },
+  { n: 6, id: 'kapak_viking', name: 'Kapak Viking', price: 800, style: 'heavy', dmg: 1.25, spd: 0.85, range: 1.5, icon: '🪓', color: '#be8c5a', desc: 'Tebasan kapak brutal, sayatan ke atas, dan lompatan eksekusi berat.' },
+  { n: 7, id: 'palu_raksasa', name: 'Palu Raksasa', price: 1000, style: 'heavy', dmg: 1.35, spd: 0.8, range: 1.5, icon: '🔨', color: '#ff785a', desc: 'Ayunan raksasa, pusaran palu 360°, dan hantaman gempa bumi.' },
+  { n: 8, id: 'sabit_bulan', name: 'Sabit Bulan', price: 1200, style: 'blade', dmg: 1.15, spd: 0.95, range: 3, icon: '🌙', color: '#dcc8ff', desc: 'Ayunan sabit sabit bulan, tarikan sabit, putaran helikopter, dan guillotine.' },
 ];
 
 export const WEAPON_BY_ID: Record<string, WeaponDef> = Object.fromEntries(WEAPONS.map((w) => [w.id, w]));

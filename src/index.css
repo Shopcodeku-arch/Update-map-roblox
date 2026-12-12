@@ -9,59 +9,61 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #0b0e14;
+    color: #f1f5f9;
   }
 }
 
-.font-comic {
-  font-family: 'Luckiest Guy', 'Fredoka', cursive, sans-serif;
-  letter-spacing: 0.03em;
+.font-display {
+  font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .text-outline {
   text-shadow:
-    -2px -2px 0 #141222,
-     2px -2px 0 #141222,
-    -2px  2px 0 #141222,
-     2px  2px 0 #141222,
-     0px  3px 0 #141222;
+    0 2px 10px rgba(0, 0, 0, 0.85),
+    0 1px 2px rgba(0, 0, 0, 0.95);
 }
 
 .text-outline-sm {
-  text-shadow:
-    -1.5px -1.5px 0 #141222,
-     1.5px -1.5px 0 #141222,
-    -1.5px  1.5px 0 #141222,
-     1.5px  1.5px 0 #141222;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
-.comic-border {
-  border: 3px solid #141222;
-  box-shadow: 0 4px 0 #141222;
+.hud-panel {
+  background: rgba(13, 17, 26, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
 }
 
-.comic-border-sm {
-  border: 2.5px solid #141222;
-  box-shadow: 0 3px 0 #141222;
+.modal-panel {
+  background: #10141f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
 }
 
 @keyframes popIn {
   0% {
-    transform: scale(0.45) rotate(-6deg);
+    transform: scale(0.65) translateY(8px);
     opacity: 0;
   }
-  55% {
-    transform: scale(1.14) rotate(2deg);
+  65% {
+    transform: scale(1.06) translateY(-2px);
     opacity: 1;
   }
   100% {
-    transform: scale(1) rotate(0deg);
+    transform: scale(1) translateY(0);
     opacity: 1;
   }
 }
 
 .animate-pop {
-  animation: popIn 0.28s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes cutinSlide {
@@ -85,4 +87,20 @@
 
 .animate-cutin {
   animation: cutinSlide 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom sleek scrollbar for modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
 }

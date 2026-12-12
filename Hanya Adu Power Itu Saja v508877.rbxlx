@@ -74,6 +74,48 @@ C.M1 = {
 		{dur = 0.85, hit = 0.38, dmg = 18, range = 8.5, stun = 0.9, kb = 60, up = 35}}},
 }
 
+-- Konfigurasi M1 khusus per senjata (animasi &amp; ritme unik tiap senjata)
+C.M1_WEAPONS = {
+	tinju = C.M1.fist,
+	sarung_emas = {cd = 0.20, reset = 0.9, steps = {
+		{dur = 0.23, hit = 0.075, dmg = 5, range = 6.5, stun = 0.28, kb = 9},
+		{dur = 0.25, hit = 0.085, dmg = 6, range = 6.6, stun = 0.32, kb = 11},
+		{dur = 0.34, hit = 0.12, dmg = 7, range = 7.0, stun = 0.42, kb = 18},
+		{dur = 0.64, hit = 0.23, dmg = 13, range = 7.2, stun = 0.75, kb = 52, up = 36}}},
+	pedang_besi = {cd = 0.27, reset = 0.98, steps = {
+		{dur = 0.34, hit = 0.13, dmg = 6, range = 7.5, stun = 0.35, kb = 14},
+		{dur = 0.34, hit = 0.13, dmg = 6, range = 7.5, stun = 0.35, kb = 14},
+		{dur = 0.42, hit = 0.16, dmg = 8, range = 8.5, stun = 0.45, kb = 24},
+		{dur = 0.64, hit = 0.26, dmg = 14, range = 8.2, stun = 0.75, kb = 48, up = 24}}},
+	katana_neon = {cd = 0.23, reset = 0.92, steps = {
+		{dur = 0.28, hit = 0.10, dmg = 6, range = 7.6, stun = 0.32, kb = 12},
+		{dur = 0.29, hit = 0.11, dmg = 7, range = 7.6, stun = 0.35, kb = 14},
+		{dur = 0.46, hit = 0.19, dmg = 8, range = 8.2, stun = 0.45, kb = 20},
+		{dur = 0.58, hit = 0.23, dmg = 13, range = 9.0, stun = 0.70, kb = 50, up = 22}}},
+	tongkat_sihir = {cd = 0.26, reset = 0.95, steps = {
+		{dur = 0.30, hit = 0.11, dmg = 5, range = 8.2, stun = 0.32, kb = 14},
+		{dur = 0.33, hit = 0.13, dmg = 6, range = 8.2, stun = 0.35, kb = 16},
+		{dur = 0.46, hit = 0.19, dmg = 8, range = 8.5, stun = 0.45, kb = 22},
+		{dur = 0.62, hit = 0.25, dmg = 13, range = 9.2, stun = 0.72, kb = 46, up = 28}}},
+	kapak_viking = {cd = 0.38, reset = 1.08, steps = {
+		{dur = 0.46, hit = 0.18, dmg = 10, range = 7.6, stun = 0.42, kb = 22},
+		{dur = 0.50, hit = 0.20, dmg = 11, range = 8.2, stun = 0.48, kb = 26},
+		{dur = 0.80, hit = 0.35, dmg = 18, range = 8.6, stun = 0.88, kb = 58, up = 36}}},
+	palu_raksasa = {cd = 0.42, reset = 1.12, steps = {
+		{dur = 0.52, hit = 0.21, dmg = 10, range = 7.5, stun = 0.45, kb = 26},
+		{dur = 0.52, hit = 0.21, dmg = 10, range = 7.5, stun = 0.45, kb = 24},
+		{dur = 0.88, hit = 0.39, dmg = 19, range = 8.8, stun = 0.95, kb = 64, up = 40}}},
+	sabit_bulan = {cd = 0.27, reset = 0.98, steps = {
+		{dur = 0.34, hit = 0.13, dmg = 6, range = 8.2, stun = 0.35, kb = 15},
+		{dur = 0.34, hit = 0.13, dmg = 7, range = 8.2, stun = 0.36, kb = 16},
+		{dur = 0.50, hit = 0.21, dmg = 9, range = 8.6, stun = 0.46, kb = 22},
+		{dur = 0.66, hit = 0.27, dmg = 14, range = 9.0, stun = 0.75, kb = 50, up = 26}}},
+}
+function C.m1Config(w)
+	if w and C.M1_WEAPONS[w.id] then return C.M1_WEAPONS[w.id] end
+	return (w and C.M1[w.style]) or C.M1.fist
+end
+
 -- Jurus. Waktu (detik) harus sama dengan timeline animasi client.
 C.MOVES = {
 	m1 = {cd = 0.28, reset = 0.9, steps = {
@@ -453,7 +495,7 @@ function B.text(part, face, text, color, strokeColor, bg)
 	if bg then t.BackgroundColor3 = bg end
 	t.Text = text
 	t.TextScaled = true
-	t.Font = Enum.Font.FredokaOne
+	t.Font = Enum.Font.GothamBold
 	t.TextColor3 = color
 	t.TextStrokeColor3 = strokeColor or B.INK
 	t.TextStrokeTransparency = 0
@@ -477,7 +519,7 @@ function B.label(parent, size, pos, text, color, font)
 	t.Position = pos
 	t.Text = text
 	t.TextScaled = true
-	t.Font = font or Enum.Font.FredokaOne
+	t.Font = font or Enum.Font.GothamBold
 	t.TextColor3 = color or Color3.new(1, 1, 1)
 	t.TextStrokeColor3 = B.INK
 	t.TextStrokeTransparency = 0
@@ -567,9 +609,9 @@ do
 		B.part(sm, Vector3.new(42.5, 15.5, 1.2), signCF, Color3.fromRGB(60, 45, 90), {ink = true, name = "Bingkai"})
 		local board = B.part(sm, Vector3.new(40, 13, 1.5), signCF, Color3.fromRGB(255, 214, 60), {ink = true, inkw = 0.15, name = "Papan"})
 		local bl = B.text(board, Enum.NormalId.Front, "HANYA ADU POWER,\nITU SAJA", Color3.fromRGB(255, 255, 255), B.INK)
-		bl.Font = Enum.Font.LuckiestGuy
+		bl.Font = Enum.Font.GothamBlack
 		local back = B.text(board, Enum.NormalId.Back, "HANYA ADU POWER,\nITU SAJA", Color3.fromRGB(255, 255, 255), B.INK)
-		back.Font = Enum.Font.LuckiestGuy
+		back.Font = Enum.Font.GothamBlack
 		local saved = {}
 		for _, p in ipairs(sm:GetDescendants()) do
 			if p:IsA("BasePart") then
@@ -607,8 +649,8 @@ do
 		end
 		local top = B.part(m, Vector3.new(26, 5, 1.6), CFrame.new(pos + Vector3.new(0, 15, 0)) * face.Rotation, Color3.fromRGB(255, 255, 255), {ink = true, inkw = 0.1})
 		local tl = B.text(top, Enum.NormalId.Front, mode.name, mode.color, B.INK)
-		tl.Font = Enum.Font.LuckiestGuy
-		B.text(top, Enum.NormalId.Back, mode.name, mode.color, B.INK).Font = Enum.Font.LuckiestGuy
+		tl.Font = Enum.Font.GothamBlack
+		B.text(top, Enum.NormalId.Back, mode.name, mode.color, B.INK).Font = Enum.Font.GothamBlack
 		local bb = B.billboard(pad, UDim2.fromScale(14, 5), Vector3.new(0, 9, 0), 140)
 		local l1 = B.label(bb, UDim2.fromScale(1, 0.55), UDim2.fromScale(0, 0), "0/" .. mode.min, Color3.new(1, 1, 1))
 		local l2 = B.label(bb, UDim2.fromScale(1, 0.4), UDim2.fromScale(0, 0.58), "Berdiri di sini!", Color3.fromRGB(255, 240, 150))
@@ -622,8 +664,8 @@ do
 	local dz = C0 + Vector3.new(0, 0, 46)
 	B.disc(root, 17, 0.5, dz + Vector3.new(0, 0.25, 0), Color3.fromRGB(255, 226, 160), {name = "AreaLatihan", mat = Enum.Material.Sandstone})
 	local tsign = B.part(root, Vector3.new(16, 4, 1), CFrame.new(dz + Vector3.new(0, 8, 14)) * CFrame.Angles(0, math.pi, 0), Color3.fromRGB(120, 210, 255), {ink = true})
-	B.text(tsign, Enum.NormalId.Front, "AREA LATIHAN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
-	B.text(tsign, Enum.NormalId.Back, "AREA LATIHAN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
+	B.text(tsign, Enum.NormalId.Front, "AREA LATIHAN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
+	B.text(tsign, Enum.NormalId.Back, "AREA LATIHAN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
 	B.part(root, Vector3.new(1.2, 8, 1.2), CFrame.new(dz + Vector3.new(-6, 4, 14)), Color3.fromRGB(150, 95, 55), {ink = true})
 	B.part(root, Vector3.new(1.2, 8, 1.2), CFrame.new(dz + Vector3.new(6, 4, 14)), Color3.fromRGB(150, 95, 55), {ink = true})
 	local dfold = Instance.new("Folder"); dfold.Name = "Dummies"; dfold.Parent = root
@@ -688,7 +730,7 @@ do
 		local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 		sg.PixelsPerStud = 32; sg.LightInfluence = 0; sg.Parent = board
 		local title = B.label(sg, UDim2.fromScale(1, 0.12), UDim2.fromScale(0, 0.02), "🏆 PERINGKAT #4 - #20", Color3.fromRGB(255, 220, 60))
-		title.Font = Enum.Font.LuckiestGuy
+		title.Font = Enum.Font.GothamBlack
 		B.label(sg, UDim2.fromScale(0.94, 0.06), UDim2.fromScale(0.03, 0.14), "Klik papan ini atau tombol PERINGKAT • Geser ke bawah", Color3.fromRGB(200, 210, 255), Enum.Font.GothamBold)
 		local scroll = Instance.new("ScrollingFrame")
 		scroll.Size = UDim2.fromScale(0.92, 0.74); scroll.Position = UDim2.fromScale(0.04, 0.22)
@@ -702,7 +744,7 @@ do
 			row.BackgroundColor3 = Color3.fromRGB(66, 56, 108); row.BackgroundTransparency = 0.2; row.Parent = scroll
 			local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0.28, 0); cr.Parent = row
 			local rk = B.label(row, UDim2.fromScale(0.14, 0.9), UDim2.fromScale(0.01, 0.05), "#" .. i, Color3.fromRGB(255, 220, 120))
-			local nm = B.label(row, UDim2.fromScale(0.6, 0.84), UDim2.fromScale(0.16, 0.08), "-", Color3.new(1, 1, 1), Enum.Font.FredokaOne)
+			local nm = B.label(row, UDim2.fromScale(0.6, 0.84), UDim2.fromScale(0.16, 0.08), "-", Color3.new(1, 1, 1), Enum.Font.GothamBold)
 			nm.TextXAlignment = Enum.TextXAlignment.Left
 			local wn = B.label(row, UDim2.fromScale(0.22, 0.9), UDim2.fromScale(0.76, 0.05), "", Color3.fromRGB(255, 240, 150))
 			LOBBY.boardRows[i] = {name = nm, wins = wn, rank = rk}
@@ -714,8 +756,8 @@ do
 			local pm = Instance.new("Model"); pm.Name = setName; pm.Parent = m
 			local pBase = look * CFrame.new(sideOffsetX, 0, 2.5)
 			local header = B.part(pm, Vector3.new(12, 2.2, 0.7), pBase * CFrame.new(0, 16.5, -1.5), accentCol, {ink = true})
-			B.text(header, Enum.NormalId.Front, titleText, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
-			B.text(header, Enum.NormalId.Back, titleText, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
+			B.text(header, Enum.NormalId.Front, titleText, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
+			B.text(header, Enum.NormalId.Back, titleText, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
 			local specs = {
 				{rank = 1, x = 0, h = 5.4, col = Color3.fromRGB(255, 205, 55)},
 				{rank = 2, x = -4.2, h = 3.6, col = Color3.fromRGB(210, 220, 238)},
@@ -724,12 +766,12 @@ do
 			local slots = {}
 			for _, sp in ipairs(specs) do
 				local blk = B.part(pm, Vector3.new(4, sp.h, 4), pBase * CFrame.new(sp.x, sp.h * 0.5, 0), sp.col, {ink = true, name = "Podium" .. sp.rank})
-				B.text(blk, Enum.NormalId.Front, "#" .. sp.rank, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
+				B.text(blk, Enum.NormalId.Front, "#" .. sp.rank, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
 				local topCF = pBase * CFrame.new(sp.x, sp.h, 0)
 				local infoPart = B.part(pm, Vector3.new(0.4, 0.4, 0.4), topCF * CFrame.new(0, 6.4, 0), Color3.new(1, 1, 1), {trans = 1, collide = false, shadow = false})
 				local bg = Instance.new("BillboardGui"); bg.Size = UDim2.fromScale(5.2, 1.5); bg.AlwaysOnTop = false; bg.MaxDistance = 75; bg.LightInfluence = 0; bg.Parent = infoPart
-				local nmL = B.label(bg, UDim2.fromScale(1, 0.55), UDim2.fromScale(0, 0), "Kosong", Color3.new(1, 1, 1), Enum.Font.LuckiestGuy)
-				local valL = B.label(bg, UDim2.fromScale(1, 0.45), UDim2.fromScale(0, 0.55), "-", Color3.fromRGB(255, 235, 130), Enum.Font.FredokaOne)
+				local nmL = B.label(bg, UDim2.fromScale(1, 0.55), UDim2.fromScale(0, 0), "Kosong", Color3.new(1, 1, 1), Enum.Font.GothamBlack)
+				local valL = B.label(bg, UDim2.fromScale(1, 0.45), UDim2.fromScale(0, 0.55), "-", Color3.fromRGB(255, 235, 130), Enum.Font.GothamBold)
 				slots[sp.rank] = {topCF = topCF, name = nmL, val = valL, model = pm, avatar = nil, uid = nil}
 			end
 			return pm, slots, pBase
@@ -743,7 +785,7 @@ do
 		-- Pad Donasi Koin di depan Podium Top Donate
 		local dPad = B.part(donModel, Vector3.new(6, 0.6, 4.2), donBase * CFrame.new(0, 0.3, 4.6), Color3.fromRGB(80, 215, 255), {ink = true, name = "TombolDonasi", mat = Enum.Material.Neon})
 		local dLblPart = B.part(donModel, Vector3.new(5.6, 1.5, 0.4), donBase * CFrame.new(0, 1.4, 4.6), Color3.fromRGB(40, 120, 220), {ink = true, collide = false})
-		B.text(dLblPart, Enum.NormalId.Front, "💎 DONASI KOIN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
+		B.text(dLblPart, Enum.NormalId.Front, "💎 DONASI KOIN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
 		local dpp = Instance.new("ProximityPrompt")
 		dpp.ActionText = "Donasi Koin"; dpp.ObjectText = "Papan Top Donate"; dpp.HoldDuration = 0
 		dpp.MaxActivationDistance = 12; dpp.RequiresLineOfSight = false; dpp.KeyboardKeyCode = Enum.KeyCode.G
@@ -763,8 +805,8 @@ do
 			B.part(sm, Vector3.new(2.1, 0.8, 7), slook * CFrame.new(-6.3 + i * 2.1, 12.2, -0.5) * CFrame.Angles(math.rad(-12), 0, 0), i % 2 == 0 and Color3.fromRGB(255, 80, 120) or Color3.fromRGB(255, 255, 255), {ink = true, inkw = 0.04})
 		end
 		local ssign = B.part(sm, Vector3.new(12, 3, 0.6), slook * CFrame.new(0, 14.6, 1.5), Color3.fromRGB(255, 214, 60), {ink = true})
-		B.text(ssign, Enum.NormalId.Front, "🛒 TOKO POWER", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
-		B.text(ssign, Enum.NormalId.Back, "🛒 TOKO POWER", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
+		B.text(ssign, Enum.NormalId.Front, "🛒 TOKO POWER", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
+		B.text(ssign, Enum.NormalId.Back, "🛒 TOKO POWER", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
 		for i = 1, 4 do
 			local col = Color3.fromHSV(i / 5, 0.6, 1)
 			B.ball(sm, 1.4, (slook * CFrame.new(-4.5 + i * 1.8, 4.6, -1)).Position, col, {mat = Enum.Material.Neon})
@@ -830,8 +872,8 @@ do
 			B.ball(gm, 1.4, (glook * CFrame.new(s2 * 4.8, 9.2, 1.5)).Position, Color3.fromRGB(255, 80, 180), {mat = Enum.Material.Neon})
 		end
 		local gsign = B.part(gm, Vector3.new(10.5, 2.4, 0.6), glook * CFrame.new(0, 10.2, 1.5), Color3.fromRGB(170, 70, 255), {ink = true})
-		B.text(gsign, Enum.NormalId.Front, "🎲 GACHA AURA • 500 KOIN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
-		B.text(gsign, Enum.NormalId.Back, "🎲 GACHA AURA • 500 KOIN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.LuckiestGuy
+		B.text(gsign, Enum.NormalId.Front, "🎲 GACHA AURA • 500 KOIN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
+		B.text(gsign, Enum.NormalId.Back, "🎲 GACHA AURA • 500 KOIN", Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
 		local gpp = Instance.new("ProximityPrompt")
 		gpp.ActionText = "Gacha Aura (500 Koin)"; gpp.ObjectText = "Peti Aura Kosmik"; gpp.HoldDuration = 0
 		gpp.MaxActivationDistance = 14; gpp.RequiresLineOfSight = false; gpp.KeyboardKeyCode = Enum.KeyCode.G
@@ -2779,7 +2821,7 @@ ActionRE.OnServerEvent:Connect(function(plr, action, data)
 	if action == "m1" then
 		local prof = DATA.profiles[plr]
 		local w = S.WEAPON_BY_ID[prof and prof.loadout.weapon or "tinju"] or S.WEAPONS[1]
-		local cfg = C.M1[w.style] or C.M1.fist
+		local cfg = C.m1Config(w)
 		if (d.cd.m1 or 0) &gt; t then return end
 		if t - d.lastM1 &gt; cfg.reset then d.m1Step = 0 end
 		local nSteps = #cfg.steps
@@ -2874,22 +2916,21 @@ ShopRF.OnServerInvoke = function(plr, op, kind, id, slot)
 		end
 		local isNew = not d.owned.auras[won.id]
 		d.owned.auras[won.id] = true
-		if d.loadout.aura == "" or won.rarity == "Mythic" or won.rarity == "Legendary" then
-			d.loadout.aura = won.id
-		end
 		DATA.sync(plr)
 		task.spawn(DATA.save, plr)
 		UIRE:FireAllClients("toast", {text = "🎲 " .. plr.DisplayName .. " mendapat " .. won.name .. " (" .. won.rarity .. ")!", color = S.RARITY_COLORS[won.rarity]})
-		return true, (isNew and "BARU! " or "Dapat ") .. won.name .. " (" .. won.rarity .. ")", snapshot(plr), {auraId = won.id, isNew = isNew}
+		return true, (isNew and "BARU! " or "Dapat ") .. won.name .. " (" .. won.rarity .. ") • Masuk ke Inventori!", snapshot(plr), {auraId = won.id, isNew = isNew}
 	elseif op == "equip_aura" then
 		if id == "" then
 			d.loadout.aura = ""
 			DATA.sync(plr)
+			task.spawn(DATA.save, plr)
 			return true, "Aura dilepas", snapshot(plr)
 		end
 		if not (S.AURA_BY_ID[id] and d.owned.auras[id]) then return false, "Aura belum dimiliki", snapshot(plr) end
 		d.loadout.aura = id
 		DATA.sync(plr)
+		task.spawn(DATA.save, plr)
 		return true, "Aura terpasang!", snapshot(plr)
 	elseif op == "donate" then
 		local amt = math.floor(tonumber(id) or 0)
@@ -2915,7 +2956,7 @@ ShopRF.OnServerInvoke = function(plr, op, kind, id, slot)
 		d.owned[cat][id] = true
 		DATA.sync(plr)
 		task.spawn(DATA.save, plr)
-		return true, "Berhasil dibeli!", snapshot(plr)
+		return true, "Berhasil dibeli! Masuk ke Inventori 🎒", snapshot(plr)
 	elseif op == "equip" then
 		if not d.owned[cat][id] then return false, "Belum dimiliki", snapshot(plr) end
 		if kind == "skill" then
@@ -2935,6 +2976,7 @@ ShopRF.OnServerInvoke = function(plr, op, kind, id, slot)
 			d.loadout.title = id
 		end
 		DATA.sync(plr)
+		task.spawn(DATA.save, plr)
 		return true, "Terpasang!", snapshot(plr)
 	end
 	return false, "?", snapshot(plr)
@@ -3681,25 +3723,50 @@ local function P(base, o)
 	return t
 end
 A.P = P
--- KUDA-KUDA SIGMA (dipakai idle tarung &amp; awal/akhir setiap serangan supaya mulus &amp; realistis)
+-- KUDA-KUDA &amp; ANIMASI KHUSUS TIAP SENJATA (idle tarung + kombo unik per senjata)
 A.GUARD = {
-	-- petinju MMA / peek-a-boo: bahu seimbang, siku lindungi dagu, langkah mantap
 	fist = {lean = 0.14, yaw = -0.38, tw = -0.14, hy = 0.40, head = 0.10, roll = -0.02,
 		rF = 1.18, rO = -0.16, rY = 0.18, rE = 1.95, lF = 1.38, lO = -0.16, lY = 0.18, lE = 1.65,
 		rLeg = -0.32, lLeg = 0.40, rLegO = 0.10, lLegO = 0.10, rK = 0.56, lK = 0.42, drop = 0.28},
-	-- pedang / sabit: kuda-kuda ronin elegan, senjata miring siap tebas tanpa menembus badan
 	blade = {lean = 0.16, yaw = -0.42, tw = 0.10, hy = 0.44, head = 0.06, roll = 0,
 		rF = 0.78, rO = 0.18, rY = -0.24, rE = 0.85, lF = 0.92, lO = -0.18, lY = 0.20, lE = 1.15,
 		rLeg = -0.38, lLeg = 0.48, rLegO = 0.12, lLegO = 0.12, rK = 0.66, lK = 0.48, drop = 0.38},
-	-- senjata berat: palu / kapak bertumpu gagah di bahu kanan, tangan kiri siaga di depan
 	heavy = {lean = 0.08, yaw = -0.20, tw = 0.06, hy = 0.20, head = 0.04, roll = 0.02,
 		rF = 1.72, rO = 0.18, rY = -0.12, rE = 1.65, lF = 0.38, lO = 0.18, lY = 0.10, lE = 0.72,
 		rLeg = -0.24, lLeg = 0.30, rLegO = 0.14, lLegO = 0.14, rK = 0.42, lK = 0.38, drop = 0.24},
 }
+A.WEAPON_GUARD = {
+	tinju = A.GUARD.fist,
+	sarung_emas = {lean = 0.18, yaw = -0.48, tw = -0.18, hy = 0.48, head = 0.12, roll = -0.04,
+		rF = 1.32, rO = -0.22, rY = 0.24, rE = 1.85, lF = 1.52, lO = -0.12, lY = 0.22, lE = 1.48,
+		rLeg = -0.36, lLeg = 0.46, rLegO = 0.14, lLegO = 0.14, rK = 0.62, lK = 0.46, drop = 0.34},
+	pedang_besi = {lean = 0.12, yaw = -0.32, tw = 0.12, hy = 0.32, head = 0.04, roll = 0,
+		rF = 1.05, rO = 0.16, rY = -0.32, rE = 0.92, lF = 0.95, lO = -0.28, lY = 0.34, lE = 1.28,
+		rLeg = -0.34, lLeg = 0.42, rLegO = 0.14, lLegO = 0.14, rK = 0.54, lK = 0.42, drop = 0.30},
+	katana_neon = {lean = 0.26, yaw = -0.56, tw = -0.16, hy = 0.58, head = 0.12, roll = -0.03,
+		rF = 0.24, rO = 0.36, rY = -0.42, rE = 0.72, lF = 0.72, lO = -0.28, lY = 0.26, lE = 1.45,
+		rLeg = -0.48, lLeg = 0.58, rLegO = 0.14, lLegO = 0.14, rK = 0.82, lK = 0.62, drop = 0.52},
+	tongkat_sihir = {lean = 0.04, yaw = -0.26, tw = 0.08, hy = 0.26, head = -0.02, roll = 0.02,
+		rF = 0.96, rO = 0.28, rY = 0.15, rE = 0.82, lF = 1.18, lO = 0.22, lY = -0.22, lE = 1.25,
+		rLeg = -0.24, lLeg = 0.30, rLegO = 0.10, lLegO = 0.10, rK = 0.36, lK = 0.28, drop = 0.18},
+	kapak_viking = {lean = 0.22, yaw = -0.38, tw = 0.14, hy = 0.38, head = 0.10, roll = 0.04,
+		rF = 0.58, rO = 0.56, rY = -0.35, rE = 0.78, lF = 0.68, lO = 0.35, lY = 0.18, lE = 1.12,
+		rLeg = -0.42, lLeg = 0.50, rLegO = 0.18, lLegO = 0.18, rK = 0.68, lK = 0.56, drop = 0.44},
+	palu_raksasa = A.GUARD.heavy,
+	sabit_bulan = {lean = 0.18, yaw = 0.36, tw = 0.18, hy = -0.36, head = 0.08, roll = -0.05,
+		rF = -0.32, rO = 0.48, rY = -0.38, rE = 0.88, lF = 0.88, lO = 0.12, lY = 0.16, lE = 1.22,
+		rLeg = -0.36, lLeg = 0.44, rLegO = 0.14, lLegO = 0.14, rK = 0.58, lK = 0.44, drop = 0.34},
+}
 local GF, GB, GH = A.GUARD.fist, A.GUARD.blade, A.GUARD.heavy
+local GS = A.WEAPON_GUARD.sarung_emas
+local GP = A.WEAPON_GUARD.pedang_besi
+local GK = A.WEAPON_GUARD.katana_neon
+local GM = A.WEAPON_GUARD.tongkat_sihir
+local GV = A.WEAPON_GUARD.kapak_viking
+local GR = A.WEAPON_GUARD.sabit_bulan
 local TAU = math.pi * 2
 A.LIB = {
-	-- ===== TINJU: kombo 4 realistis (corkscrew jab -&gt; hip-whip cross -&gt; stepping hook -&gt; dragon uppercut) =====
+	-- ===== 1. TANGAN KOSONG: jab -&gt; cross -&gt; hook -&gt; dragon uppercut =====
 	fist_1 = {dur = 0.27, keys = {k(0, GF),
 		k(0.035, P(GF, {lE = 2.04, lF = 1.22, lY = 0.3, yaw = -0.30, tw = -0.08, drop = 0.44, hy = 0.35})),
 		k(0.08, P(GF, {lF = 1.68, lE = 0.04, lO = -0.08, lY = 0.68, yaw = -0.74, tw = -0.42, lean = 0.36, drop = 0.48, hy = 0.86, lLeg = 0.62, lLegO = 0.16, lK = 0.50, head = 0.16, roll = -0.06}), "snap"),
@@ -3725,41 +3792,142 @@ A.LIB = {
 		k(0.42, P(GF, {drop = -0.30, lean = -0.20, yaw = -0.50, tw = -0.30, hy = 0.40, head = -0.55, rF = 2.34, rE = 0.30, lF = 0.48, lE = 1.95,
 			rLeg = 0.20, rK = 0.22, roll = 0.08}), "back"),
 		k(0.64, GF, "io")}, trail = {"r", 0.15, 0.38}, hit = 0.225, hand = "r"},
-	-- ===== PEDANG: iaido slash -&gt; reverse backhand -&gt; cyclone 360 -&gt; helm-splitter =====
-	blade_1 = {dur = 0.33, keys = {k(0, GB),
-		k(0.075, P(GB, {yaw = 0.42, tw = 0.40, hy = -0.05, rF = 1.55, rO = 1.15, rE = 0.55, lF = 0.60, lE = 1.25, drop = 0.46, roll = 0.06})),
-		k(0.125, P(GB, {yaw = -0.92, tw = -0.50, hy = 0.95, rF = 1.38, rO = -0.90, rE = 0.12, lean = 0.36, drop = 0.58, lLeg = 0.74, lK = 0.64, roll = -0.10}), "expo"),
-		k(0.33, GB, "out")}, trail = {"w", 0.06, 0.21}, hit = 0.125, hand = "r"},
-	blade_2 = {dur = 0.33, keys = {k(0, GB),
-		k(0.075, P(GB, {yaw = -0.95, tw = -0.45, hy = 1.05, rF = 1.48, rO = -1.05, rE = 0.48, drop = 0.46, roll = -0.06})),
-		k(0.125, P(GB, {yaw = 0.62, tw = 0.50, hy = -0.46, rF = 1.38, rO = 1.10, rE = 0.10, lean = 0.36, drop = 0.58, rLeg = -0.64, rK = 0.84, roll = 0.10}), "expo"),
-		k(0.33, GB, "out")}, trail = {"w", 0.06, 0.21}, hit = 0.125, hand = "r"},
-	blade_3 = {dur = 0.49, keys = {k(0, GB),
-		k(0.10, P(GB, {yaw = 0.50, tw = 0.44, hy = -0.35, rF = 1.55, rO = 1.25, rE = 0.25, lF = 1.45, lO = 1.15, lE = 0.25, drop = 0.64, lean = 0.24})),
-		k(0.20, P(GB, {yaw = 0.50 - TAU * 0.55, tw = -0.22, hy = 0, rF = 1.58, rO = 1.28, rE = 0.08, lF = 1.52, lO = 1.18, lE = 0.18, drop = 0.52, lean = 0.12}), "lin"),
-		k(0.31, P(GB, {yaw = -0.55 - TAU, tw = -0.40, hy = 0.55, rF = 1.38, rO = -0.75, rE = 0.12, lF = 0.92, lE = 1.15, drop = 0.66, lean = 0.34}), "out"),
-		k(0.49, P(GB, {yaw = GB.yaw - TAU}), "out")}, trail = {"w", 0.10, 0.33}, hit = 0.205, hand = "r"},
-	blade_4 = {dur = 0.62, keys = {k(0, GB),
-		k(0.155, P(GB, {rF = 3.08, rO = 0.10, rE = 0.28, lF = 2.98, lO = -0.10, lE = 0.28, lean = -0.35, drop = -0.08, head = -0.28, hy = 0.10, yaw = -0.10, tw = 0})),
-		k(0.255, P(GB, {rF = 0.82, rE = 0.05, lF = 0.78, lE = 0.10, lean = 0.80, drop = 0.80, head = 0.12, hy = 0.10, yaw = -0.16, tw = 0, rLeg = -0.58, lLeg = 0.78, lK = 0.85, rK = 1.05}), "expo"),
-		k(0.43, P(GB, {rF = 0.78, lF = 0.74, lean = 0.78, drop = 0.78, yaw = -0.16, tw = 0, rLeg = -0.58, lLeg = 0.78, lK = 0.85, rK = 1.05}), "out"),
-		k(0.62, GB)}, trail = {"w", 0.13, 0.42}, hit = 0.25, hand = "r"},
-	-- ===== BERAT: cleave berat -&gt; reverse sweep -&gt; earth-shatter slam =====
-	heavy_1 = {dur = 0.52, keys = {k(0, GH),
+
+	-- ===== 2. SARUNG TINJU EMAS: body hook cepat -&gt; rising upper -&gt; spinning backfist -&gt; meteor haymaker =====
+	sarung_emas_1 = {dur = 0.23, keys = {k(0, GS),
+		k(0.035, P(GS, {yaw = 0.35, tw = 0.22, rF = 0.65, rO = 0.95, rE = 1.85, drop = 0.52, lean = 0.22})),
+		k(0.075, P(GS, {yaw = -0.78, tw = -0.48, hy = 0.85, rF = 1.38, rO = -0.32, rE = 1.15, lean = 0.38, drop = 0.56, rLeg = -0.48, lLeg = 0.58}), "snap"),
+		k(0.14, P(GS, {yaw = -0.68, tw = -0.38, rF = 1.32, rO = -0.28, rE = 1.25}), "back"),
+		k(0.23, GS, "out")}, trail = {"r", 0.03, 0.14}, hit = 0.075, hand = "r"},
+	sarung_emas_2 = {dur = 0.25, keys = {k(0, GS),
+		k(0.04, P(GS, {yaw = -0.58, tw = -0.30, lF = 0.35, lO = 0.85, lE = 1.95, drop = 0.64, lean = 0.32})),
+		k(0.085, P(GS, {yaw = 0.64, tw = 0.44, hy = -0.68, lF = 2.05, lO = -0.18, lE = 0.55, lean = 0.08, drop = 0.22, lLeg = 0.62, head = -0.22}), "snap"),
+		k(0.15, P(GS, {yaw = 0.52, tw = 0.34, lF = 1.85, lE = 0.68}), "back"),
+		k(0.25, GS, "out")}, trail = {"l", 0.04, 0.16}, hit = 0.085, hand = "l"},
+	sarung_emas_3 = {dur = 0.34, keys = {k(0, GS),
+		k(0.06, P(GS, {yaw = -0.75, tw = -0.35, rF = 0.90, rO = -0.6, rE = 1.5, drop = 0.44})),
+		k(0.12, P(GS, {yaw = -0.75 + TAU * 0.55, tw = 0.45, rF = 1.48, rO = 1.15, rE = 0.15, lF = 1.0, lE = 1.8, drop = 0.48, lean = 0.28}), "lin"),
+		k(0.20, P(GS, {yaw = 0.62 + TAU, tw = 0.38, hy = -0.64, rF = 1.44, rO = 1.05, rE = 0.20, drop = 0.44}), "out"),
+		k(0.34, P(GS, {yaw = GS.yaw + TAU}), "out")}, trail = {"r", 0.06, 0.22}, hit = 0.12, hand = "r"},
+	sarung_emas_4 = {dur = 0.64, keys = {k(0, GS),
+		k(0.12, P(GS, {yaw = 0.85, tw = 0.52, hy = -0.72, rF = 1.85, rO = 1.35, rE = 0.45, lF = 1.45, lO = -0.25, lean = -0.22, drop = 0.55, rLeg = -0.55, lLeg = 0.65}), "out"),
+		k(0.23, P(GS, {yaw = -0.92, tw = -0.58, hy = 0.96, rF = 1.62, rO = -0.45, rE = 0.05, lF = 0.55, lO = 0.65, lean = 0.68, drop = 0.78, head = 0.24, rLeg = 0.58, lLeg = -0.45}), "snap"),
+		k(0.42, P(GS, {yaw = -0.84, tw = -0.50, hy = 0.86, rF = 1.54, rO = -0.40, rE = 0.15, lean = 0.62, drop = 0.72}), "back"),
+		k(0.64, GS, "io")}, trail = {"r", 0.14, 0.36}, hit = 0.23, hand = "r"},
+
+	-- ===== 3. PEDANG BESI: diagonal cleave -&gt; rising cross -&gt; piercing thrust -&gt; helm-splitter =====
+	pedang_besi_1 = {dur = 0.34, keys = {k(0, GP),
+		k(0.08, P(GP, {yaw = 0.52, tw = 0.42, hy = -0.32, rF = 2.25, rO = 0.85, rE = 0.42, lF = 1.65, lO = -0.45, lE = 0.85, lean = -0.14, drop = 0.36})),
+		k(0.13, P(GP, {yaw = -0.82, tw = -0.46, hy = 0.84, rF = 0.92, rO = -0.72, rE = 0.14, lF = 0.88, lO = 0.35, lE = 1.15, lean = 0.40, drop = 0.58, lLeg = 0.72, lK = 0.66}), "expo"),
+		k(0.34, GP, "out")}, trail = {"w", 0.07, 0.22}, hit = 0.13, hand = "r"},
+	pedang_besi_2 = {dur = 0.34, keys = {k(0, GP),
+		k(0.08, P(GP, {yaw = -0.88, tw = -0.42, hy = 0.88, rF = 0.82, rO = -0.85, rE = 0.28, drop = 0.62, lean = 0.32})),
+		k(0.13, P(GP, {yaw = 0.58, tw = 0.46, hy = -0.48, rF = 1.98, rO = 0.92, rE = 0.12, lF = 1.15, lE = 0.85, lean = 0.18, drop = 0.34, rLeg = -0.58, rK = 0.72}), "expo"),
+		k(0.34, GP, "out")}, trail = {"w", 0.07, 0.22}, hit = 0.13, hand = "r"},
+	pedang_besi_3 = {dur = 0.42, keys = {k(0, GP),
+		k(0.09, P(GP, {yaw = 0.72, tw = 0.48, hy = -0.62, rF = 0.45, rO = 0.42, rY = -0.55, rE = 1.55, lF = 1.25, lE = 0.65, drop = 0.56, lean = 0.14})),
+		k(0.16, P(GP, {yaw = -0.42, tw = -0.32, hy = 0.46, rF = 1.58, rO = -0.10, rY = 0.15, rE = 0.04, lF = -0.35, lO = 0.48, lE = 0.45, lean = 0.52, drop = 0.64, lLeg = 0.88, rLeg = -0.72, lK = 0.92}), "snap"),
+		k(0.28, P(GP, {yaw = -0.38, tw = -0.28, rF = 1.52, rE = 0.10, lean = 0.46, drop = 0.58}), "back"),
+		k(0.42, GP, "out")}, trail = {"w", 0.09, 0.28}, hit = 0.16, hand = "r"},
+	pedang_besi_4 = {dur = 0.64, keys = {k(0, GP),
+		k(0.16, P(GP, {rF = 3.10, rO = 0.10, rE = 0.30, lF = 2.98, lO = -0.10, lE = 0.30, lean = -0.38, drop = -0.12, head = -0.30, yaw = -0.05, tw = 0})),
+		k(0.26, P(GP, {rF = 0.80, rE = 0.05, lF = 0.76, lE = 0.10, lean = 0.84, drop = 0.84, head = 0.14, yaw = -0.14, tw = 0, rLeg = -0.60, lLeg = 0.80, lK = 0.88, rK = 1.06}), "expo"),
+		k(0.44, P(GP, {rF = 0.76, lF = 0.72, lean = 0.80, drop = 0.80, yaw = -0.14}), "out"),
+		k(0.64, GP)}, trail = {"w", 0.14, 0.43}, hit = 0.26, hand = "r"},
+
+	-- ===== 4. KATANA NEON: iaido quick-draw -&gt; twin X-slash -&gt; cyclone 360 -&gt; dimension dash-cut =====
+	katana_neon_1 = {dur = 0.28, keys = {k(0, GK),
+		k(0.055, P(GK, {yaw = -0.82, tw = -0.44, hy = 0.82, rF = 0.18, rO = 0.52, rE = 1.15, drop = 0.72, lean = 0.38})),
+		k(0.10, P(GK, {yaw = 0.72, tw = 0.52, hy = -0.68, rF = 1.52, rO = 1.24, rE = 0.05, lF = -0.42, lO = 0.44, lean = 0.46, drop = 0.62, lLeg = 0.78, rLeg = -0.58, roll = 0.12}), "snap"),
+		k(0.28, GK, "out")}, trail = {"w", 0.05, 0.19}, hit = 0.10, hand = "r"},
+	katana_neon_2 = {dur = 0.29, keys = {k(0, GK),
+		k(0.055, P(GK, {yaw = 0.78, tw = 0.46, hy = -0.68, rF = 1.92, rO = 0.92, rE = 0.35, drop = 0.50})),
+		k(0.11, P(GK, {yaw = -0.96, tw = -0.56, hy = 0.96, rF = 1.22, rO = -1.12, rE = 0.06, lF = 1.12, lO = 0.62, lean = 0.44, drop = 0.66, rLeg = -0.66, lLeg = 0.74, roll = -0.14}), "snap"),
+		k(0.29, GK, "out")}, trail = {"w", 0.05, 0.20}, hit = 0.11, hand = "r"},
+	katana_neon_3 = {dur = 0.46, keys = {k(0, GK),
+		k(0.09, P(GK, {yaw = 0.54, tw = 0.44, hy = -0.35, rF = 1.58, rO = 1.32, rE = 0.18, lF = 1.45, lO = 1.15, lE = 0.25, drop = 0.68, lean = 0.28})),
+		k(0.19, P(GK, {yaw = 0.54 - TAU * 0.55, tw = -0.22, hy = 0, rF = 1.58, rO = 1.32, rE = 0.06, lF = 1.52, lO = 1.18, lE = 0.18, drop = 0.52, lean = 0.12}), "lin"),
+		k(0.30, P(GK, {yaw = -0.58 - TAU, tw = -0.44, hy = 0.58, rF = 1.38, rO = -0.82, rE = 0.08, lF = 0.92, lE = 1.15, drop = 0.68, lean = 0.38}), "out"),
+		k(0.46, P(GK, {yaw = GK.yaw - TAU}), "out")}, trail = {"w", 0.09, 0.31}, hit = 0.19, hand = "r"},
+	katana_neon_4 = {dur = 0.58, keys = {k(0, GK),
+		k(0.12, P(GK, {yaw = -0.85, tw = -0.48, hy = 0.85, rF = 0.22, rO = 0.55, rE = 1.20, lF = 0.85, lO = -0.45, lE = 1.65, lean = 0.56, drop = 0.92, rLeg = -0.78, lLeg = 0.82, rK = 1.12, lK = 1.05}), "out"),
+		k(0.23, P(GK, {yaw = 1.05, tw = 0.64, hy = -0.92, rF = 1.46, rO = 1.38, rE = 0.04, lF = -0.85, lO = 0.55, lean = 0.66, drop = 0.72, head = -0.18, rLeg = 0.88, lLeg = -0.72, roll = 0.16}), "snap"),
+		k(0.40, P(GK, {yaw = 0.92, tw = 0.54, rF = 1.32, rO = 1.25, lean = 0.42, drop = 0.56}), "out"),
+		k(0.58, GK, "io")}, trail = {"w", 0.11, 0.36}, hit = 0.23, hand = "r"},
+
+	-- ===== 5. TONGKAT SIHIR: arcane bolt cast -&gt; wide staff sweep -&gt; 360 mana vortex -&gt; star burst slam =====
+	tongkat_sihir_1 = {dur = 0.30, keys = {k(0, GM),
+		k(0.06, P(GM, {yaw = -0.38, tw = -0.28, lF = 0.65, lO = -0.25, lE = 1.95, rF = 1.15, rO = 0.45, drop = 0.32})),
+		k(0.11, P(GM, {yaw = 0.54, tw = 0.42, hy = -0.48, lF = 1.68, lO = 0.15, lE = 0.05, rF = 0.72, rO = 0.55, rE = 0.85, lean = 0.28, drop = 0.38}), "snap"),
+		k(0.30, GM, "out")}, trail = {"w", 0.06, 0.20}, hit = 0.11, hand = "l"},
+	tongkat_sihir_2 = {dur = 0.33, keys = {k(0, GM),
+		k(0.07, P(GM, {yaw = 0.62, tw = 0.42, hy = -0.52, rF = 1.48, rO = 1.18, rE = 0.38, drop = 0.36})),
+		k(0.13, P(GM, {yaw = -0.84, tw = -0.52, hy = 0.84, rF = 1.42, rO = -0.88, rE = 0.08, lF = 0.55, lO = 0.72, lean = 0.32, drop = 0.42}), "expo"),
+		k(0.33, GM, "out")}, trail = {"w", 0.07, 0.23}, hit = 0.13, hand = "r"},
+	tongkat_sihir_3 = {dur = 0.46, keys = {k(0, GM),
+		k(0.09, P(GM, {yaw = -0.42, tw = -0.25, rF = 1.56, rO = 1.20, rE = 0.18, lF = 1.42, lO = 0.92, drop = 0.38})),
+		k(0.19, P(GM, {yaw = -0.42 + TAU * 0.55, tw = 0.25, rF = 1.60, rO = 1.28, rE = 0.06, lF = 1.55, lO = 1.10, drop = 0.20, lean = -0.10}), "lin"),
+		k(0.30, P(GM, {yaw = 0.42 + TAU, tw = 0.35, rF = 1.44, rO = 0.85, rE = 0.12, drop = 0.34, lean = 0.22}), "out"),
+		k(0.46, P(GM, {yaw = GM.yaw + TAU}), "out")}, trail = {"w", 0.09, 0.31}, hit = 0.19, hand = "r"},
+	tongkat_sihir_4 = {dur = 0.62, keys = {k(0, GM),
+		k(0.14, P(GM, {rF = 2.95, rO = 0.25, rE = 0.22, lF = 2.75, lO = -0.25, lE = 0.28, lean = -0.28, drop = -0.22, head = -0.35, yaw = 0, tw = 0}), "out"),
+		k(0.25, P(GM, {rF = 1.15, rO = 0.12, rE = 0.08, lF = 0.92, lO = 0.85, lean = 0.56, drop = 0.58, head = 0.12, rLeg = -0.48, lLeg = 0.58}), "expo"),
+		k(0.42, P(GM, {rF = 1.08, lean = 0.48, drop = 0.52}), "out"),
+		k(0.62, GM, "io")}, trail = {"w", 0.12, 0.38}, hit = 0.25, hand = "r"},
+
+	-- ===== 6. KAPAK VIKING: savage chop -&gt; 360 tornado cleave -&gt; leaping executioner split =====
+	kapak_viking_1 = {dur = 0.46, keys = {k(0, GV),
+		k(0.12, P(GV, {yaw = 0.68, tw = 0.44, hy = -0.45, rF = 2.45, rO = 0.95, rE = 0.42, lF = 1.25, lean = -0.18, drop = 0.42, roll = 0.12})),
+		k(0.18, P(GV, {yaw = -0.88, tw = -0.54, hy = 0.88, rF = 0.88, rO = -0.68, rE = 0.10, lF = 0.65, lO = 0.72, lean = 0.56, drop = 0.72, lLeg = 0.72, lK = 0.82, roll = -0.14}), "expo"),
+		k(0.30, P(GV, {yaw = -0.96, tw = -0.58, rF = 0.74, rO = -0.78, lean = 0.58, drop = 0.68}), "out"),
+		k(0.46, GV, "io")}, trail = {"w", 0.10, 0.30}, hit = 0.18, hand = "r"},
+	kapak_viking_2 = {dur = 0.50, keys = {k(0, GV),
+		k(0.10, P(GV, {yaw = -0.65, tw = -0.35, rF = 1.48, rO = -0.65, rE = 0.22, lF = 1.15, drop = 0.54, lean = 0.30})),
+		k(0.20, P(GV, {yaw = -0.65 + TAU * 0.55, tw = 0.38, rF = 1.54, rO = 1.32, rE = 0.08, lF = 1.28, lO = 1.10, drop = 0.48, lean = 0.22}), "lin"),
+		k(0.32, P(GV, {yaw = 0.78 + TAU, tw = 0.48, hy = -0.72, rF = 1.44, rO = 1.18, rE = 0.12, lean = 0.48, drop = 0.64, rLeg = -0.62}), "out"),
+		k(0.50, P(GV, {yaw = GV.yaw + TAU}), "out")}, trail = {"w", 0.10, 0.33}, hit = 0.20, hand = "r"},
+	kapak_viking_3 = {dur = 0.80, keys = {k(0, GV),
+		k(0.25, P(GV, {rF = 3.08, rO = 0.22, rE = 0.35, lF = 2.85, lO = -0.22, lE = 0.35, lean = -0.44, drop = -0.38, head = -0.42, yaw = 0, tw = 0, rLeg = 0.48, lLeg = -0.32, rK = 0.85, lK = 0.65}), "out"),
+		k(0.35, P(GV, {rF = 0.72, rE = 0.06, lF = 0.72, lE = 0.06, lean = 0.96, drop = 1.04, head = 0.18, yaw = 0, tw = 0, rLeg = -0.66, lLeg = 0.76, rK = 1.16, lK = 0.96}), "expo"),
+		k(0.56, P(GV, {rF = 0.65, lF = 0.65, lean = 0.90, drop = 0.98}), "out"),
+		k(0.80, GV, "io")}, trail = {"w", 0.23, 0.46}, hit = 0.35, hand = "r"},
+
+	-- ===== 7. PALU RAKSASA: cleave berat -&gt; reverse sweep -&gt; earth-shatter slam =====
+	palu_raksasa_1 = {dur = 0.52, keys = {k(0, GH),
 		k(0.155, P(GH, {yaw = 0.80, tw = 0.48, hy = -0.55, rF = 1.78, rO = 1.28, rE = 0.38, lF = 1.52, lO = 0.78, lE = 0.48, lean = -0.10, drop = 0.44, roll = 0.09})),
 		k(0.215, P(GH, {yaw = -0.95, tw = -0.55, hy = 0.95, rF = 1.32, rO = -0.58, rE = 0.12, lF = 1.26, lO = -0.62, lE = 0.28, lean = 0.44, drop = 0.64, lLeg = 0.64, lK = 0.74, roll = -0.12}), "expo"),
 		k(0.33, P(GH, {yaw = -1.14, tw = -0.62, hy = 1.02, rF = 0.90, rO = -0.72, lF = 0.90, lO = -0.72, lean = 0.48, drop = 0.62, roll = -0.12}), "out"),
 		k(0.52, GH, "io")}, trail = {"w", 0.13, 0.35}, hit = 0.21, hand = "r"},
-	heavy_2 = {dur = 0.52, keys = {k(0, GH),
+	palu_raksasa_2 = {dur = 0.52, keys = {k(0, GH),
 		k(0.155, P(GH, {yaw = -1.04, tw = -0.55, hy = 0.95, rF = 1.62, rO = -0.82, rE = 0.34, lF = 1.48, lO = -0.62, lE = 0.44, drop = 0.44, roll = -0.09})),
 		k(0.215, P(GH, {yaw = 0.85, tw = 0.55, hy = -0.65, rF = 1.36, rO = 1.12, rE = 0.12, lF = 1.32, lO = 0.78, lE = 0.28, lean = 0.44, drop = 0.64, rLeg = -0.58, rK = 0.88, roll = 0.12}), "expo"),
 		k(0.33, P(GH, {yaw = 1.04, tw = 0.62, hy = -0.72, rF = 0.95, rO = 1.22, lF = 0.95, lO = 0.82, lean = 0.48, drop = 0.62, roll = 0.12}), "out"),
 		k(0.52, GH, "io")}, trail = {"w", 0.13, 0.35}, hit = 0.21, hand = "r"},
-	heavy_3 = {dur = 0.86, keys = {k(0, GH),
-		k(0.30, P(GH, {rF = 3.12, rO = 0.10, rE = 0.38, lF = 3.02, lO = -0.10, lE = 0.38, lean = -0.48, drop = -0.14, head = -0.38, yaw = 0, tw = 0, hy = 0, rK = 0.2, lK = 0.2}), "out"),
+	palu_raksasa_3 = {dur = 0.88, keys = {k(0, GH),
+		k(0.31, P(GH, {rF = 3.12, rO = 0.10, rE = 0.38, lF = 3.02, lO = -0.10, lE = 0.38, lean = -0.48, drop = -0.14, head = -0.38, yaw = 0, tw = 0, hy = 0, rK = 0.2, lK = 0.2}), "out"),
 		k(0.395, P(GH, {rF = 0.84, rE = 0.05, lF = 0.84, lE = 0.05, lean = 0.94, drop = 1.05, head = 0.16, yaw = 0, tw = 0, hy = 0, rLeg = -0.62, lLeg = 0.72, rK = 1.12, lK = 0.94}), "expo"),
-		k(0.63, P(GH, {rF = 0.75, lF = 0.75, lean = 0.92, drop = 1.02, yaw = 0, tw = 0, hy = 0, rLeg = -0.62, lLeg = 0.72, rK = 1.12, lK = 0.94}), "out"),
-		k(0.86, GH, "io")}, trail = {"w", 0.27, 0.52}, hit = 0.39, hand = "r"},
+		k(0.64, P(GH, {rF = 0.75, lF = 0.75, lean = 0.92, drop = 1.02, yaw = 0, tw = 0, hy = 0, rLeg = -0.62, lLeg = 0.72, rK = 1.12, lK = 0.94}), "out"),
+		k(0.88, GH, "io")}, trail = {"w", 0.27, 0.54}, hit = 0.39, hand = "r"},
+
+	-- ===== 8. SABIT BULAN: crescent hook -&gt; reverse reap -&gt; 360 death spin -&gt; jumping moon guillotine =====
+	sabit_bulan_1 = {dur = 0.34, keys = {k(0, GR),
+		k(0.075, P(GR, {yaw = 0.82, tw = 0.46, hy = -0.72, rF = 1.38, rO = 1.32, rE = 0.28, lF = 0.95, drop = 0.44, roll = 0.10})),
+		k(0.13, P(GR, {yaw = -0.98, tw = -0.56, hy = 0.98, rF = 1.44, rO = -0.96, rE = 0.08, lF = 0.65, lean = 0.40, drop = 0.58, lLeg = 0.74, lK = 0.62, roll = -0.12}), "expo"),
+		k(0.34, GR, "out")}, trail = {"w", 0.07, 0.23}, hit = 0.13, hand = "r"},
+	sabit_bulan_2 = {dur = 0.34, keys = {k(0, GR),
+		k(0.075, P(GR, {yaw = -0.98, tw = -0.48, hy = 0.96, rF = 1.25, rO = -1.08, rE = 0.36, drop = 0.48, roll = -0.08})),
+		k(0.13, P(GR, {yaw = 0.72, tw = 0.52, hy = -0.62, rF = 1.62, rO = 1.18, rE = 0.08, lF = 0.88, lean = 0.36, drop = 0.54, rLeg = -0.64, rK = 0.80, roll = 0.12}), "expo"),
+		k(0.34, GR, "out")}, trail = {"w", 0.07, 0.23}, hit = 0.13, hand = "r"},
+	sabit_bulan_3 = {dur = 0.50, keys = {k(0, GR),
+		k(0.10, P(GR, {yaw = 0.45, tw = 0.38, rF = 1.52, rO = 1.35, rE = 0.18, lF = 1.38, lO = 1.12, drop = 0.56, lean = 0.26})),
+		k(0.21, P(GR, {yaw = 0.45 - TAU * 0.55, tw = -0.25, rF = 1.56, rO = 1.38, rE = 0.06, lF = 1.48, lO = 1.20, drop = 0.42, lean = 0.14}), "lin"),
+		k(0.33, P(GR, {yaw = -0.58 - TAU, tw = -0.42, rF = 1.36, rO = -0.82, rE = 0.10, drop = 0.58, lean = 0.36}), "out"),
+		k(0.50, P(GR, {yaw = GR.yaw - TAU}), "out")}, trail = {"w", 0.10, 0.35}, hit = 0.21, hand = "r"},
+	sabit_bulan_4 = {dur = 0.66, keys = {k(0, GR),
+		k(0.17, P(GR, {rF = 3.05, rO = 0.22, rE = 0.22, lF = 2.85, lO = -0.22, lean = -0.42, drop = -0.42, head = -0.35, yaw = 0.22, tw = 0.18, rLeg = 0.45, lLeg = -0.35}), "out"),
+		k(0.27, P(GR, {rF = 0.58, rO = -0.55, rE = 0.06, lF = 0.62, lO = 0.45, lean = 0.88, drop = 0.92, head = 0.18, yaw = -0.48, tw = -0.32, rLeg = -0.62, lLeg = 0.82, lK = 0.94, rK = 1.06}), "expo"),
+		k(0.45, P(GR, {rF = 0.52, lF = 0.56, lean = 0.82, drop = 0.86, yaw = -0.44}), "out"),
+		k(0.66, GR, "io")}, trail = {"w", 0.14, 0.44}, hit = 0.27, hand = "r"},
 	dash = {dur = 0.45, keys = {k(0), k(0.07, {drop = 0.55, lean = 0.35, rF = 0.4, lF = 0.4, rK = 0.8, lK = 0.8}),
 		k(0.1, {lean = 0.85, rF = -1.5, lF = -1.5, rO = 0.2, lO = 0.2, rE = 0.2, lE = 0.2, rLeg = 0.9, lLeg = -0.7, rK = 0.3, lK = 1.2, head = -0.3}, "expo"),
 		k(0.32, {lean = 0.7, rF = -1.4, lF = -1.4, rLeg = 0.7, lLeg = -0.6, lK = 1.0}), k(0.45, {}, "out")}},
@@ -3809,6 +3977,13 @@ A.LIB = {
 		k(2.4, {drop = 0.65, lean = -0.55, head = -0.55, rF = 1.8, rO = -0.4, rE = 2.2, lF = 1.8, lO = -0.4, lE = 2.2, rK = 1.0, lK = 1.0}),
 	}},
 }
+for i = 1, 4 do
+	A.LIB["tinju_" .. i] = A.LIB["fist_" .. i]
+	A.LIB["blade_" .. i] = A.LIB["pedang_besi_" .. i]
+end
+for i = 1, 3 do
+	A.LIB["heavy_" .. i] = A.LIB["palu_raksasa_" .. i]
+end
 A.BLOCK = {lean = 0.16, yaw = 0, head = 0.18, rF = 1.42, rO = -0.52, rY = 0.35, rE = 1.95, lF = 1.42, lO = -0.52, lY = 0.35, lE = 1.95, rLeg = -0.24, lLeg = 0.28, rLegO = 0.14, lLegO = 0.14, rK = 0.55, lK = 0.48, drop = 0.32, tw = 0}
 
 -- timeline animasi dari data skill
@@ -3859,7 +4034,7 @@ local function trailFor(ch, side)
 		if tr and tr.Parent == h then return tr end
 		local w = S.WEAPON_BY_ID[plr and plr:GetAttribute("AP_Weapon") or ""]
 		tr = makeTrail(h, Vector3.new(0, 0, -1.2), Vector3.new(0, 0, -4.8), w and w.color or Color3.new(1, 1, 1))
-		tr.Lifetime = 0.2
+		tr.Lifetime = 0.22
 		TRAILS[ch].w = tr
 		return tr
 	end
@@ -3875,7 +4050,7 @@ local function setTrails(ch, which, on, color)
 	for _, s in ipairs(list) do
 		local tr = trailFor(ch, s)
 		if tr then
-			if color and s ~= "w" then tr.Color = ColorSequence.new(Color3.new(1, 1, 1), color) end
+			if color then tr.Color = ColorSequence.new(Color3.new(1, 1, 1), color) end
 			tr.Enabled = on
 		end
 	end
@@ -4075,7 +4250,7 @@ function FX.comic(pos, text, power, color)
 	bb.Adornee = p; bb.Parent = p
 	local t = Instance.new("TextLabel")
 	t.BackgroundTransparency = 1; t.Size = UDim2.fromScale(1, 1); t.AnchorPoint = Vector2.new(0.5, 0.5); t.Position = UDim2.fromScale(0.5, 0.5)
-	t.Text = text; t.TextScaled = true; t.Font = Enum.Font.LuckiestGuy
+	t.Text = text; t.TextScaled = true; t.Font = Enum.Font.GothamBlack
 	t.TextColor3 = color or Color3.fromRGB(255, 225, 60); t.Rotation = RNG:NextNumber(-14, 14)
 	t.Parent = bb
 	local st = Instance.new("UIStroke"); st.Thickness = 3 + power; st.Color = INK; st.Parent = t
@@ -4536,7 +4711,7 @@ function FX.placeProj(m, pos, dir, t)
 end
 
 -- ==================================================================
--- UI (ringkas, otomatis mengecil di HP)
+-- UI (Dark-Obsidian Anime Battlegrounds UI, responsif HP &amp; PC)
 -- ==================================================================
 local UI = {buttons = {}, roster = {}}
 local PROFILE = nil   -- snapshot dari server (owned, loadout, coins)
@@ -4556,14 +4731,16 @@ do
 	local function rescale()
 		local v = Cam.ViewportSize
 		local m = math.min(v.X, v.Y)
-		hudScale.Scale = math.clamp(m / 820, 0.52, 1)
+		hudScale.Scale = math.clamp(m / 820, 0.54, 1)
 		touchScale.Scale = math.clamp(m / 560, 0.66, 1)
 	end
 	rescale()
 	Cam:GetPropertyChangedSignal("ViewportSize"):Connect(rescale)
 
+	local OBSIDIAN = Color3.fromRGB(16, 19, 32)
+	local OBS_CARD = Color3.fromRGB(24, 29, 48)
 	local function stroke(o, th, col, contextual)
-		local s = Instance.new("UIStroke"); s.Thickness = th or 3; s.Color = col or INK
+		local s = Instance.new("UIStroke"); s.Thickness = th or 2; s.Color = col or Color3.fromRGB(58, 70, 108)
 		s.ApplyStrokeMode = contextual and Enum.ApplyStrokeMode.Contextual or Enum.ApplyStrokeMode.Border
 		s.Parent = o; return s
 	end
@@ -4571,107 +4748,135 @@ do
 	local function label(parent, text, size, pos, color, font, anchor, strokeW)
 		local t = Instance.new("TextLabel")
 		t.BackgroundTransparency = 1; t.Text = text; t.TextScaled = true
-		t.Font = font or Enum.Font.LuckiestGuy; t.TextColor3 = color or Color3.new(1, 1, 1)
+		t.Font = font or Enum.Font.GothamBlack; t.TextColor3 = color or Color3.new(1, 1, 1)
 		t.Size = size; t.Position = pos; t.AnchorPoint = anchor or Vector2.new(0, 0)
-		local s = Instance.new("UIStroke"); s.Thickness = strokeW or 2; s.Color = INK; s.Parent = t
+		local sw = strokeW
+		if sw == nil then sw = 1.6 end
+		if sw &gt; 0 then
+			local s = Instance.new("UIStroke"); s.Thickness = sw; s.Color = Color3.fromRGB(8, 10, 18); s.Transparency = 0.2; s.Parent = t
+		end
 		t.Parent = parent
 		return t
 	end
 	UI.stroke, UI.corner, UI.label = stroke, corner, label
 
-	-- pil koin + tombol toko + peringkat + musik (kiri atas)
-	local topL = Instance.new("Frame"); topL.BackgroundTransparency = 1; topL.Size = UDim2.new(0, 570, 0, 38); topL.Position = UDim2.new(0, 10, 0, 6); topL.Parent = hud
-	local coin = Instance.new("Frame"); coin.Size = UDim2.new(0, 124, 0, 34); coin.BackgroundColor3 = Color3.fromRGB(255, 214, 60); coin.Parent = topL
-	corner(coin, 17); stroke(coin, 2.5)
+	-- top bar kiri: koin, toko, inventori, gacha, peringkat, musik, admin (rapi via UIListLayout)
+	local topL = Instance.new("Frame"); topL.BackgroundTransparency = 1; topL.Size = UDim2.new(0, 860, 0, 38); topL.Position = UDim2.new(0, 12, 0, 8); topL.Parent = hud
+	local topLay = Instance.new("UIListLayout"); topLay.FillDirection = Enum.FillDirection.Horizontal; topLay.VerticalAlignment = Enum.VerticalAlignment.Center; topLay.Padding = UDim.new(0, 8); topLay.SortOrder = Enum.SortOrder.LayoutOrder; topLay.Parent = topL
+
+	local coin = Instance.new("Frame"); coin.LayoutOrder = 1; coin.Size = UDim2.new(0, 124, 0, 34); coin.BackgroundColor3 = OBSIDIAN; coin.BackgroundTransparency = 0.08; coin.Parent = topL
+	corner(coin, 12); stroke(coin, 2, Color3.fromRGB(255, 204, 64))
 	local coinImg = AS.generalThumb("UI", "IkonKoin")
-	UI.coinTxt = label(coin, "🪙 0", coinImg and UDim2.new(1, -36, 0.8, 0) or UDim2.new(1, -12, 0.8, 0), coinImg and UDim2.new(0, 32, 0.1, 0) or UDim2.new(0, 6, 0.1, 0), Color3.new(1, 1, 1))
+	UI.coinTxt = label(coin, "🪙 0", coinImg and UDim2.new(1, -36, 0.8, 0) or UDim2.new(1, -12, 0.8, 0), coinImg and UDim2.new(0, 32, 0.1, 0) or UDim2.new(0, 6, 0.1, 0), Color3.fromRGB(255, 232, 125), Enum.Font.GothamBlack, nil, 1.5)
 	if coinImg then
-		local im = Instance.new("ImageLabel"); im.BackgroundTransparency = 1; im.Image = coinImg; im.Size = UDim2.new(0, 26, 0, 26); im.Position = UDim2.new(0, 4, 0, 4); im.ScaleType = Enum.ScaleType.Fit; im.Parent = coin
+		local im = Instance.new("ImageLabel"); im.BackgroundTransparency = 1; im.Image = coinImg; im.Size = UDim2.new(0, 24, 0, 24); im.Position = UDim2.new(0, 5, 0, 5); im.ScaleType = Enum.ScaleType.Fit; im.Parent = coin
 		UI.coinImg = im
 	end
-	local shopBtn = Instance.new("TextButton"); shopBtn.Size = UDim2.new(0, 122, 0, 34); shopBtn.Position = UDim2.new(0, 132, 0, 0)
-	shopBtn.BackgroundColor3 = Color3.fromRGB(255, 90, 140); shopBtn.Text = ""; shopBtn.AutoButtonColor = true; shopBtn.Parent = topL
-	corner(shopBtn, 17); stroke(shopBtn, 2.5)
-	local shopIcon = AS.generalThumb("UI", "IkonToko")
-	label(shopBtn, shopIcon and "TOKO" or "🛒 TOKO", shopIcon and UDim2.new(1, -36, 0.8, 0) or UDim2.new(1, -12, 0.8, 0), shopIcon and UDim2.new(0, 32, 0.1, 0) or UDim2.new(0, 6, 0.1, 0), Color3.new(1, 1, 1))
-	if shopIcon then
-		local im = Instance.new("ImageLabel"); im.BackgroundTransparency = 1; im.Image = shopIcon; im.Size = UDim2.new(0, 26, 0, 26); im.Position = UDim2.new(0, 4, 0, 4); im.ScaleType = Enum.ScaleType.Fit; im.Parent = shopBtn
+
+	local function mkTopBtn(order, w, bgCol, strokeCol, txt, iconThumb)
+		local b = Instance.new("TextButton"); b.LayoutOrder = order; b.Size = UDim2.new(0, w, 0, 34)
+		b.BackgroundColor3 = bgCol; b.Text = ""; b.AutoButtonColor = true; b.Parent = topL
+		corner(b, 12); stroke(b, 2, strokeCol)
+		if iconThumb then
+			local im = Instance.new("ImageLabel"); im.BackgroundTransparency = 1; im.Image = iconThumb; im.Size = UDim2.new(0, 22, 0, 22); im.Position = UDim2.new(0, 7, 0, 6); im.ScaleType = Enum.ScaleType.Fit; im.Parent = b
+			label(b, txt, UDim2.new(1, -34, 0.76, 0), UDim2.new(0, 31, 0.12, 0), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 1.4)
+		else
+			label(b, txt, UDim2.new(1, -12, 0.76, 0), UDim2.new(0, 6, 0.12, 0), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 1.4)
+		end
+		return b
 	end
+
+	local shopIcon = AS.generalThumb("UI", "IkonToko")
+	local shopBtn = mkTopBtn(2, 112, Color3.fromRGB(175, 36, 92), Color3.fromRGB(255, 110, 170), shopIcon and "TOKO" or "🛒 TOKO", shopIcon)
 	UI.shopBtn = shopBtn
-	local rankBtn = Instance.new("TextButton"); rankBtn.Size = UDim2.new(0, 146, 0, 34); rankBtn.Position = UDim2.new(0, 262, 0, 0)
-	rankBtn.BackgroundColor3 = Color3.fromRGB(255, 175, 45); rankBtn.Text = ""; rankBtn.AutoButtonColor = true; rankBtn.Parent = topL
-	corner(rankBtn, 17); stroke(rankBtn, 2.5)
-	label(rankBtn, "🏆 PERINGKAT", UDim2.new(1, -10, 0.8, 0), UDim2.new(0, 5, 0.1, 0), Color3.new(1, 1, 1))
+
+	local invBtn = mkTopBtn(3, 134, Color3.fromRGB(20, 118, 126), Color3.fromRGB(70, 235, 225), "🎒 INVENTORI")
+	local invDot = Instance.new("Frame"); invDot.Size = UDim2.new(0, 11, 0, 11); invDot.Position = UDim2.new(1, -4, 0, -3); invDot.AnchorPoint = Vector2.new(0.5, 0)
+	invDot.BackgroundColor3 = Color3.fromRGB(255, 215, 65); invDot.Visible = false; invDot.ZIndex = 6; invDot.Parent = invBtn
+	corner(invDot, 6); stroke(invDot, 1.5, Color3.fromRGB(16, 19, 32))
+	UI.invBtn, UI.invDot = invBtn, invDot
+
+	local gachaBtn = mkTopBtn(4, 116, Color3.fromRGB(98, 44, 185), Color3.fromRGB(190, 120, 255), "🎲 GACHA")
+	UI.gachaBtn = gachaBtn
+
+	local rankBtn = mkTopBtn(5, 136, Color3.fromRGB(190, 115, 22), Color3.fromRGB(255, 200, 80), "🏆 PERINGKAT")
 	UI.rankBtn = rankBtn
-	local muteBtn = Instance.new("TextButton"); muteBtn.Size = UDim2.new(0, 34, 0, 34); muteBtn.Position = UDim2.new(0, 414, 0, 0)
-	muteBtn.BackgroundColor3 = Color3.fromRGB(85, 165, 245); muteBtn.Text = "🎵"; muteBtn.TextScaled = true
-	muteBtn.Font = Enum.Font.LuckiestGuy; muteBtn.TextColor3 = Color3.new(1, 1, 1); muteBtn.AutoButtonColor = true; muteBtn.Parent = topL
-	corner(muteBtn, 17); stroke(muteBtn, 2.5)
+
+	local muteBtn = Instance.new("TextButton"); muteBtn.LayoutOrder = 6; muteBtn.Size = UDim2.new(0, 36, 0, 34)
+	muteBtn.BackgroundColor3 = Color3.fromRGB(40, 88, 155); muteBtn.Text = "🎵"; muteBtn.TextScaled = true
+	muteBtn.Font = Enum.Font.GothamBold; muteBtn.TextColor3 = Color3.new(1, 1, 1); muteBtn.AutoButtonColor = true; muteBtn.Parent = topL
+	corner(muteBtn, 12); stroke(muteBtn, 2, Color3.fromRGB(115, 195, 255))
 	muteBtn.Activated:Connect(function() SND.play("step2", nil, 0.25, 1.8); SND.toggleMute() end)
 	UI.muteBtn = muteBtn
-	local closeRankBtn = Instance.new("TextButton"); closeRankBtn.Size = UDim2.new(0, 170, 0, 40)
+
+	local closeRankBtn = Instance.new("TextButton"); closeRankBtn.Size = UDim2.new(0, 180, 0, 38)
 	closeRankBtn.AnchorPoint = Vector2.new(0.5, 0); closeRankBtn.Position = UDim2.new(0.5, 0, 0, 58)
-	closeRankBtn.BackgroundColor3 = Color3.fromRGB(220, 60, 80); closeRankBtn.Text = "✖ TUTUP PERINGKAT"
-	closeRankBtn.Font = Enum.Font.LuckiestGuy; closeRankBtn.TextScaled = true; closeRankBtn.TextColor3 = Color3.new(1, 1, 1)
+	closeRankBtn.BackgroundColor3 = Color3.fromRGB(185, 38, 62); closeRankBtn.Text = "✖ TUTUP PERINGKAT"
+	closeRankBtn.Font = Enum.Font.GothamBlack; closeRankBtn.TextScaled = true; closeRankBtn.TextColor3 = Color3.new(1, 1, 1)
 	closeRankBtn.Visible = false; closeRankBtn.Parent = hud
-	corner(closeRankBtn, 14); stroke(closeRankBtn, 2.5)
+	corner(closeRankBtn, 12); stroke(closeRankBtn, 2, Color3.fromRGB(255, 125, 145))
 	UI.closeRankBtn = closeRankBtn
-	local adminBtn = Instance.new("TextButton"); adminBtn.Size = UDim2.new(0, 114, 0, 34); adminBtn.Position = UDim2.new(0, 454, 0, 0)
-	adminBtn.BackgroundColor3 = Color3.fromRGB(225, 55, 75); adminBtn.Text = ""; adminBtn.AutoButtonColor = true
-	adminBtn.Visible = LP:GetAttribute("AP_Admin") == true; adminBtn.Parent = topL
-	corner(adminBtn, 17); stroke(adminBtn, 2.5)
-	label(adminBtn, "🛡️ ADMIN", UDim2.new(1, -10, 0.8, 0), UDim2.new(0, 5, 0.1, 0), Color3.new(1, 1, 1))
+
+	local adminBtn = mkTopBtn(7, 108, Color3.fromRGB(175, 32, 52), Color3.fromRGB(255, 100, 120), "🛡️ ADMIN")
+	adminBtn.Visible = LP:GetAttribute("AP_Admin") == true
 	UI.adminBtn = adminBtn
 	LP:GetAttributeChangedSignal("AP_Admin"):Connect(function() adminBtn.Visible = LP:GetAttribute("AP_Admin") == true end)
 	UI.topL = topL
 
-	-- judul lobby kecil (digeser agar tidak menabrak top bar kiri di layar laptop)
-	local lobbyTop = Instance.new("Frame"); lobbyTop.BackgroundTransparency = 1; lobbyTop.Size = UDim2.new(0, 540, 0, 30)
-	lobbyTop.AnchorPoint = Vector2.new(0.5, 0); lobbyTop.Position = UDim2.new(0.5, 0, 0, 46); lobbyTop.Parent = hud
-	local tip = label(lobbyTop, "Berdiri di pad untuk antre • Latihan di boneka • Toko di kios merah", UDim2.new(1, 0, 0, 14), UDim2.new(0, 0, 0, 2), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 1.5)
-	tip.Visible = not IS_TOUCH
+	-- bar tip lobby modern
+	local lobbyTop = Instance.new("Frame"); lobbyTop.BackgroundColor3 = OBSIDIAN; lobbyTop.BackgroundTransparency = 0.28
+	lobbyTop.Size = UDim2.new(0, 590, 0, 28); lobbyTop.AnchorPoint = Vector2.new(0.5, 0); lobbyTop.Position = UDim2.new(0.5, 0, 0, 50); lobbyTop.Parent = hud
+	corner(lobbyTop, 10); stroke(lobbyTop, 1.5, Color3.fromRGB(70, 86, 130))
+	local tip = label(lobbyTop, "Berdiri di pad untuk antre • Latihan di boneka • Atur loadout di 🎒 Inventori", UDim2.new(1, -20, 0.8, 0), UDim2.new(0, 10, 0.1, 0), Color3.fromRGB(220, 230, 255), Enum.Font.GothamMedium, nil, 0)
+	lobbyTop.Visible = not IS_TOUCH
 	UI.lobbyTop = lobbyTop
 
-	-- HP &amp; energi
+	-- HP &amp; energi (cadangan tersembunyi, utama di APTag)
 	local me = Instance.new("Frame"); me.BackgroundTransparency = 1; me.Size = UDim2.new(0, 280, 0, 36)
 	me.AnchorPoint = Vector2.new(0.5, IS_TOUCH and 0 or 1)
 	me.Position = IS_TOUCH and UDim2.new(0.5, 0, 0, 56) or UDim2.new(0.5, 0, 1, -84)
 	me.Parent = hud
-	local hpBg = Instance.new("Frame"); hpBg.Size = UDim2.new(1, 0, 0, 18); hpBg.BackgroundColor3 = Color3.fromRGB(60, 50, 70); hpBg.Parent = me
-	corner(hpBg, 9); stroke(hpBg, 2.5)
-	local hpFill = Instance.new("Frame"); hpFill.Size = UDim2.fromScale(1, 1); hpFill.BackgroundColor3 = Color3.fromRGB(90, 230, 110); hpFill.Parent = hpBg
+	local hpBg = Instance.new("Frame"); hpBg.Size = UDim2.new(1, 0, 0, 18); hpBg.BackgroundColor3 = Color3.fromRGB(25, 28, 45); hpBg.Parent = me
+	corner(hpBg, 9); stroke(hpBg, 2)
+	local hpFill = Instance.new("Frame"); hpFill.Size = UDim2.fromScale(1, 1); hpFill.BackgroundColor3 = Color3.fromRGB(80, 230, 130); hpFill.Parent = hpBg
 	corner(hpFill, 9)
-	local hpTxt = label(hpBg, "HP 100", UDim2.fromScale(1, 0.9), UDim2.fromScale(0, 0.05), Color3.new(1, 1, 1), nil, nil, 1.5)
-	local enBg = Instance.new("Frame"); enBg.Size = UDim2.new(1, 0, 0, 10); enBg.Position = UDim2.new(0, 0, 0, 24); enBg.BackgroundColor3 = Color3.fromRGB(50, 40, 70); enBg.Parent = me
-	corner(enBg, 5); stroke(enBg, 2)
-	local enFill = Instance.new("Frame"); enFill.Size = UDim2.fromScale(0, 1); enFill.BackgroundColor3 = Color3.fromRGB(170, 110, 255); enFill.Parent = enBg
+	local hpTxt = label(hpBg, "HP 100", UDim2.fromScale(1, 0.9), UDim2.fromScale(0, 0.05), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.4)
+	local enBg = Instance.new("Frame"); enBg.Size = UDim2.new(1, 0, 0, 10); enBg.Position = UDim2.new(0, 0, 0, 24); enBg.BackgroundColor3 = Color3.fromRGB(25, 22, 44); enBg.Parent = me
+	corner(enBg, 5); stroke(enBg, 1.5)
+	local enFill = Instance.new("Frame"); enFill.Size = UDim2.fromScale(0, 1); enFill.BackgroundColor3 = Color3.fromRGB(165, 105, 255); enFill.Parent = enBg
 	corner(enFill, 5)
 	UI.hpFill, UI.hpTxt, UI.enFill = hpFill, hpTxt, enFill
 	UI.meBar = me
-	me.Visible = false   -- v4: HP &amp; energi pindah ke tag di atas kepala
+	me.Visible = false
+
+	-- dock backdrop untuk hotbar PC
+	if not IS_TOUCH then
+		local dock = Instance.new("Frame"); dock.Size = UDim2.new(0, 466, 0, 78); dock.AnchorPoint = Vector2.new(0.5, 1)
+		dock.Position = UDim2.new(0.5, 0, 1, -8); dock.BackgroundColor3 = Color3.fromRGB(11, 13, 24); dock.BackgroundTransparency = 0.24
+		dock.ZIndex = 0; dock.Parent = hud
+		corner(dock, 16); stroke(dock, 1.8, Color3.fromRGB(58, 72, 114))
+	end
 
 	-- tombol aksi
 	local defs = {
-		{id = "m1", key = "KLIK", name = "PUKUL", color = Color3.fromRGB(255, 200, 60)},
-		{id = "dash", key = "Q", name = "DASH", color = Color3.fromRGB(110, 210, 255)},
-		{id = "s1", key = "E", name = "SKILL 1", color = Color3.fromRGB(190, 120, 255)},
-		{id = "s2", key = "R", name = "SKILL 2", color = Color3.fromRGB(255, 130, 90)},
-		{id = "s3", key = "T", name = "SKILL 3", color = Color3.fromRGB(120, 230, 160)},
-		{id = "ult", key = "F", name = "ULTI", color = Color3.fromRGB(255, 90, 190)},
-		{id = "block", key = "G", name = "BLOK", color = Color3.fromRGB(180, 190, 210)},
-		{id = "run", key = "SHIFT", name = "LARI", color = Color3.fromRGB(140, 235, 140)},
-		{id = "jump", key = "SPASI", name = "LOMPAT", color = Color3.fromRGB(255, 255, 255)},
+		{id = "m1", key = "KLIK", name = "PUKUL", color = Color3.fromRGB(255, 198, 65)},
+		{id = "dash", key = "Q", name = "DASH", color = Color3.fromRGB(85, 205, 255)},
+		{id = "s1", key = "E", name = "SKILL 1", color = Color3.fromRGB(175, 115, 255)},
+		{id = "s2", key = "R", name = "SKILL 2", color = Color3.fromRGB(255, 125, 85)},
+		{id = "s3", key = "T", name = "SKILL 3", color = Color3.fromRGB(90, 230, 165)},
+		{id = "ult", key = "F", name = "ULTI", color = Color3.fromRGB(255, 85, 185)},
+		{id = "block", key = "G", name = "BLOK", color = Color3.fromRGB(170, 185, 210)},
+		{id = "run", key = "SHIFT", name = "LARI", color = Color3.fromRGB(115, 235, 145)},
+		{id = "jump", key = "SPASI", name = "LOMPAT", color = Color3.fromRGB(235, 240, 255)},
 	}
-	-- posisi tombol sentuh: {kanan, bawah, ukuran}
-	-- v4: tombol LOMPAT sendiri (tombol lompat bawaan Roblox disembunyikan karena tertutup tombol PUKUL).
-	-- Ditata melingkar di sekitar tombol PUKUL, dicek tidak ada yang bertumpuk.
 	local TP = {m1 = {24, 28, 92}, dash = {145, 41, 58}, s1 = {131, 105, 58}, jump = {61, 144, 66},
 		block = {222, 59, 56}, s2 = {188, 156, 58}, s3 = {114, 218, 58}, ult = {17, 232, 66}}
 	for i, d in ipairs(defs) do
 		local b = Instance.new("TextButton")
-		b.AutoButtonColor = false; b.Text = ""; b.BackgroundColor3 = d.color
+		b.AutoButtonColor = false; b.Text = ""
+		b.BackgroundColor3 = IS_TOUCH and d.color or Color3.fromRGB(22, 26, 44)
 		b.ClipsDescendants = true
-		local iconSize = 0.46
+		local iconSize = 0.44
 		if IS_TOUCH then
 			if d.id == "run" then
 				b.Size = UDim2.new(0, 56, 0, 56); b.AnchorPoint = Vector2.new(0, 1); b.Position = UDim2.new(0, 24, 1, -190)
@@ -4683,44 +4888,49 @@ do
 			b.Parent = touchGui
 		else
 			if d.id == "run" or d.id == "block" or d.id == "jump" then b.Visible = false end
-			b.Size = UDim2.new(0, 62, 0, 62); b.AnchorPoint = Vector2.new(0.5, 1)
-			b.Position = UDim2.new(0.5, (i - 3.5) * 70, 1, -14)
-			corner(b, 15)
+			b.Size = UDim2.new(0, 66, 0, 64); b.AnchorPoint = Vector2.new(0.5, 1)
+			b.Position = UDim2.new(0.5, (i - 3.5) * 74, 1, -15)
+			corner(b, 12)
 			b.Parent = hud
 		end
-		stroke(b, 2.5)
-		local shine = Instance.new("Frame")
-		shine.Size = UDim2.fromScale(1, 0.42); shine.BackgroundColor3 = Color3.new(1, 1, 1); shine.BackgroundTransparency = 0.82
-		shine.BorderSizePixel = 0; shine.ZIndex = 1; shine.Parent = b
-		corner(shine, IS_TOUCH and 60 or 14)
-		local ic = label(b, "", UDim2.fromScale(iconSize, iconSize), UDim2.fromScale(0.5, 0.41), Color3.new(1, 1, 1), Enum.Font.GothamBold, Vector2.new(0.5, 0.5), 0)
-		ic.ZIndex = 2
-		local img = Instance.new("ImageLabel"); img.BackgroundTransparency = 1; img.Size = UDim2.fromScale(0.56, 0.56); img.AnchorPoint = Vector2.new(0.5, 0.5)
-		img.Position = UDim2.fromScale(0.5, 0.41); img.Visible = false; img.ZIndex = 2; img.Parent = b
-		local nm = label(b, d.name, UDim2.fromScale(0.9, 0.22), UDim2.fromScale(0.05, 0.72), Color3.new(1, 1, 1), Enum.Font.FredokaOne, nil, 1.8)
-		nm.ZIndex = 3
-		local ntc = Instance.new("UITextSizeConstraint"); ntc.MaxTextSize = 13; ntc.MinTextSize = 8; ntc.Parent = nm
+		local bStr = stroke(b, 2.2, IS_TOUCH and Color3.fromRGB(14, 16, 28) or d.color)
 		if not IS_TOUCH then
-			local klBadge = Instance.new("Frame"); klBadge.Size = UDim2.fromScale(0.42, 0.24); klBadge.Position = UDim2.fromScale(0.06, 0.05)
-			klBadge.BackgroundColor3 = Color3.fromRGB(22, 18, 36); klBadge.BackgroundTransparency = 0.2; klBadge.ZIndex = 3; klBadge.Parent = b
-			corner(klBadge, 6)
-			local kl = label(klBadge, d.key, UDim2.fromScale(0.9, 0.85), UDim2.fromScale(0.05, 0.08), Color3.fromRGB(255, 235, 130), Enum.Font.GothamBlack, nil, 1)
+			local barTop = Instance.new("Frame"); barTop.Size = UDim2.new(1, 0, 0, 4); barTop.BackgroundColor3 = d.color
+			barTop.BorderSizePixel = 0; barTop.ZIndex = 1; barTop.Parent = b
+		else
+			local shine = Instance.new("Frame")
+			shine.Size = UDim2.fromScale(1, 0.42); shine.BackgroundColor3 = Color3.new(1, 1, 1); shine.BackgroundTransparency = 0.84
+			shine.BorderSizePixel = 0; shine.ZIndex = 1; shine.Parent = b
+			corner(shine, 60)
+		end
+		local ic = label(b, "", UDim2.fromScale(iconSize, iconSize), UDim2.fromScale(0.5, 0.42), Color3.new(1, 1, 1), Enum.Font.GothamBold, Vector2.new(0.5, 0.5), 0)
+		ic.ZIndex = 2
+		local img = Instance.new("ImageLabel"); img.BackgroundTransparency = 1; img.Size = UDim2.fromScale(0.52, 0.52); img.AnchorPoint = Vector2.new(0.5, 0.5)
+		img.Position = UDim2.fromScale(0.5, 0.42); img.Visible = false; img.ZIndex = 2; img.Parent = b
+		local nm = label(b, d.name, UDim2.fromScale(0.92, 0.22), UDim2.fromScale(0.04, 0.73), Color3.fromRGB(240, 245, 255), Enum.Font.GothamBold, nil, 1.2)
+		nm.ZIndex = 3
+		local ntc = Instance.new("UITextSizeConstraint"); ntc.MaxTextSize = 11; ntc.MinTextSize = 8; ntc.Parent = nm
+		if not IS_TOUCH then
+			local klBadge = Instance.new("Frame"); klBadge.Size = UDim2.fromScale(0.44, 0.23); klBadge.Position = UDim2.fromScale(0.06, 0.09)
+			klBadge.BackgroundColor3 = Color3.fromRGB(10, 12, 22); klBadge.BackgroundTransparency = 0.15; klBadge.ZIndex = 3; klBadge.Parent = b
+			corner(klBadge, 5)
+			local kl = label(klBadge, d.key, UDim2.fromScale(0.9, 0.86), UDim2.fromScale(0.05, 0.07), Color3.fromRGB(255, 224, 110), Enum.Font.GothamBlack, nil, 0)
 			kl.ZIndex = 4
-			local ktc = Instance.new("UITextSizeConstraint"); ktc.MaxTextSize = 11; ktc.Parent = kl
+			local ktc = Instance.new("UITextSizeConstraint"); ktc.MaxTextSize = 10; ktc.Parent = kl
 		end
 		local cd = Instance.new("Frame")
-		cd.BackgroundColor3 = INK; cd.BackgroundTransparency = 0.28; cd.Size = UDim2.fromScale(1, 0); cd.AnchorPoint = Vector2.new(0, 1)
+		cd.BackgroundColor3 = Color3.fromRGB(8, 10, 18); cd.BackgroundTransparency = 0.22; cd.Size = UDim2.fromScale(1, 0); cd.AnchorPoint = Vector2.new(0, 1)
 		cd.Position = UDim2.fromScale(0, 1); cd.BorderSizePixel = 0; cd.ZIndex = 4; cd.Parent = b
-		corner(cd, IS_TOUCH and 60 or 14)
-		local cdTxt = label(b, "", UDim2.fromScale(0.84, 0.46), UDim2.fromScale(0.5, 0.48), Color3.fromRGB(255, 245, 160), Enum.Font.GothamBlack, Vector2.new(0.5, 0.5), 2)
+		corner(cd, IS_TOUCH and 60 or 12)
+		local cdTxt = label(b, "", UDim2.fromScale(0.84, 0.44), UDim2.fromScale(0.5, 0.48), Color3.fromRGB(255, 235, 130), Enum.Font.GothamBlack, Vector2.new(0.5, 0.5), 1.6)
 		cdTxt.ZIndex = 5; cdTxt.Visible = false
-		local ctc = Instance.new("UITextSizeConstraint"); ctc.MaxTextSize = 20; ctc.Parent = cdTxt
-		UI.buttons[d.id] = {btn = b, cd = cd, cdTxt = cdTxt, cdEnd = 0, cdLen = 1, base = d.color, icon = ic, img = img, name = nm}
+		local ctc = Instance.new("UITextSizeConstraint"); ctc.MaxTextSize = 19; ctc.Parent = cdTxt
+		UI.buttons[d.id] = {btn = b, stroke = bStr, cd = cd, cdTxt = cdTxt, cdEnd = 0, cdLen = 1, base = d.color, icon = ic, img = img, name = nm}
 	end
 	UI.buttons.m1.icon.Text = "👊"; UI.buttons.dash.icon.Text = "💨"; UI.buttons.block.icon.Text = "🛡"; UI.buttons.run.icon.Text = "🏃"; UI.buttons.jump.icon.Text = "⏫"
-	UI.buttons.jump.name.TextColor3 = Color3.fromRGB(60, 50, 90)
+	UI.buttons.jump.name.TextColor3 = IS_TOUCH and Color3.fromRGB(35, 40, 65) or Color3.fromRGB(240, 245, 255)
 
-	-- roster tim (kiri &amp; kanan atas)
+	-- roster tim (cadangan)
 	for _, key in ipairs({"A", "B"}) do
 		local f = Instance.new("Frame")
 		f.BackgroundTransparency = 1; f.Size = UDim2.new(0, 150, 0, 260)
@@ -4728,36 +4938,36 @@ do
 		f.AnchorPoint = key == "A" and Vector2.new(0, 0) or Vector2.new(1, 0)
 		f.Visible = false; f.Parent = hud
 		local lay = Instance.new("UIListLayout"); lay.Padding = UDim.new(0, 3); lay.SortOrder = Enum.SortOrder.LayoutOrder; lay.Parent = f
-		local head = label(f, "TIM " .. C.TEAMS[key].name, UDim2.new(1, 0, 0, 18), UDim2.new(), C.TEAMS[key].color)
+		local head = label(f, "TIM " .. C.TEAMS[key].name, UDim2.new(1, 0, 0, 18), UDim2.new(), C.TEAMS[key].color, Enum.Font.GothamBlack)
 		head.LayoutOrder = 0
 		UI.roster[key] = {frame = f, rows = {}}
 	end
 
-	-- skor &amp; ronde mini
-	local score = Instance.new("Frame"); score.BackgroundColor3 = Color3.fromRGB(26, 22, 46); score.BackgroundTransparency = 0.15
-	score.Size = UDim2.new(0, 156, 0, 36); score.AnchorPoint = Vector2.new(0.5, 0); score.Position = UDim2.new(0.5, 0, 0, 6); score.Visible = false; score.Parent = hud
-	corner(score, 14); stroke(score, 2.5, Color3.fromRGB(255, 220, 90))
-	UI.scoreA = label(score, "0", UDim2.new(0.34, 0, 0.82, 0), UDim2.new(0.04, 0, 0.09, 0), C.TEAMS.A.color, Enum.Font.LuckiestGuy, nil, 2)
-	label(score, "VS", UDim2.new(0.24, 0, 0.56, 0), UDim2.new(0.38, 0, 0.22, 0), Color3.fromRGB(240, 240, 255), Enum.Font.GothamBlack, nil, 1.5)
-	UI.scoreB = label(score, "0", UDim2.new(0.34, 0, 0.82, 0), UDim2.new(0.62, 0, 0.09, 0), C.TEAMS.B.color, Enum.Font.LuckiestGuy, nil, 2)
-	local rPill = Instance.new("Frame"); rPill.Size = UDim2.new(0, 118, 0, 20); rPill.AnchorPoint = Vector2.new(0.5, 0); rPill.Position = UDim2.new(0.5, 0, 1, 4)
-	rPill.BackgroundColor3 = Color3.fromRGB(36, 30, 64); rPill.Parent = score
-	corner(rPill, 10); stroke(rPill, 1.8, Color3.fromRGB(255, 220, 90))
-	UI.roundTxt = label(rPill, "RONDE 1/3", UDim2.fromScale(0.92, 0.84), UDim2.fromScale(0.04, 0.08), Color3.fromRGB(255, 235, 130), Enum.Font.FredokaOne, nil, 1.5)
+	-- skor &amp; ronde esports
+	local score = Instance.new("Frame"); score.BackgroundColor3 = OBSIDIAN; score.BackgroundTransparency = 0.1
+	score.Size = UDim2.new(0, 168, 0, 38); score.AnchorPoint = Vector2.new(0.5, 0); score.Position = UDim2.new(0.5, 0, 0, 8); score.Visible = false; score.Parent = hud
+	corner(score, 12); stroke(score, 2, Color3.fromRGB(255, 204, 70))
+	UI.scoreA = label(score, "0", UDim2.new(0.34, 0, 0.82, 0), UDim2.new(0.04, 0, 0.09, 0), C.TEAMS.A.color, Enum.Font.GothamBlack, nil, 1.8)
+	label(score, "VS", UDim2.new(0.24, 0, 0.56, 0), UDim2.new(0.38, 0, 0.22, 0), Color3.fromRGB(220, 228, 250), Enum.Font.GothamBlack, nil, 1.2)
+	UI.scoreB = label(score, "0", UDim2.new(0.34, 0, 0.82, 0), UDim2.new(0.62, 0, 0.09, 0), C.TEAMS.B.color, Enum.Font.GothamBlack, nil, 1.8)
+	local rPill = Instance.new("Frame"); rPill.Size = UDim2.new(0, 122, 0, 20); rPill.AnchorPoint = Vector2.new(0.5, 0); rPill.Position = UDim2.new(0.5, 0, 1, 5)
+	rPill.BackgroundColor3 = OBS_CARD; rPill.Parent = score
+	corner(rPill, 8); stroke(rPill, 1.5, Color3.fromRGB(255, 204, 70))
+	UI.roundTxt = label(rPill, "RONDE 1/3", UDim2.fromScale(0.92, 0.84), UDim2.fromScale(0.04, 0.08), Color3.fromRGB(255, 232, 130), Enum.Font.GothamBold, nil, 1)
 	UI.score = score
 
-	-- banner tengah (kecil, tidak menutupi layar)
-	local banner = label(hud, "", UDim2.new(0, 520, 0, 56), UDim2.new(0.5, 0, 0.26, 0), Color3.fromRGB(255, 225, 60), nil, Vector2.new(0.5, 0.5), 3.5)
+	-- banner tengah
+	local banner = label(hud, "", UDim2.new(0, 560, 0, 56), UDim2.new(0.5, 0, 0.26, 0), Color3.fromRGB(255, 225, 60), Enum.Font.GothamBlack, Vector2.new(0.5, 0.5), 3)
 	banner.ZIndex = 20; banner.Visible = false
 	UI.banner = banner
-	local sub = label(hud, "", UDim2.new(0, 460, 0, 24), UDim2.new(0.5, 0, 0.26, 40), Color3.new(1, 1, 1), Enum.Font.FredokaOne, Vector2.new(0.5, 0.5), 2)
+	local sub = label(hud, "", UDim2.new(0, 480, 0, 24), UDim2.new(0.5, 0, 0.26, 40), Color3.fromRGB(230, 236, 255), Enum.Font.GothamBold, Vector2.new(0.5, 0.5), 1.8)
 	sub.ZIndex = 20; sub.Visible = false
 	UI.sub = sub
 
 	-- kill feed
-	local feed = Instance.new("Frame"); feed.BackgroundTransparency = 1; feed.Size = UDim2.new(0, 300, 0, 110)
-	feed.AnchorPoint = Vector2.new(0.5, 0); feed.Position = UDim2.new(0.5, 0, 0, IS_TOUCH and 100 or 60); feed.Parent = hud
-	local fl = Instance.new("UIListLayout"); fl.Padding = UDim.new(0, 2); fl.HorizontalAlignment = Enum.HorizontalAlignment.Center; fl.Parent = feed
+	local feed = Instance.new("Frame"); feed.BackgroundTransparency = 1; feed.Size = UDim2.new(0, 320, 0, 110)
+	feed.AnchorPoint = Vector2.new(0.5, 0); feed.Position = UDim2.new(0.5, 0, 0, IS_TOUCH and 100 or 64); feed.Parent = hud
+	local fl = Instance.new("UIListLayout"); fl.Padding = UDim.new(0, 3); fl.HorizontalAlignment = Enum.HorizontalAlignment.Center; fl.Parent = feed
 	UI.feed = feed
 
 	-- kilat layar
@@ -4765,23 +4975,23 @@ do
 	flash.BackgroundTransparency = 1; flash.BorderSizePixel = 0; flash.ZIndex = 30; flash.Parent = hud
 	UI.flash = flash
 
-	-- panel antrean: info + tombol KELUAR (pemain terkunci melayang di pad)
-	local q = Instance.new("Frame"); q.BackgroundColor3 = Color3.fromRGB(34, 30, 56); q.Size = UDim2.new(0, 340, 0, 74)
-	q.AnchorPoint = Vector2.new(0.5, 1); q.Position = IS_TOUCH and UDim2.new(0.5, 0, 1, -16) or UDim2.new(0.5, 0, 1, -150)
+	-- panel antrean
+	local q = Instance.new("Frame"); q.BackgroundColor3 = OBSIDIAN; q.Size = UDim2.new(0, 350, 0, 78)
+	q.AnchorPoint = Vector2.new(0.5, 1); q.Position = IS_TOUCH and UDim2.new(0.5, 0, 1, -16) or UDim2.new(0.5, 0, 1, -155)
 	q.Visible = false; q.Parent = hud
-	corner(q, 14); stroke(q, 3)
-	UI.queueInfo = label(q, "", UDim2.new(1, -16, 0, 22), UDim2.new(0, 8, 0, 6), Color3.fromRGB(255, 240, 150), Enum.Font.FredokaOne, nil, 1.5)
-	local qb = Instance.new("TextButton"); qb.Size = UDim2.new(0, 200, 0, 34); qb.AnchorPoint = Vector2.new(0.5, 0)
-	qb.Position = UDim2.new(0.5, 0, 0, 33); qb.BackgroundColor3 = Color3.fromRGB(255, 80, 90); qb.Text = ""; qb.Parent = q
-	corner(qb, 17); stroke(qb, 2.5)
-	label(qb, "✖ KELUAR ANTREAN", UDim2.new(1, -16, 0.75, 0), UDim2.new(0, 8, 0.12, 0), Color3.new(1, 1, 1), nil, nil, 2)
+	corner(q, 14); stroke(q, 2.5, Color3.fromRGB(80, 200, 255))
+	UI.queueInfo = label(q, "", UDim2.new(1, -16, 0, 22), UDim2.new(0, 8, 0, 7), Color3.fromRGB(255, 235, 140), Enum.Font.GothamBold, nil, 1.4)
+	local qb = Instance.new("TextButton"); qb.Size = UDim2.new(0, 210, 0, 34); qb.AnchorPoint = Vector2.new(0.5, 0)
+	qb.Position = UDim2.new(0.5, 0, 0, 35); qb.BackgroundColor3 = Color3.fromRGB(195, 42, 68); qb.Text = ""; qb.Parent = q
+	corner(qb, 10); stroke(qb, 2, Color3.fromRGB(255, 125, 145))
+	label(qb, "✖ KELUAR ANTREAN", UDim2.new(1, -16, 0.75, 0), UDim2.new(0, 8, 0.12, 0), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.5)
 	UI.queuePanel, UI.queueBtn = q, qb
 
 	-- cut-in ultimate
 	local cut = Instance.new("Frame"); cut.Size = UDim2.new(1, 0, 0, 96); cut.AnchorPoint = Vector2.new(0, 0.5)
-	cut.Position = UDim2.new(-1, 0, 0.45, 0); cut.BackgroundColor3 = Color3.fromRGB(20, 120, 220); cut.BorderSizePixel = 0
+	cut.Position = UDim2.new(-1, 0, 0.45, 0); cut.BackgroundColor3 = Color3.fromRGB(20, 110, 225); cut.BorderSizePixel = 0
 	cut.ZIndex = 25; cut.ClipsDescendants = true; cut.Parent = hud
-	stroke(cut, 4)
+	stroke(cut, 3, Color3.new(1, 1, 1))
 	for _ = 1, 24 do
 		local ln = Instance.new("Frame")
 		ln.BackgroundColor3 = Color3.new(1, 1, 1); ln.BorderSizePixel = 0; ln.ZIndex = 26
@@ -4790,9 +5000,9 @@ do
 		ln.BackgroundTransparency = RNG:NextNumber(0, 0.5)
 		ln.Parent = cut
 	end
-	UI.cutName = label(cut, "", UDim2.new(0.9, 0, 0, 34), UDim2.new(0.5, 0, 0.3, 0), Color3.new(1, 1, 1), nil, Vector2.new(0.5, 0.5), 3)
+	UI.cutName = label(cut, "", UDim2.new(0.9, 0, 0, 34), UDim2.new(0.5, 0, 0.3, 0), Color3.new(1, 1, 1), Enum.Font.GothamBlack, Vector2.new(0.5, 0.5), 2.5)
 	UI.cutName.ZIndex = 27
-	UI.cutSkill = label(cut, "", UDim2.new(0.9, 0, 0, 30), UDim2.new(0.5, 0, 0.72, 0), Color3.fromRGB(255, 230, 70), nil, Vector2.new(0.5, 0.5), 3)
+	UI.cutSkill = label(cut, "", UDim2.new(0.9, 0, 0, 30), UDim2.new(0.5, 0, 0.72, 0), Color3.fromRGB(255, 230, 80), Enum.Font.GothamBlack, Vector2.new(0.5, 0.5), 2.5)
 	UI.cutSkill.ZIndex = 27
 	UI.cut = cut
 end
@@ -4800,8 +5010,8 @@ end
 function UI.showBanner(text, color, subText, dur)
 	local b = UI.banner
 	b.Text = text; b.TextColor3 = color or Color3.fromRGB(255, 225, 60); b.Visible = true
-	b.Size = UDim2.new(0, 200, 0, 22)
-	tween(b, 0.18, {Size = UDim2.new(0, 520, 0, 56)}, Enum.EasingStyle.Back)
+	b.Size = UDim2.new(0, 220, 0, 24)
+	tween(b, 0.18, {Size = UDim2.new(0, 560, 0, 56)}, Enum.EasingStyle.Back)
 	UI.sub.Visible = subText ~= nil
 	UI.sub.Text = subText or ""
 	local token = {}
@@ -4816,14 +5026,14 @@ function UI.screenFlash(alpha, color, dur)
 	tween(UI.flash, dur or 0.25, {BackgroundTransparency = 1})
 end
 function UI.feedLine(text, color)
-	local t = UI.label(UI.feed, text, UDim2.new(1, 0, 0, 16), UDim2.new(), color or Color3.new(1, 1, 1), Enum.Font.FredokaOne, nil, 1.5)
+	local t = UI.label(UI.feed, text, UDim2.new(1, 0, 0, 17), UDim2.new(), color or Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 1.4)
 	task.delay(4, function() if t.Parent then tween(t, 0.4, {TextTransparency = 1}); task.delay(0.45, function() t:Destroy() end) end end)
 	local kids = {}
 	for _, c in ipairs(UI.feed:GetChildren()) do if c:IsA("TextLabel") then table.insert(kids, c) end end
 	if #kids &gt; 5 then kids[1]:Destroy() end
 end
 function UI.cutIn(name, teamKey, skillName, color)
-	UI.cut.BackgroundColor3 = color or ((teamKey == "B") and Color3.fromRGB(220, 60, 80) or Color3.fromRGB(20, 120, 220))
+	UI.cut.BackgroundColor3 = color or ((teamKey == "B") and Color3.fromRGB(210, 45, 75) or Color3.fromRGB(20, 110, 225))
 	UI.cutName.Text = name
 	UI.cutSkill.Text = "ULTIMATE: " .. string.upper(skillName or "")
 	UI.cut.Position = UDim2.new(-1, 0, 0.45, 0)
@@ -4841,14 +5051,14 @@ function UI.setRoster(r)
 		local box = UI.roster[key]
 		for _, row in pairs(box.rows) do row.frame:Destroy() end
 		box.rows = {}
-		box.frame.Visible = false   -- v4: daftar tim di layar diganti skor kecil
+		box.frame.Visible = false
 		for i, e in ipairs(r[key]) do
-			local f = Instance.new("Frame"); f.Size = UDim2.new(1, 0, 0, 24); f.BackgroundColor3 = Color3.fromRGB(40, 36, 60)
+			local f = Instance.new("Frame"); f.Size = UDim2.new(1, 0, 0, 24); f.BackgroundColor3 = Color3.fromRGB(22, 26, 44)
 			f.LayoutOrder = i; f.Parent = box.frame
 			UI.corner(f, 7); UI.stroke(f, 1.5)
-			local nm = UI.label(f, e.name, UDim2.new(1, -8, 0, 12), UDim2.new(0, 4, 0, 1), Color3.new(1, 1, 1), Enum.Font.FredokaOne, nil, 1)
+			local nm = UI.label(f, e.name, UDim2.new(1, -8, 0, 12), UDim2.new(0, 4, 0, 1), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 1)
 			nm.TextXAlignment = key == "A" and Enum.TextXAlignment.Left or Enum.TextXAlignment.Right
-			local bg = Instance.new("Frame"); bg.Size = UDim2.new(1, -8, 0, 6); bg.Position = UDim2.new(0, 4, 0, 15); bg.BackgroundColor3 = Color3.fromRGB(20, 18, 30); bg.Parent = f
+			local bg = Instance.new("Frame"); bg.Size = UDim2.new(1, -8, 0, 6); bg.Position = UDim2.new(0, 4, 0, 15); bg.BackgroundColor3 = Color3.fromRGB(14, 16, 26); bg.Parent = f
 			UI.corner(bg, 3)
 			local fill = Instance.new("Frame"); fill.Size = UDim2.fromScale(1, 1); fill.BackgroundColor3 = C.TEAMS[key].color; fill.Parent = bg
 			UI.corner(fill, 3)
@@ -4857,7 +5067,6 @@ function UI.setRoster(r)
 			box.rows[e.uid] = {frame = f, fill = fill, state = e.state}
 		end
 	end
-	-- skor kecil di atas: jumlah pemain yang masih bertahan per tim
 	local alive = {A = 0, B = 0}
 	for _, key in ipairs({"A", "B"}) do
 		for _, e in ipairs(r[key]) do if e.state == "active" then alive[key] += 1 end end
@@ -4876,7 +5085,7 @@ function UI.hideRoster()
 	UI.score.Visible = false
 	UI.topL.Visible = true
 end
--- ikon &amp; nama skill di tombol
+-- ikon &amp; nama skill/senjata di tombol hotbar
 function UI.refreshSkillButtons()
 	for _, slot in ipairs({"s1", "s2", "s3", "ult"}) do
 		local attr = slot == "ult" and "AP_Ult" or ("AP_" .. string.upper(slot))
@@ -4885,9 +5094,14 @@ function UI.refreshSkillButtons()
 		if sk and b then
 			b.icon.Text = sk.icon
 			b.base = sk.color2
-			b.btn.BackgroundColor3 = sk.color2
+			if IS_TOUCH then
+				b.btn.BackgroundColor3 = sk.color2
+			else
+				b.btn.BackgroundColor3 = Color3.fromRGB(22, 26, 44)
+				if b.stroke then b.stroke.Color = sk.color2 end
+			end
 			local nm = sk.name
-			if #nm &gt; 12 then nm = nm:sub(1, 11) .. "." end
+			if #nm &gt; 11 then nm = nm:sub(1, 10) .. "." end
 			b.name.Text = nm
 			local icon = AS.thumbId(AS.skillFolder(sk), "Ikon")
 			setUiIcon(b.img, b.icon, icon, sk.icon)
@@ -4898,59 +5112,78 @@ function UI.refreshSkillButtons()
 	if w and bm then
 		local icon = AS.thumbId(AS.weaponFolder(w), "Ikon")
 		setUiIcon(bm.img, bm.icon, icon, w.icon or "👊")
+		local wShort = w.id == "tinju" and "TINJU" or string.upper(w.name)
+		if #wShort &gt; 11 then wShort = wShort:sub(1, 10) .. "." end
+		bm.name.Text = wShort
+		if not IS_TOUCH and bm.stroke then bm.stroke.Color = w.color or Color3.fromRGB(255, 198, 65) end
 	end
 end
 
 -- ==================================================================
--- TOKO
+-- TOKO &amp; INVENTORI (Beli / Gacha masuk Inventori, Setting Slot di Inventori)
 -- ==================================================================
 local SHOP = {tab = "skill", open = false}
+local INV = {tab = "weapon", open = false}
+local function anyModalOpen()
+	return SHOP.open or INV.open or SHOP.gachaOpen or SHOP.donateOpen or SHOP.adminOpen
+end
+
 do
 	local g = UI.shopGui
 	local root = Instance.new("Frame")
-	root.Size = UDim2.fromScale(0.9, 0.86); root.AnchorPoint = Vector2.new(0.5, 0.5); root.Position = UDim2.fromScale(0.5, 0.52)
-	root.BackgroundColor3 = Color3.fromRGB(34, 30, 56); root.Visible = false; root.Parent = g
-	UI.corner(root, 16); UI.stroke(root, 4)
+	root.Size = UDim2.fromScale(0.9, 0.86); root.AnchorPoint = Vector2.new(0.5, 0.5); root.Position = UDim2.fromScale(0.5, 0.51)
+	root.BackgroundColor3 = Color3.fromRGB(14, 17, 30); root.Visible = false; root.Parent = g
+	UI.corner(root, 16); UI.stroke(root, 2.5, Color3.fromRGB(235, 70, 145))
 	local ar = Instance.new("UIAspectRatioConstraint"); ar.AspectRatio = 1.75; ar.Parent = root
 	local sz = Instance.new("UISizeConstraint"); sz.MaxSize = Vector2.new(980, 560); sz.Parent = root
 	SHOP.root = root
 	local bgId = AS.generalThumb("UI", "LatarToko")
 	if bgId then
 		local bg = Instance.new("ImageLabel"); bg.BackgroundTransparency = 1; bg.Image = bgId; bg.ScaleType = Enum.ScaleType.Crop
-		bg.Size = UDim2.fromScale(1, 1); bg.ImageTransparency = 0.15; bg.ZIndex = 0; bg.Parent = root
+		bg.Size = UDim2.fromScale(1, 1); bg.ImageTransparency = 0.72; bg.ZIndex = 0; bg.Parent = root
 		UI.corner(bg, 16)
 	end
-	local head = Instance.new("Frame"); head.Size = UDim2.fromScale(1, 0.12); head.BackgroundColor3 = Color3.fromRGB(235, 65, 125); head.Parent = root
+	local head = Instance.new("Frame"); head.Size = UDim2.fromScale(1, 0.125); head.BackgroundColor3 = Color3.fromRGB(24, 28, 48); head.Parent = root
 	UI.corner(head, 16)
-	local hGrad = Instance.new("UIGradient"); hGrad.Color = ColorSequence.new(Color3.fromRGB(255, 95, 145), Color3.fromRGB(165, 55, 195)); hGrad.Parent = head
-	local hTitle = UI.label(head, "🛒 TOKO POWER", UDim2.fromScale(0.45, 0.72), UDim2.fromScale(0.025, 0.14), Color3.new(1, 1, 1), Enum.Font.LuckiestGuy, nil, 2.5)
+	local hGrad = Instance.new("UIGradient"); hGrad.Color = ColorSequence.new(Color3.fromRGB(210, 48, 125), Color3.fromRGB(110, 42, 185)); hGrad.Parent = head
+	local hTitle = UI.label(head, "🛒 TOKO POWER", UDim2.fromScale(0.38, 0.7), UDim2.fromScale(0.025, 0.15), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8)
 	hTitle.TextXAlignment = Enum.TextXAlignment.Left
-	local coinPill = Instance.new("Frame"); coinPill.Size = UDim2.fromScale(0.24, 0.7); coinPill.Position = UDim2.fromScale(0.63, 0.15)
-	coinPill.BackgroundColor3 = Color3.fromRGB(34, 24, 58); coinPill.Parent = head
-	UI.corner(coinPill, 12); UI.stroke(coinPill, 2, Color3.fromRGB(255, 220, 80))
-	SHOP.coin = UI.label(coinPill, "🪙 0", UDim2.fromScale(0.9, 0.8), UDim2.fromScale(0.05, 0.1), Color3.fromRGB(255, 235, 120), Enum.Font.FredokaOne, nil, 1.8)
-	local close = Instance.new("TextButton"); close.Size = UDim2.fromScale(0.07, 0.76); close.Position = UDim2.fromScale(0.91, 0.12)
-	close.BackgroundColor3 = Color3.fromRGB(50, 38, 82); close.Text = "✖"; close.TextScaled = true; close.Font = Enum.Font.GothamBlack
+
+	local toInvBtn = Instance.new("TextButton"); toInvBtn.Size = UDim2.fromScale(0.22, 0.72); toInvBtn.Position = UDim2.fromScale(0.41, 0.14)
+	toInvBtn.BackgroundColor3 = Color3.fromRGB(20, 128, 134); toInvBtn.Text = "🎒 INVENTORI"; toInvBtn.TextScaled = true
+	toInvBtn.Font = Enum.Font.GothamBlack; toInvBtn.TextColor3 = Color3.new(1, 1, 1); toInvBtn.Parent = head
+	UI.corner(toInvBtn, 10); UI.stroke(toInvBtn, 2, Color3.fromRGB(90, 240, 230))
+	local tic = Instance.new("UITextSizeConstraint"); tic.MaxTextSize = 15; tic.Parent = toInvBtn
+
+	local coinPill = Instance.new("Frame"); coinPill.Size = UDim2.fromScale(0.23, 0.72); coinPill.Position = UDim2.fromScale(0.65, 0.14)
+	coinPill.BackgroundColor3 = Color3.fromRGB(14, 17, 30); coinPill.Parent = head
+	UI.corner(coinPill, 10); UI.stroke(coinPill, 2, Color3.fromRGB(255, 205, 65))
+	SHOP.coin = UI.label(coinPill, "🪙 0", UDim2.fromScale(0.9, 0.78), UDim2.fromScale(0.05, 0.11), Color3.fromRGB(255, 232, 120), Enum.Font.GothamBlack, nil, 1.4)
+
+	local close = Instance.new("TextButton"); close.Size = UDim2.fromScale(0.075, 0.74); close.Position = UDim2.fromScale(0.905, 0.13)
+	close.BackgroundColor3 = Color3.fromRGB(45, 32, 62); close.Text = "✖"; close.TextScaled = true; close.Font = Enum.Font.GothamBlack
 	close.TextColor3 = Color3.new(1, 1, 1); close.Parent = head
-	UI.corner(close, 10); UI.stroke(close, 2)
-	local ctc = Instance.new("UITextSizeConstraint"); ctc.MaxTextSize = 22; ctc.Parent = close
+	UI.corner(close, 10); UI.stroke(close, 2, Color3.fromRGB(255, 110, 130))
+	local ctc = Instance.new("UITextSizeConstraint"); ctc.MaxTextSize = 20; ctc.Parent = close
 	SHOP.closeBtn = close
-	-- tab
-	local tabs = Instance.new("Frame"); tabs.BackgroundTransparency = 1; tabs.Size = UDim2.fromScale(0.96, 0.085); tabs.Position = UDim2.fromScale(0.02, 0.135); tabs.Parent = root
+
+	-- tab toko
+	local tabs = Instance.new("Frame"); tabs.BackgroundTransparency = 1; tabs.Size = UDim2.fromScale(0.96, 0.085); tabs.Position = UDim2.fromScale(0.02, 0.14); tabs.Parent = root
 	local tl = Instance.new("UIListLayout"); tl.FillDirection = Enum.FillDirection.Horizontal; tl.Padding = UDim.new(0.012, 0); tl.Parent = tabs
 	SHOP.tabBtns = {}
 	for _, t in ipairs({{"skill", "⚡ SKILL"}, {"ult", "💥 ULTI"}, {"weapon", "⚔️ SENJATA"}, {"title", "👑 TITLE"}, {"aura", "✨ AURA"}}) do
-		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.19, 1); b.BackgroundColor3 = Color3.fromRGB(62, 52, 102)
-		b.Text = t[2]; b.TextScaled = true; b.Font = Enum.Font.FredokaOne; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = tabs
-		UI.corner(b, 10); UI.stroke(b, 2)
-		local tc = Instance.new("UITextSizeConstraint"); tc.MaxTextSize = 18; tc.Parent = b
+		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.19, 1); b.BackgroundColor3 = Color3.fromRGB(28, 33, 56)
+		b.Text = t[2]; b.TextScaled = true; b.Font = Enum.Font.GothamBold; b.TextColor3 = Color3.fromRGB(215, 224, 250); b.Parent = tabs
+		UI.corner(b, 10); UI.stroke(b, 1.8, Color3.fromRGB(70, 86, 135))
+		local tc = Instance.new("UITextSizeConstraint"); tc.MaxTextSize = 16; tc.Parent = b
 		SHOP.tabBtns[t[1]] = b
 	end
-	local grid = Instance.new("ScrollingFrame"); grid.Size = UDim2.fromScale(0.96, 0.57); grid.Position = UDim2.fromScale(0.02, 0.235)
-	grid.BackgroundColor3 = Color3.fromRGB(22, 18, 38); grid.BackgroundTransparency = 0.45
+
+	local grid = Instance.new("ScrollingFrame"); grid.Size = UDim2.fromScale(0.96, 0.65); grid.Position = UDim2.fromScale(0.02, 0.24)
+	grid.BackgroundColor3 = Color3.fromRGB(18, 22, 38); grid.BackgroundTransparency = 0.2
 	grid.ScrollBarThickness = 6; grid.AutomaticCanvasSize = Enum.AutomaticSize.Y; grid.CanvasSize = UDim2.new()
 	grid.BorderSizePixel = 0; grid.Parent = root
-	UI.corner(grid, 12)
+	UI.corner(grid, 12); UI.stroke(grid, 1.5, Color3.fromRGB(50, 62, 100))
 	local gl = Instance.new("UIGridLayout"); gl.CellPadding = UDim2.new(0, 10, 0, 10); gl.SortOrder = Enum.SortOrder.LayoutOrder; gl.Parent = grid
 	local pad = Instance.new("UIPadding"); pad.PaddingTop = UDim.new(0, 8); pad.PaddingLeft = UDim.new(0, 8); pad.PaddingRight = UDim.new(0, 8); pad.PaddingBottom = UDim.new(0, 8); pad.Parent = grid
 	SHOP.grid, SHOP.gl = grid, gl
@@ -4958,49 +5191,155 @@ do
 		local w = grid.AbsoluteSize.X
 		local cols = w &lt; 560 and 3 or 4
 		local cw = math.floor((w - 20 - (cols - 1) * 10) / cols)
-		gl.CellSize = UDim2.new(0, cw, 0, math.floor(cw * 0.68))
+		gl.CellSize = UDim2.new(0, cw, 0, math.floor(cw * 0.72))
 	end
 	grid:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
 	SHOP.relayout = relayout
-	-- loadout
-	local lo = Instance.new("Frame"); lo.Size = UDim2.fromScale(0.96, 0.15); lo.Position = UDim2.fromScale(0.02, 0.83); lo.BackgroundColor3 = Color3.fromRGB(24, 20, 40); lo.Parent = root
-	UI.corner(lo, 12); UI.stroke(lo, 2)
-	local ll = Instance.new("UIListLayout"); ll.FillDirection = Enum.FillDirection.Horizontal; ll.Padding = UDim.new(0.01, 0); ll.VerticalAlignment = Enum.VerticalAlignment.Center; ll.HorizontalAlignment = Enum.HorizontalAlignment.Center; ll.Parent = lo
-	SHOP.slots = {}
-	for _, sl in ipairs({{"s1", "SLOT 1 [E]"}, {"s2", "SLOT 2 [R]"}, {"s3", "SLOT 3 [T]"}, {"ult", "ULTI [F]"}, {"weapon", "SENJATA"}, {"title", "TITLE"}}) do
-		local f = Instance.new("Frame"); f.Size = UDim2.fromScale(0.155, 0.85); f.BackgroundColor3 = Color3.fromRGB(60, 50, 90); f.Parent = lo
-		UI.corner(f, 10); UI.stroke(f, 2)
-		UI.label(f, sl[2], UDim2.fromScale(0.94, 0.3), UDim2.fromScale(0.03, 0.04), Color3.fromRGB(200, 200, 255), Enum.Font.GothamBold, nil, 1)
-		local v = UI.label(f, "-", UDim2.fromScale(0.94, 0.5), UDim2.fromScale(0.03, 0.42), Color3.new(1, 1, 1), Enum.Font.FredokaOne, nil, 1.5)
-		SHOP.slots[sl[1]] = {frame = f, val = v}
+
+	-- footer info toko
+	local foot = Instance.new("Frame"); foot.Size = UDim2.fromScale(0.96, 0.08); foot.Position = UDim2.fromScale(0.02, 0.905)
+	foot.BackgroundColor3 = Color3.fromRGB(20, 25, 44); foot.Parent = root
+	UI.corner(foot, 10); UI.stroke(foot, 1.5, Color3.fromRGB(58, 72, 114))
+	UI.label(foot, "💡 Item yang dibeli / didapat dari Gacha otomatis masuk ke 🎒 Inventori untuk dipasang atau atur slot!", UDim2.fromScale(0.96, 0.72), UDim2.fromScale(0.02, 0.14), Color3.fromRGB(185, 225, 255), Enum.Font.GothamMedium, nil, 0)
+
+	SHOP.msg = UI.label(root, "", UDim2.fromScale(0.7, 0.055), UDim2.fromScale(0.15, -0.068), Color3.fromRGB(255, 240, 150), Enum.Font.GothamBlack, nil, 1.8)
+	SHOP.toInvBtn = toInvBtn
+end
+
+-- MODAL INVENTORI &amp; LOADOUT KHUSUS
+do
+	local g = UI.shopGui
+	local root = Instance.new("Frame")
+	root.Size = UDim2.fromScale(0.9, 0.86); root.AnchorPoint = Vector2.new(0.5, 0.5); root.Position = UDim2.fromScale(0.5, 0.51)
+	root.BackgroundColor3 = Color3.fromRGB(13, 17, 30); root.Visible = false; root.Parent = g
+	UI.corner(root, 16); UI.stroke(root, 2.5, Color3.fromRGB(65, 225, 215))
+	local ar = Instance.new("UIAspectRatioConstraint"); ar.AspectRatio = 1.75; ar.Parent = root
+	local sz = Instance.new("UISizeConstraint"); sz.MaxSize = Vector2.new(980, 560); sz.Parent = root
+	INV.root = root
+
+	local head = Instance.new("Frame"); head.Size = UDim2.fromScale(1, 0.125); head.BackgroundColor3 = Color3.fromRGB(22, 34, 52); head.Parent = root
+	UI.corner(head, 16)
+	local hGrad = Instance.new("UIGradient"); hGrad.Color = ColorSequence.new(Color3.fromRGB(18, 128, 145), Color3.fromRGB(48, 72, 190)); hGrad.Parent = head
+	local hTitle = UI.label(head, "🎒 INVENTORI &amp; LOADOUT", UDim2.fromScale(0.46, 0.72), UDim2.fromScale(0.025, 0.14), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8)
+	hTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+	local toShopBtn = Instance.new("TextButton"); toShopBtn.Size = UDim2.fromScale(0.2, 0.72); toShopBtn.Position = UDim2.fromScale(0.51, 0.14)
+	toShopBtn.BackgroundColor3 = Color3.fromRGB(190, 42, 105); toShopBtn.Text = "🛒 KE TOKO"; toShopBtn.TextScaled = true
+	toShopBtn.Font = Enum.Font.GothamBlack; toShopBtn.TextColor3 = Color3.new(1, 1, 1); toShopBtn.Parent = head
+	UI.corner(toShopBtn, 10); UI.stroke(toShopBtn, 2, Color3.fromRGB(255, 125, 185))
+	local tsc = Instance.new("UITextSizeConstraint"); tsc.MaxTextSize = 15; tsc.Parent = toShopBtn
+
+	local coinPill = Instance.new("Frame"); coinPill.Size = UDim2.fromScale(0.17, 0.72); coinPill.Position = UDim2.fromScale(0.725, 0.14)
+	coinPill.BackgroundColor3 = Color3.fromRGB(13, 17, 30); coinPill.Parent = head
+	UI.corner(coinPill, 10); UI.stroke(coinPill, 2, Color3.fromRGB(255, 205, 65))
+	INV.coin = UI.label(coinPill, "🪙 0", UDim2.fromScale(0.9, 0.78), UDim2.fromScale(0.05, 0.11), Color3.fromRGB(255, 232, 120), Enum.Font.GothamBlack, nil, 1.4)
+
+	local close = Instance.new("TextButton"); close.Size = UDim2.fromScale(0.075, 0.74); close.Position = UDim2.fromScale(0.91, 0.13)
+	close.BackgroundColor3 = Color3.fromRGB(36, 40, 66); close.Text = "✖"; close.TextScaled = true; close.Font = Enum.Font.GothamBlack
+	close.TextColor3 = Color3.new(1, 1, 1); close.Parent = head
+	UI.corner(close, 10); UI.stroke(close, 2, Color3.fromRGB(255, 110, 130))
+	local ctc = Instance.new("UITextSizeConstraint"); ctc.MaxTextSize = 20; ctc.Parent = close
+	INV.closeBtn = close
+
+	-- Bar Loadout Aktif (7 slot yang bisa diklik untuk langsung buka tabnya)
+	local lo = Instance.new("Frame"); lo.Size = UDim2.fromScale(0.96, 0.145); lo.Position = UDim2.fromScale(0.02, 0.14); lo.BackgroundColor3 = Color3.fromRGB(20, 25, 44); lo.Parent = root
+	UI.corner(lo, 12); UI.stroke(lo, 1.8, Color3.fromRGB(58, 86, 132))
+	local ll = Instance.new("UIListLayout"); ll.FillDirection = Enum.FillDirection.Horizontal; ll.Padding = UDim.new(0.008, 0); ll.VerticalAlignment = Enum.VerticalAlignment.Center; ll.HorizontalAlignment = Enum.HorizontalAlignment.Center; ll.Parent = lo
+	INV.slots = {}
+	for _, sl in ipairs({
+		{"s1", "SLOT 1 [E]", "skill"},
+		{"s2", "SLOT 2 [R]", "skill"},
+		{"s3", "SLOT 3 [T]", "skill"},
+		{"ult", "ULTI [F]", "ult"},
+		{"weapon", "SENJATA", "weapon"},
+		{"aura", "AURA", "aura"},
+		{"title", "TITLE", "title"},
+	}) do
+		local f = Instance.new("TextButton"); f.Size = UDim2.fromScale(0.135, 0.84); f.BackgroundColor3 = Color3.fromRGB(28, 35, 60); f.Text = ""; f.Parent = lo
+		UI.corner(f, 9); UI.stroke(f, 1.6, Color3.fromRGB(80, 115, 175))
+		UI.label(f, sl[2], UDim2.fromScale(0.94, 0.32), UDim2.fromScale(0.03, 0.06), Color3.fromRGB(150, 215, 255), Enum.Font.GothamBold, nil, 0)
+		local v = UI.label(f, "-", UDim2.fromScale(0.92, 0.48), UDim2.fromScale(0.04, 0.43), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1)
+		local vtc = Instance.new("UITextSizeConstraint"); vtc.MaxTextSize = 13; vtc.Parent = v
+		f.Activated:Connect(function()
+			SND.play("step2", nil, 0.25, 1.6)
+			INV.tab = sl[3]
+			INV.render()
+		end)
+		INV.slots[sl[1]] = {frame = f, val = v}
 	end
-	-- pesan
-	SHOP.msg = UI.label(root, "", UDim2.fromScale(0.6, 0.05), UDim2.fromScale(0.2, 0.0), Color3.fromRGB(255, 240, 150), Enum.Font.FredokaOne, nil, 2)
-	SHOP.msg.Position = UDim2.fromScale(0.2, -0.065)
+
+	-- Tab Inventori
+	local tabs = Instance.new("Frame"); tabs.BackgroundTransparency = 1; tabs.Size = UDim2.fromScale(0.96, 0.08); tabs.Position = UDim2.fromScale(0.02, 0.30); tabs.Parent = root
+	local tl = Instance.new("UIListLayout"); tl.FillDirection = Enum.FillDirection.Horizontal; tl.Padding = UDim.new(0.012, 0); tl.Parent = tabs
+	INV.tabBtns = {}
+	for _, t in ipairs({{"weapon", "⚔️ SENJATA"}, {"aura", "✨ AURA"}, {"skill", "⚡ SKILL"}, {"ult", "💥 ULTI"}, {"title", "👑 TITLE"}}) do
+		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.19, 1); b.BackgroundColor3 = Color3.fromRGB(26, 32, 54)
+		b.Text = t[2]; b.TextScaled = true; b.Font = Enum.Font.GothamBold; b.TextColor3 = Color3.fromRGB(215, 224, 250); b.Parent = tabs
+		UI.corner(b, 10); UI.stroke(b, 1.8, Color3.fromRGB(68, 92, 145))
+		local tc = Instance.new("UITextSizeConstraint"); tc.MaxTextSize = 15; tc.Parent = b
+		INV.tabBtns[t[1]] = b
+	end
+
+	local grid = Instance.new("ScrollingFrame"); grid.Size = UDim2.fromScale(0.96, 0.59); grid.Position = UDim2.fromScale(0.02, 0.395)
+	grid.BackgroundColor3 = Color3.fromRGB(18, 22, 38); grid.BackgroundTransparency = 0.2
+	grid.ScrollBarThickness = 6; grid.AutomaticCanvasSize = Enum.AutomaticSize.Y; grid.CanvasSize = UDim2.new()
+	grid.BorderSizePixel = 0; grid.Parent = root
+	UI.corner(grid, 12); UI.stroke(grid, 1.5, Color3.fromRGB(50, 70, 115))
+	local gl = Instance.new("UIGridLayout"); gl.CellPadding = UDim2.new(0, 10, 0, 10); gl.SortOrder = Enum.SortOrder.LayoutOrder; gl.Parent = grid
+	local pad = Instance.new("UIPadding"); pad.PaddingTop = UDim.new(0, 8); pad.PaddingLeft = UDim.new(0, 8); pad.PaddingRight = UDim.new(0, 8); pad.PaddingBottom = UDim.new(0, 8); pad.Parent = grid
+	INV.grid, INV.gl = grid, gl
+	local function relayout()
+		local w = grid.AbsoluteSize.X
+		local cols = w &lt; 560 and 3 or 4
+		local cw = math.floor((w - 20 - (cols - 1) * 10) / cols)
+		gl.CellSize = UDim2.new(0, cw, 0, math.floor(cw * 0.72))
+	end
+	grid:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
+	INV.relayout = relayout
+
+	local emptyLbl = UI.label(grid, "", UDim2.fromScale(0.9, 0.28), UDim2.fromScale(0.05, 0.3), Color3.fromRGB(190, 205, 240), Enum.Font.GothamBold, nil, 0)
+	emptyLbl.TextWrapped = true; emptyLbl.Visible = false
+	INV.emptyLbl = emptyLbl
+
+	INV.msg = UI.label(root, "", UDim2.fromScale(0.7, 0.055), UDim2.fromScale(0.15, -0.068), Color3.fromRGB(145, 255, 210), Enum.Font.GothamBlack, nil, 1.8)
+	INV.toShopBtn = toShopBtn
+end
+
+function INV.markNew()
+	if UI.invDot then UI.invDot.Visible = true end
 end
 
 function SHOP.flashMsg(text, good)
-	SHOP.msg.Text = text
-	SHOP.msg.TextColor3 = good and Color3.fromRGB(150, 255, 150) or Color3.fromRGB(255, 160, 160)
+	local col = good and Color3.fromRGB(130, 255, 175) or Color3.fromRGB(255, 130, 145)
+	SHOP.msg.Text = text; SHOP.msg.TextColor3 = col
+	INV.msg.Text = text; INV.msg.TextColor3 = col
 	local tok = {}
 	SHOP.msgTok = tok
-	task.delay(2.2, function() if SHOP.msgTok == tok then SHOP.msg.Text = "" end end)
-end
-function SHOP.items()
-	local list = {}
-	if SHOP.tab == "skill" or SHOP.tab == "ult" then
-		for _, s in ipairs(S.SKILLS) do
-			if (SHOP.tab == "ult") == (s.kind == "ult") then table.insert(list, {kind = "skill", item = s, cat = "skills"}) end
+	task.delay(2.4, function()
+		if SHOP.msgTok == tok then
+			SHOP.msg.Text = ""
+			INV.msg.Text = ""
 		end
-	elseif SHOP.tab == "weapon" then
+	end)
+end
+
+local function listItemsForTab(tab)
+	local list = {}
+	if tab == "skill" or tab == "ult" then
+		for _, s in ipairs(S.SKILLS) do
+			if (tab == "ult") == (s.kind == "ult") then table.insert(list, {kind = "skill", item = s, cat = "skills"}) end
+		end
+	elseif tab == "weapon" then
 		for _, w in ipairs(S.WEAPONS) do table.insert(list, {kind = "weapon", item = w, cat = "weapons"}) end
-	elseif SHOP.tab == "aura" then
+	elseif tab == "aura" then
 		for _, a in ipairs(S.AURAS) do table.insert(list, {kind = "aura", item = a, cat = "auras"}) end
 	else
 		for _, t in ipairs(S.TITLES) do table.insert(list, {kind = "title", item = t, cat = "titles"}) end
 	end
 	return list
 end
+function SHOP.items() return listItemsForTab(SHOP.tab) end
+
 function SHOP.call(op, kind, id, slot)
 	local ok, res, msg, snap, extra = pcall(function() return ShopRF:InvokeServer(op, kind, id, slot) end)
 	if not ok then SHOP.flashMsg("Gagal terhubung", false) return end
@@ -5010,118 +5349,260 @@ function SHOP.call(op, kind, id, slot)
 		SND.play("hit", nil, 0.35, 0.55)
 	elseif res and op == "buy" then
 		SND.play("circle", nil, 0.6, 1.35)
+		INV.markNew()
 	elseif res and (op == "equip" or op == "equip_aura") then
 		SND.play("step2", nil, 0.35, 1.5)
 	end
 	SHOP.render()
+	INV.render()
 	UI.refreshSkillButtons()
 	return res, msg, extra
 end
+
+local function makeItemCard(parent, i, e, P, isInv)
+	local it = e.item
+	local equipped = false
+	if P then
+		if e.kind == "weapon" then equipped = P.loadout.weapon == it.id
+		elseif e.kind == "title" then equipped = P.loadout.title == it.id
+		elseif e.kind == "aura" then equipped = P.loadout.aura == it.id
+		else for _, sl in ipairs({"s1", "s2", "s3", "ult"}) do if P.loadout[sl] == it.id then equipped = sl end end end
+	end
+	local col = it.color2 or it.color or it.c2 or it.c1 or Color3.fromRGB(110, 150, 255)
+	if e.kind == "aura" and S.RARITY_COLORS[it.rarity] then col = S.RARITY_COLORS[it.rarity] end
+
+	local card = Instance.new("Frame"); card.LayoutOrder = i
+	card.BackgroundColor3 = equipped and Color3.fromRGB(22, 48, 46) or Color3.fromRGB(26, 31, 52)
+	card.Parent = parent
+	UI.corner(card, 12)
+	UI.stroke(card, equipped and 2.2 or 1.6, equipped and Color3.fromRGB(85, 240, 175) or Color3.fromRGB(60, 74, 118))
+
+	local strip = Instance.new("Frame"); strip.Size = UDim2.new(1, 0, 0, 4); strip.BackgroundColor3 = col
+	strip.BorderSizePixel = 0; strip.Parent = card
+
+	local iconBg = Instance.new("Frame"); iconBg.Size = UDim2.fromScale(0.28, 0.44); iconBg.Position = UDim2.fromScale(0.04, 0.09)
+	iconBg.BackgroundColor3 = Color3.fromRGB(16, 19, 34); iconBg.Parent = card
+	UI.corner(iconBg, 10); UI.stroke(iconBg, 1.8, col)
+	local iconTxt = e.kind == "title" and "🏷" or (it.icon or "?")
+	local icLbl = UI.label(iconBg, iconTxt, UDim2.fromScale(0.8, 0.8), UDim2.fromScale(0.1, 0.1), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 0)
+	if e.kind == "skill" or e.kind == "weapon" then
+		local icon = AS.thumbId(e.kind == "skill" and AS.skillFolder(it) or AS.weaponFolder(it), "Ikon")
+		if icon then
+			local im = Instance.new("ImageLabel"); im.BackgroundTransparency = 1; im.Size = UDim2.fromScale(1, 1); im.ScaleType = Enum.ScaleType.Fit; im.Parent = iconBg
+			setUiIcon(im, icLbl, icon, iconTxt)
+		end
+	end
+
+	local title = e.kind == "title" and it.text or it.name
+	local nm = UI.label(card, title, UDim2.fromScale(0.61, 0.2), UDim2.fromScale(0.35, 0.08), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.2)
+	nm.TextXAlignment = Enum.TextXAlignment.Left
+	local nmc = Instance.new("UITextSizeConstraint"); nmc.MaxTextSize = 16; nmc.Parent = nm
+	if e.kind == "title" then
+		local gr = Instance.new("UIGradient"); gr.Color = ColorSequence.new(it.c1, it.c2); gr.Parent = nm
+	end
+
+	local desc = ""
+	if e.kind == "skill" then desc = string.format("#%d • %s • CD %ds", it.n, it.desc, it.cd)
+	elseif e.kind == "weapon" then desc = string.format("DMG x%.2f • SPD x%.2f • RNG +%.1f", it.dmg, it.spd, it.range or 0)
+	elseif e.kind == "aura" then desc = string.format("[%s] %s", it.rarity, it.desc)
+	else desc = it.wins &gt; 0 and ("Butuh " .. it.wins .. " menang") or "Tampil di atas kepala" end
+	local dl = UI.label(card, desc, UDim2.fromScale(0.61, 0.31), UDim2.fromScale(0.35, 0.29), Color3.fromRGB(190, 202, 232), Enum.Font.GothamMedium, nil, 0)
+	dl.TextXAlignment = Enum.TextXAlignment.Left; dl.TextYAlignment = Enum.TextYAlignment.Top; dl.TextWrapped = true
+	local dlc = Instance.new("UITextSizeConstraint"); dlc.MaxTextSize = 12; dlc.MinTextSize = 8; dlc.Parent = dl
+
+	local function btn(text, bcol, x, w, fn, scol)
+		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(w, 0.26); b.Position = UDim2.fromScale(x, 0.68)
+		b.BackgroundColor3 = bcol; b.Text = text; b.TextScaled = true; b.Font = Enum.Font.GothamBold; b.TextColor3 = Color3.new(1, 1, 1)
+		b.Parent = card
+		UI.corner(b, 8); UI.stroke(b, 1.4, scol or Color3.fromRGB(14, 16, 28))
+		local btc = Instance.new("UITextSizeConstraint"); btc.MaxTextSize = 14; btc.MinTextSize = 8; btc.Parent = b
+		b.Activated:Connect(fn)
+		return b
+	end
+	return card, equipped, btn
+end
+
 function SHOP.render()
 	if not SHOP.root.Visible then return end
 	for _, c in ipairs(SHOP.grid:GetChildren()) do if c:IsA("Frame") then c:Destroy() end end
-	for t, b in pairs(SHOP.tabBtns) do b.BackgroundColor3 = (t == SHOP.tab) and Color3.fromRGB(255, 160, 60) or Color3.fromRGB(70, 60, 110) end
+	for t, b in pairs(SHOP.tabBtns) do
+		local active = (t == SHOP.tab)
+		b.BackgroundColor3 = active and Color3.fromRGB(205, 52, 118) or Color3.fromRGB(28, 33, 56)
+		b.TextColor3 = active and Color3.new(1, 1, 1) or Color3.fromRGB(185, 198, 230)
+	end
 	local P = PROFILE
 	SHOP.coin.Text = "🪙 " .. (P and P.coins or 0)
-	if P then
-		for key, sl in pairs(SHOP.slots) do
-			local id = P.loadout[key]
-			local txt = "-"
-			if key == "weapon" then local w = S.WEAPON_BY_ID[id]; txt = w and (w.icon .. " " .. w.name) or "-"
-			elseif key == "title" then local t = S.TITLE_BY_ID[id]; txt = t and t.text or "-"
-			else local s = S.BY_ID[id]; txt = s and (s.icon .. " " .. s.name) or "-" end
-			sl.val.Text = txt
-		end
-	end
 	for i, e in ipairs(SHOP.items()) do
 		local it = e.item
 		local owned = P and P.owned[e.cat] and P.owned[e.cat][it.id]
-		local equipped = false
-		if P then
-			if e.kind == "weapon" then equipped = P.loadout.weapon == it.id
-			elseif e.kind == "title" then equipped = P.loadout.title == it.id
-			elseif e.kind == "aura" then equipped = P.loadout.aura == it.id
-			else for _, sl in ipairs({"s1", "s2", "s3", "ult"}) do if P.loadout[sl] == it.id then equipped = sl end end end
-		end
-		local card = Instance.new("Frame"); card.LayoutOrder = i
-		card.BackgroundColor3 = equipped and Color3.fromRGB(70, 110, 80) or Color3.fromRGB(55, 48, 88); card.Parent = SHOP.grid
-		UI.corner(card, 12); UI.stroke(card, 2, equipped and Color3.fromRGB(150, 255, 150) or INK)
-		local col = it.color2 or it.color or it.c2 or Color3.new(1, 1, 1)
-		local iconBg = Instance.new("Frame"); iconBg.Size = UDim2.fromScale(0.28, 0.45); iconBg.Position = UDim2.fromScale(0.04, 0.06); iconBg.BackgroundColor3 = col; iconBg.Parent = card
-		UI.corner(iconBg, 12); UI.stroke(iconBg, 2)
-		local iconTxt = e.kind == "title" and "🏷" or (it.icon or "?")
-		local icLbl = UI.label(iconBg, iconTxt, UDim2.fromScale(0.8, 0.8), UDim2.fromScale(0.1, 0.1), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 0)
-		if e.kind == "skill" or e.kind == "weapon" then
-			local icon = AS.thumbId(e.kind == "skill" and AS.skillFolder(it) or AS.weaponFolder(it), "Ikon")
-			if icon then
-				local im = Instance.new("ImageLabel"); im.BackgroundTransparency = 1; im.Size = UDim2.fromScale(1, 1); im.ScaleType = Enum.ScaleType.Fit; im.Parent = iconBg
-				setUiIcon(im, icLbl, icon, iconTxt)
-			end
-		end
-		local title = e.kind == "title" and it.text or it.name
-		local nm = UI.label(card, title, UDim2.fromScale(0.61, 0.21), UDim2.fromScale(0.35, 0.06), Color3.new(1, 1, 1), Enum.Font.FredokaOne, nil, 1.5)
-		nm.TextXAlignment = Enum.TextXAlignment.Left
-		local nmc = Instance.new("UITextSizeConstraint"); nmc.MaxTextSize = 18; nmc.Parent = nm
-		if e.kind == "title" then
-			local gr = Instance.new("UIGradient"); gr.Color = ColorSequence.new(it.c1, it.c2); gr.Parent = nm
-		end
-		local desc = ""
-		if e.kind == "skill" then desc = string.format("#%d • %s • CD %ds", it.n, it.desc, it.cd)
-		elseif e.kind == "weapon" then desc = string.format("DMG x%.2f • SPD x%.2f", it.dmg, it.spd)
-		elseif e.kind == "aura" then desc = string.format("[%s] %s", it.rarity, it.desc)
-		else desc = it.wins &gt; 0 and ("Butuh " .. it.wins .. " kemenangan") or "Pajang di atas kepala" end
-		local dl = UI.label(card, desc, UDim2.fromScale(0.61, 0.31), UDim2.fromScale(0.35, 0.28), Color3.fromRGB(220, 224, 250), Enum.Font.GothamBold, nil, 0)
-		dl.TextXAlignment = Enum.TextXAlignment.Left; dl.TextYAlignment = Enum.TextYAlignment.Top; dl.TextWrapped = true
-		local dlc = Instance.new("UITextSizeConstraint"); dlc.MaxTextSize = 13; dlc.MinTextSize = 8; dlc.Parent = dl
-		-- tombol aksi
-		local function btn(text, color, x, w, fn)
-			local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(w, 0.27); b.Position = UDim2.fromScale(x, 0.67)
-			b.BackgroundColor3 = color; b.Text = text; b.TextScaled = true; b.Font = Enum.Font.FredokaOne; b.TextColor3 = Color3.new(1, 1, 1)
-			b.Parent = card
-			UI.corner(b, 8); UI.stroke(b, 1.5)
-			local btc = Instance.new("UITextSizeConstraint"); btc.MaxTextSize = 16; btc.MinTextSize = 9; btc.Parent = b
-			b.Activated:Connect(fn)
-			return b
-		end
+		local _, equipped, btn = makeItemCard(SHOP.grid, i, e, P, false)
 		if not owned then
 			if e.kind == "aura" then
-				btn("🎲 GACHA 500", Color3.fromRGB(165, 70, 255), 0.04, 0.92, function() SHOP.setOpen(false); if SHOP.openGacha then SHOP.openGacha(true) end end)
+				btn("🎲 GACHA 500", Color3.fromRGB(122, 48, 215), 0.04, 0.92, function()
+					SHOP.setOpen(false)
+					if SHOP.openGacha then SHOP.openGacha(true) end
+				end, Color3.fromRGB(195, 130, 255))
 			else
-				btn("BELI 🪙" .. it.price, Color3.fromRGB(255, 160, 40), 0.04, 0.92, function() SHOP.call("buy", e.kind, it.id) end)
-			end
-		elseif e.kind == "aura" then
-			btn(equipped and "LEPAS AURA" or "PASANG AURA", equipped and Color3.fromRGB(200, 90, 90) or Color3.fromRGB(90, 120, 230), 0.04, 0.92, function() SHOP.call("equip_aura", "aura", equipped and "" or it.id) end)
-		elseif e.kind == "skill" and it.kind == "skill" then
-			for si, sl in ipairs({"s1", "s2", "s3"}) do
-				local on = P and P.loadout[sl] == it.id
-				btn(on and ("✔" .. si) or ("SLOT " .. si), on and Color3.fromRGB(70, 180, 90) or Color3.fromRGB(90, 120, 230), 0.04 + (si - 1) * 0.31, 0.29, function() SHOP.call("equip", "skill", it.id, sl) end)
+				btn("BELI 🪙" .. it.price, Color3.fromRGB(215, 125, 25), 0.04, 0.92, function()
+					SHOP.call("buy", e.kind, it.id)
+				end, Color3.fromRGB(255, 200, 90))
 			end
 		else
-			btn(equipped and "TERPASANG ✔" or "PASANG", equipped and Color3.fromRGB(70, 180, 90) or Color3.fromRGB(90, 120, 230), 0.04, 0.92, function() SHOP.call("equip", e.kind, it.id) end)
+			btn(equipped and "✔ DIPAKAI • ATUR" or "✔ DI INVENTORI • ATUR", equipped and Color3.fromRGB(28, 138, 92) or Color3.fromRGB(32, 115, 155), 0.04, 0.92, function()
+				local targetTab = SHOP.tab
+				SHOP.setOpen(false)
+				INV.setOpen(true, targetTab)
+			end, equipped and Color3.fromRGB(100, 245, 175) or Color3.fromRGB(90, 215, 245))
 		end
 	end
 	SHOP.relayout()
 end
-function SHOP.setOpen(on)
+
+function INV.render()
+	if not INV.root.Visible then return end
+	for _, c in ipairs(INV.grid:GetChildren()) do if c:IsA("Frame") then c:Destroy() end end
+	local P = PROFILE
+	INV.coin.Text = "🪙 " .. (P and P.coins or 0)
+
+	-- hitung item yang dimiliki per tab
+	local counts = {}
+	for _, tab in ipairs({"weapon", "aura", "skill", "ult", "title"}) do
+		local list = listItemsForTab(tab)
+		local have = 0
+		if P then
+			for _, e in ipairs(list) do
+				if P.owned[e.cat] and P.owned[e.cat][e.item.id] then have += 1 end
+			end
+		end
+		counts[tab] = {have = have, total = #list}
+	end
+	local tabNames = {weapon = "⚔️ SENJATA", aura = "✨ AURA", skill = "⚡ SKILL", ult = "💥 ULTI", title = "👑 TITLE"}
+	for t, b in pairs(INV.tabBtns) do
+		local active = (t == INV.tab)
+		b.BackgroundColor3 = active and Color3.fromRGB(20, 145, 152) or Color3.fromRGB(26, 32, 54)
+		b.TextColor3 = active and Color3.new(1, 1, 1) or Color3.fromRGB(185, 198, 230)
+		local ct = counts[t]
+		b.Text = string.format("%s (%d/%d)", tabNames[t], ct and ct.have or 0, ct and ct.total or 0)
+	end
+
+	-- update 7 slot bar
+	if P then
+		for key, sl in pairs(INV.slots) do
+			local id = P.loadout[key]
+			local txt = "-"
+			if key == "weapon" then local w = S.WEAPON_BY_ID[id]; txt = w and ((w.icon or "") .. " " .. w.name) or "-"
+			elseif key == "aura" then local a = S.AURA_BY_ID[id]; txt = a and ((a.icon or "✨") .. " " .. a.name) or "Tidak ada"
+			elseif key == "title" then local t = S.TITLE_BY_ID[id]; txt = t and t.text or "-"
+			else local s = S.BY_ID[id]; txt = s and ((s.icon or "") .. " " .. s.name) or "-" end
+			sl.val.Text = txt
+		end
+	end
+
+	local ownedList = {}
+	for _, e in ipairs(listItemsForTab(INV.tab)) do
+		if P and P.owned[e.cat] and P.owned[e.cat][e.item.id] then
+			table.insert(ownedList, e)
+		end
+	end
+
+	INV.emptyLbl.Visible = (#ownedList == 0)
+	if #ownedList == 0 then
+		INV.emptyLbl.Text = INV.tab == "aura"
+			and "Kamu belum punya Aura! Pergi ke 🎲 GACHA PETI KOSMIK untuk mendapatkan Aura keren!"
+			or "Belum ada item dimiliki di kategori ini. Beli dulu di 🛒 TOKO POWER!"
+	end
+
+	for i, e in ipairs(ownedList) do
+		local it = e.item
+		local _, equipped, btn = makeItemCard(INV.grid, i, e, P, true)
+		if e.kind == "aura" then
+			btn(equipped and "LEPAS AURA" or "✨ PASANG AURA", equipped and Color3.fromRGB(175, 58, 72) or Color3.fromRGB(98, 62, 205), 0.04, 0.92, function()
+				SHOP.call("equip_aura", "aura", equipped and "" or it.id)
+			end, equipped and Color3.fromRGB(255, 130, 145) or Color3.fromRGB(185, 130, 255))
+		elseif e.kind == "skill" and it.kind == "skill" then
+			for si, sl in ipairs({"s1", "s2", "s3"}) do
+				local on = P and P.loadout[sl] == it.id
+				btn(on and ("✔ S" .. si) or ("SLOT " .. si), on and Color3.fromRGB(32, 155, 98) or Color3.fromRGB(48, 72, 148), 0.04 + (si - 1) * 0.31, 0.29, function()
+					SHOP.call("equip", "skill", it.id, sl)
+				end, on and Color3.fromRGB(100, 250, 175) or Color3.fromRGB(115, 155, 255))
+			end
+		elseif e.kind == "weapon" then
+			btn(equipped and "✔ SEDANG DIPAKAI" or "⚔️ PAKAI SENJATA", equipped and Color3.fromRGB(32, 155, 98) or Color3.fromRGB(48, 86, 175), 0.04, 0.92, function()
+				SHOP.call("equip", "weapon", it.id)
+			end, equipped and Color3.fromRGB(100, 250, 175) or Color3.fromRGB(110, 185, 255))
+		else
+			btn(equipped and "✔ TERPASANG" or "PASANG", equipped and Color3.fromRGB(32, 155, 98) or Color3.fromRGB(48, 86, 175), 0.04, 0.92, function()
+				SHOP.call("equip", e.kind, it.id)
+			end, equipped and Color3.fromRGB(100, 250, 175) or Color3.fromRGB(110, 185, 255))
+		end
+	end
+	INV.relayout()
+end
+
+function SHOP.setOpen(on, tab)
+	if on then
+		if INV.setOpen then INV.root.Visible = false; INV.open = false end
+		if SHOP.openGacha then SHOP.openGacha(false) end
+		if SHOP.openDonate then SHOP.openDonate(false) end
+		if tab then SHOP.tab = tab end
+	end
 	SHOP.root.Visible = on
 	SHOP.open = on
 	if on then
-		SHOP.root.Size = UDim2.fromScale(0.8, 0.76)
+		SHOP.root.Size = UDim2.fromScale(0.84, 0.8)
 		tween(SHOP.root, 0.2, {Size = UDim2.fromScale(0.9, 0.86)}, Enum.EasingStyle.Back)
 		SHOP.call("get")
 	end
 end
+
+function INV.setOpen(on, tab)
+	if on then
+		SHOP.root.Visible = false; SHOP.open = false
+		if SHOP.openGacha then SHOP.openGacha(false) end
+		if SHOP.openDonate then SHOP.openDonate(false) end
+		if tab then INV.tab = tab end
+		if UI.invDot then UI.invDot.Visible = false end
+	end
+	INV.root.Visible = on
+	INV.open = on
+	if on then
+		INV.root.Size = UDim2.fromScale(0.84, 0.8)
+		tween(INV.root, 0.2, {Size = UDim2.fromScale(0.9, 0.86)}, Enum.EasingStyle.Back)
+		SHOP.call("get")
+	end
+end
+
 for t, b in pairs(SHOP.tabBtns) do b.Activated:Connect(function() SND.play("step2", nil, 0.28, 1.7); SHOP.tab = t; SHOP.render() end) end
+for t, b in pairs(INV.tabBtns) do b.Activated:Connect(function() SND.play("step2", nil, 0.28, 1.7); INV.tab = t; INV.render() end) end
 SHOP.closeBtn.Activated:Connect(function() SND.play("step2", nil, 0.28, 1.2); SHOP.setOpen(false) end)
+INV.closeBtn.Activated:Connect(function() SND.play("step2", nil, 0.28, 1.2); INV.setOpen(false) end)
+SHOP.toInvBtn.Activated:Connect(function() SND.play("step2", nil, 0.28, 1.5); local cur = SHOP.tab; SHOP.setOpen(false); INV.setOpen(true, cur) end)
+INV.toShopBtn.Activated:Connect(function() SND.play("step2", nil, 0.28, 1.5); local cur = INV.tab; INV.setOpen(false); SHOP.setOpen(true, cur) end)
+
 UI.shopBtn.Activated:Connect(function()
-	if (LP:GetAttribute("AP_State") or "lobby") ~= "lobby" then SND.play("hit", nil, 0.3, 0.6); UI.showBanner("Toko hanya di lobby", Color3.fromRGB(255, 200, 200), nil, 1) return end
+	if (LP:GetAttribute("AP_State") or "lobby") ~= "lobby" then SND.play("hit", nil, 0.3, 0.6); UI.showBanner("Toko hanya di lobby", Color3.fromRGB(255, 190, 190), nil, 1) return end
 	SND.play("step2", nil, 0.3, 1.5)
 	SHOP.setOpen(not SHOP.open)
 end)
+UI.invBtn.Activated:Connect(function()
+	if (LP:GetAttribute("AP_State") or "lobby") ~= "lobby" then SND.play("hit", nil, 0.3, 0.6); UI.showBanner("Inventori hanya di lobby", Color3.fromRGB(255, 190, 190), nil, 1) return end
+	SND.play("step2", nil, 0.3, 1.5)
+	INV.setOpen(not INV.open)
+end)
+UI.gachaBtn.Activated:Connect(function()
+	if (LP:GetAttribute("AP_State") or "lobby") ~= "lobby" then SND.play("hit", nil, 0.3, 0.6); UI.showBanner("Gacha hanya di lobby", Color3.fromRGB(255, 190, 190), nil, 1) return end
+	SND.play("step2", nil, 0.3, 1.5)
+	if SHOP.openGacha then SHOP.openGacha(not SHOP.gachaOpen) end
+end)
+
 LP:GetAttributeChangedSignal("AP_Coins"):Connect(function()
 	local cv = LP:GetAttribute("AP_Coins") or 0
 	UI.coinTxt.Text = UI.coinImg and tostring(cv) or ("🪙 " .. cv)
-	if PROFILE then PROFILE.coins = cv; if SHOP.open then SHOP.coin.Text = "🪙 " .. PROFILE.coins end end
+	if PROFILE then
+		PROFILE.coins = cv
+		if SHOP.open then SHOP.coin.Text = "🪙 " .. PROFILE.coins end
+		if INV.open then INV.coin.Text = "🪙 " .. PROFILE.coins end
+	end
 end)
 for _, a in ipairs({"AP_S1", "AP_S2", "AP_S3", "AP_Ult", "AP_Weapon"}) do LP:GetAttributeChangedSignal(a):Connect(UI.refreshSkillButtons) end
 task.defer(function()
@@ -5148,44 +5629,67 @@ local function handPos(ch, side)
 	return root and root.Position
 end
 
--- Modal Gacha Aura (Cutscene Lokal: Kamera Belakang + Peti Cahaya + Kaget) &amp; Donasi Robux &amp; Admin Panel
+-- Modal Gacha Aura (Cutscene Lokal + Masuk Inventori + Quick Equip) &amp; Donasi Robux &amp; Admin Panel
 do
-	local gg = Instance.new("Frame"); gg.Size = UDim2.fromScale(0.62, 0.46); gg.AnchorPoint = Vector2.new(0.5, 0.5); gg.Position = UDim2.fromScale(0.5, 0.5)
-	gg.BackgroundColor3 = Color3.fromRGB(28, 22, 52); gg.Visible = false; gg.Parent = UI.gui
-	UI.corner(gg, 18); UI.stroke(gg, 4, Color3.fromRGB(190, 110, 255))
+	local gg = Instance.new("Frame"); gg.Size = UDim2.fromScale(0.64, 0.48); gg.AnchorPoint = Vector2.new(0.5, 0.5); gg.Position = UDim2.fromScale(0.5, 0.5)
+	gg.BackgroundColor3 = Color3.fromRGB(16, 19, 34); gg.Visible = false; gg.Parent = UI.gui
+	UI.corner(gg, 16); UI.stroke(gg, 2.5, Color3.fromRGB(175, 105, 255))
 	local gar = Instance.new("UIAspectRatioConstraint"); gar.AspectRatio = 1.65; gar.Parent = gg
 	local gsz = Instance.new("UISizeConstraint"); gsz.MaxSize = Vector2.new(540, 330); gsz.Parent = gg
-	local gh = Instance.new("Frame"); gh.Size = UDim2.fromScale(1, 0.2); gh.BackgroundColor3 = Color3.fromRGB(145, 55, 245); gh.Parent = gg
+	local gh = Instance.new("Frame"); gh.Size = UDim2.fromScale(1, 0.2); gh.BackgroundColor3 = Color3.fromRGB(92, 42, 185); gh.Parent = gg
 	UI.corner(gh, 16)
-	UI.label(gh, "🎲 PETI AURA KOSMIK", UDim2.fromScale(0.75, 0.75), UDim2.fromScale(0.04, 0.12), Color3.new(1, 1, 1))
-	local gClose = Instance.new("TextButton"); gClose.Size = UDim2.fromScale(0.1, 0.76); gClose.Position = UDim2.fromScale(0.88, 0.12)
-	gClose.BackgroundColor3 = Color3.fromRGB(55, 45, 85); gClose.Text = "X"; gClose.TextScaled = true; gClose.Font = Enum.Font.LuckiestGuy; gClose.TextColor3 = Color3.new(1, 1, 1); gClose.Parent = gh
-	UI.corner(gClose, 10); UI.stroke(gClose, 2)
-	local gInfo = UI.label(gg, "Common 62% • Uncommon 24% • Rare 10% • Epic 3.3% • Legendary 0.5% • Mythic 0.2%", UDim2.fromScale(0.92, 0.22), UDim2.fromScale(0.04, 0.26), Color3.fromRGB(220, 210, 255), Enum.Font.GothamBold, nil, 1)
+	UI.label(gh, "🎲 PETI AURA KOSMIK", UDim2.fromScale(0.75, 0.72), UDim2.fromScale(0.04, 0.14), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8).TextXAlignment = Enum.TextXAlignment.Left
+	local gClose = Instance.new("TextButton"); gClose.Size = UDim2.fromScale(0.1, 0.72); gClose.Position = UDim2.fromScale(0.88, 0.14)
+	gClose.BackgroundColor3 = Color3.fromRGB(36, 30, 62); gClose.Text = "✖"; gClose.TextScaled = true; gClose.Font = Enum.Font.GothamBlack; gClose.TextColor3 = Color3.new(1, 1, 1); gClose.Parent = gh
+	UI.corner(gClose, 10); UI.stroke(gClose, 2, Color3.fromRGB(255, 110, 130))
+	local gInfo = UI.label(gg, "Common 62% • Uncommon 24% • Rare 10% • Epic 3.3% • Legendary 0.5% • Mythic 0.2%\nSemua aura hasil gacha otomatis tersimpan di 🎒 Inventori!", UDim2.fromScale(0.92, 0.24), UDim2.fromScale(0.04, 0.25), Color3.fromRGB(210, 218, 248), Enum.Font.GothamMedium, nil, 0)
 	gInfo.TextWrapped = true
-	local gMsg = UI.label(gg, "", UDim2.fromScale(0.9, 0.14), UDim2.fromScale(0.05, 0.5), Color3.fromRGB(255, 160, 160), Enum.Font.FredokaOne, nil, 1.5)
+	local gMsg = UI.label(gg, "", UDim2.fromScale(0.9, 0.12), UDim2.fromScale(0.05, 0.52), Color3.fromRGB(255, 145, 160), Enum.Font.GothamBold, nil, 1.2)
 	local gSpin = Instance.new("TextButton"); gSpin.Size = UDim2.fromScale(0.68, 0.22); gSpin.Position = UDim2.fromScale(0.16, 0.68)
-	gSpin.BackgroundColor3 = Color3.fromRGB(255, 165, 45); gSpin.Text = "🎲 BUKA PETI (500 KOIN)"; gSpin.TextScaled = true; gSpin.Font = Enum.Font.LuckiestGuy; gSpin.TextColor3 = Color3.new(1, 1, 1); gSpin.Parent = gg
-	UI.corner(gSpin, 14); UI.stroke(gSpin, 3)
+	gSpin.BackgroundColor3 = Color3.fromRGB(220, 132, 28); gSpin.Text = "🎲 BUKA PETI (500 KOIN)"; gSpin.TextScaled = true; gSpin.Font = Enum.Font.GothamBlack; gSpin.TextColor3 = Color3.new(1, 1, 1); gSpin.Parent = gg
+	UI.corner(gSpin, 12); UI.stroke(gSpin, 2.2, Color3.fromRGB(255, 220, 110))
 
-	-- UI Roulette Acak Gacha (30 kartu + badge rarity + pointer diamond) + Banner hasil
+	-- UI Roulette Acak Gacha
 	local rWrap = Instance.new("Frame"); rWrap.Size = UDim2.fromScale(0.7, 0.19); rWrap.AnchorPoint = Vector2.new(0.5, 1); rWrap.Position = UDim2.fromScale(0.5, 0.93)
-	rWrap.BackgroundColor3 = Color3.fromRGB(16, 13, 34); rWrap.ClipsDescendants = true; rWrap.Visible = false; rWrap.Parent = UI.gui
-	UI.corner(rWrap, 16); local rStroke = UI.stroke(rWrap, 3.5, Color3.fromRGB(255, 215, 70))
+	rWrap.BackgroundColor3 = Color3.fromRGB(12, 15, 28); rWrap.ClipsDescendants = true; rWrap.Visible = false; rWrap.Parent = UI.gui
+	UI.corner(rWrap, 14); local rStroke = UI.stroke(rWrap, 3, Color3.fromRGB(255, 215, 70))
 	local rTrack = Instance.new("Frame"); rTrack.BackgroundTransparency = 1; rTrack.Size = UDim2.new(0, 5200, 1, 0); rTrack.Parent = rWrap
 	local rPtr = Instance.new("Frame"); rPtr.Size = UDim2.new(0, 4, 1, 0); rPtr.AnchorPoint = Vector2.new(0.5, 0); rPtr.Position = UDim2.fromScale(0.5, 0)
 	rPtr.BackgroundColor3 = Color3.fromRGB(255, 235, 95); rPtr.BorderSizePixel = 0; rPtr.ZIndex = 5; rPtr.Parent = rWrap
 	UI.label(rWrap, "▼", UDim2.new(0, 28, 0, 20), UDim2.new(0.5, 0, 0, 0), Color3.fromRGB(255, 235, 95), Enum.Font.GothamBlack, Vector2.new(0.5, 0), 1.5).ZIndex = 6
 	UI.label(rWrap, "▲", UDim2.new(0, 28, 0, 20), UDim2.new(0.5, 0, 1, 0), Color3.fromRGB(255, 235, 95), Enum.Font.GothamBlack, Vector2.new(0.5, 1), 1.5).ZIndex = 6
 
-	local gBanner = Instance.new("Frame"); gBanner.Size = UDim2.fromScale(0.6, 0.15); gBanner.AnchorPoint = Vector2.new(0.5, 1); gBanner.Position = UDim2.fromScale(0.5, 0.92)
-	gBanner.BackgroundColor3 = Color3.fromRGB(22, 16, 44); gBanner.Visible = false; gBanner.Parent = UI.gui
-	UI.corner(gBanner, 16); local gBStroke = UI.stroke(gBanner, 3.5, Color3.fromRGB(255, 215, 70))
-	local gBTxt = UI.label(gBanner, "", UDim2.fromScale(0.94, 0.78), UDim2.fromScale(0.03, 0.11), Color3.new(1, 1, 1), Enum.Font.LuckiestGuy, nil, 2)
-	local gBtc = Instance.new("UITextSizeConstraint"); gBtc.MaxTextSize = 34; gBtc.Parent = gBTxt
+	-- Banner hasil gacha + tombol cepat pasang / buka inventori
+	local gBanner = Instance.new("Frame"); gBanner.Size = UDim2.fromScale(0.64, 0.19); gBanner.AnchorPoint = Vector2.new(0.5, 1); gBanner.Position = UDim2.fromScale(0.5, 0.92)
+	gBanner.BackgroundColor3 = Color3.fromRGB(16, 19, 34); gBanner.Visible = false; gBanner.Parent = UI.gui
+	UI.corner(gBanner, 14); local gBStroke = UI.stroke(gBanner, 3, Color3.fromRGB(255, 215, 70))
+	local gBTxt = UI.label(gBanner, "", UDim2.fromScale(0.94, 0.44), UDim2.fromScale(0.03, 0.08), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8)
+	local gBtc = Instance.new("UITextSizeConstraint"); gBtc.MaxTextSize = 28; gBtc.Parent = gBTxt
+	local gBSub = UI.label(gBanner, "✔ Tersimpan di Inventori!", UDim2.fromScale(0.94, 0.18), UDim2.fromScale(0.03, 0.51), Color3.fromRGB(165, 245, 205), Enum.Font.GothamBold, nil, 0)
+	local gEquipNow = Instance.new("TextButton"); gEquipNow.Size = UDim2.fromScale(0.42, 0.25); gEquipNow.Position = UDim2.fromScale(0.06, 0.71)
+	gEquipNow.BackgroundColor3 = Color3.fromRGB(108, 56, 215); gEquipNow.Text = "✨ PASANG SEKARANG"; gEquipNow.TextScaled = true; gEquipNow.Font = Enum.Font.GothamBlack; gEquipNow.TextColor3 = Color3.new(1, 1, 1); gEquipNow.Parent = gBanner
+	UI.corner(gEquipNow, 8); UI.stroke(gEquipNow, 1.5, Color3.fromRGB(200, 150, 255))
+	local gOpenInv = Instance.new("TextButton"); gOpenInv.Size = UDim2.fromScale(0.42, 0.25); gOpenInv.Position = UDim2.fromScale(0.52, 0.71)
+	gOpenInv.BackgroundColor3 = Color3.fromRGB(20, 132, 138); gOpenInv.Text = "🎒 BUKA INVENTORI"; gOpenInv.TextScaled = true; gOpenInv.Font = Enum.Font.GothamBlack; gOpenInv.TextColor3 = Color3.new(1, 1, 1); gOpenInv.Parent = gBanner
+	UI.corner(gOpenInv, 8); UI.stroke(gOpenInv, 1.5, Color3.fromRGB(90, 240, 230))
+
+	local lastWonAuraId, bannerTok
+	gEquipNow.Activated:Connect(function()
+		if lastWonAuraId then
+			SHOP.call("equip_aura", "aura", lastWonAuraId)
+			gBanner.Visible = false
+		end
+	end)
+	gOpenInv.Activated:Connect(function()
+		gBanner.Visible = false
+		INV.setOpen(true, "aura")
+	end)
 
 	local spinning = false
 	local function playLocalGachaCutscene(auraId)
+		lastWonAuraId = auraId
+		INV.markNew()
+		gBanner.Visible = false
 		local a = S.AURA_BY_ID[auraId]
 		local col = (a and S.RARITY_COLORS[a.rarity]) or Color3.fromRGB(255, 220, 80)
 		local lobby = workspace:FindFirstChild("APLobby")
@@ -5206,7 +5710,7 @@ do
 		local relLid = (bodyBase and lidBase) and bodyBase:ToObjectSpace(lidBase) or nil
 		local relTop = (bodyBase and topBase) and bodyBase:ToObjectSpace(topBase) or nil
 
-		-- 1. Siapkan UI Roulette Acak (30 kartu + tag rarity, pemenang di index 25)
+		-- 1. Siapkan UI Roulette Acak
 		for _, c in ipairs(rTrack:GetChildren()) do c:Destroy() end
 		local cardW, gap = 114, 10
 		local winIdx = 25
@@ -5215,13 +5719,13 @@ do
 			local pick = (i == winIdx and a) or S.AURAS[RNG:NextInteger(1, #S.AURAS)]
 			local pc = S.RARITY_COLORS[pick.rarity] or Color3.new(1, 1, 1)
 			local card = Instance.new("Frame"); card.Size = UDim2.new(0, cardW, 0.84, 0); card.Position = UDim2.new(0, (i - 1) * (cardW + gap), 0.08, 0)
-			card.BackgroundColor3 = Color3.fromRGB(36, 28, 64); card.Parent = rTrack
+			card.BackgroundColor3 = Color3.fromRGB(22, 26, 46); card.Parent = rTrack
 			UI.corner(card, 12); UI.stroke(card, 2.2, pc)
 			local rTag = UI.label(card, string.upper(pick.rarity or "COMMON"), UDim2.fromScale(0.86, 0.16), UDim2.fromScale(0.07, 0.05), pc, Enum.Font.GothamBlack, nil, 1)
 			local rtc = Instance.new("UITextSizeConstraint"); rtc.MaxTextSize = 10; rtc.Parent = rTag
 			UI.label(card, pick.icon or "✨", UDim2.fromScale(1, 0.44), UDim2.fromScale(0, 0.2), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 0)
-			local nmLbl = UI.label(card, pick.name, UDim2.fromScale(0.9, 0.28), UDim2.fromScale(0.05, 0.66), Color3.new(1, 1, 1), Enum.Font.FredokaOne, nil, 1.2)
-			local ntc = Instance.new("UITextSizeConstraint"); ntc.MaxTextSize = 14; ntc.Parent = nmLbl
+			local nmLbl = UI.label(card, pick.name, UDim2.fromScale(0.9, 0.28), UDim2.fromScale(0.05, 0.66), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 1)
+			local ntc = Instance.new("UITextSizeConstraint"); ntc.MaxTextSize = 13; ntc.Parent = nmLbl
 			if i == winIdx then winCard = card end
 		end
 		rTrack.Position = UDim2.new(0.5, 0, 0, 0)
@@ -5229,7 +5733,7 @@ do
 		local targetX = -((winIdx - 1) * (cardW + gap) + cardW * 0.5)
 		TweenService:Create(rTrack, TweenInfo.new(2.55, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, targetX, 0, 0)}):Play()
 
-		-- 2. Peti melayang &amp; BERPUTAR 1080 derajat sambil kamera mengorbit sinematik!
+		-- 2. Peti melayang &amp; berputar
 		local baseCamDir = Vector3.new(0, 0, 1)
 		if body and root then
 			local dir = Vector3.new(body.Position.X - root.Position.X, 0, body.Position.Z - root.Position.Z)
@@ -5244,7 +5748,7 @@ do
 			local el = os.clock() - t0
 			local p = math.clamp(el / dur, 0, 1)
 			local easeSpin = 1 - math.pow(1 - p, 2.4)
-			local spinAngle = easeSpin * math.pi * 6 -- tepat 3 putaran penuh (1080 deg), mendarat menghadap depan!
+			local spinAngle = easeSpin * math.pi * 6
 			if el &gt;= nextTick then
 				SND.play("step1", nil, 0.32, 1.35 + p * 0.55)
 				nextTick = el + (0.055 + p * p * 0.21)
@@ -5263,7 +5767,6 @@ do
 				if body then body.CFrame = newBodyCF end
 				if lid and relLid then lid.CFrame = newBodyCF * relLid end
 				if lidTop and relTop then lidTop.CFrame = newBodyCF * relTop end
-				-- Kamera mengorbit halus di sekitar peti yang berputar
 				local orbitAng = math.sin(p * math.pi) * 0.55
 				local rotDir = (CFrame.Angles(0, orbitAng, 0):VectorToWorldSpace(-baseCamDir))
 				local camPos = bodyBase.Position + rotDir * (10.5 - p * 2.2) + Vector3.new(0, 4.2 + lift * 0.35, 0)
@@ -5274,11 +5777,11 @@ do
 
 		if winCard then
 			rStroke.Color = col
-			winCard.BackgroundColor3 = Color3.fromRGB(60, 42, 95)
+			winCard.BackgroundColor3 = Color3.fromRGB(48, 34, 82)
 			task.wait(0.28)
 		end
 
-		-- 3. Peti terbuka dengan ledakan cahaya &amp; shockwave + karakter terkejut!
+		-- 3. Peti terbuka &amp; banner hasil + quick actions
 		rWrap.Visible = false
 		rStroke.Color = Color3.fromRGB(255, 215, 70)
 		local beam, light
@@ -5320,8 +5823,10 @@ do
 		gBStroke.Color = col; gBTxt.TextColor3 = col
 		gBTxt.Text = string.format("%s %s  •  [%s]", a and a.icon or "✨", a and a.name or auraId, a and a.rarity or "")
 		gBanner.Visible = true
+		local btok = {}
+		bannerTok = btok
+		task.delay(4.8, function() if bannerTok == btok then gBanner.Visible = false end end)
 		task.wait(2.2)
-		gBanner.Visible = false
 		if ch and A.active[ch] and A.active[ch].name == "shocked" then A.active[ch] = nil end
 		if beam then beam:Destroy() end
 		if light then light:Destroy() end
@@ -5331,8 +5836,14 @@ do
 		CAM.gachaTarget = nil
 	end
 
+	SHOP.gachaOpen = false
 	function SHOP.openGacha(on)
+		if on then
+			SHOP.root.Visible = false; SHOP.open = false
+			INV.root.Visible = false; INV.open = false
+		end
 		gg.Visible = on
+		SHOP.gachaOpen = on
 		if on then gMsg.Text = "" end
 	end
 	gClose.Activated:Connect(function() SHOP.openGacha(false) end)
@@ -5343,6 +5854,7 @@ do
 		local ok, msg, extra = SHOP.call("gacha_aura")
 		if ok and extra and extra.auraId then
 			gg.Visible = false
+			SHOP.gachaOpen = false
 			task.spawn(function()
 				playLocalGachaCutscene(extra.auraId)
 				spinning = false
@@ -5354,24 +5866,24 @@ do
 	end)
 
 	-- Modal Donasi Robux
-	local dg = Instance.new("Frame"); dg.Size = UDim2.fromScale(0.7, 0.58); dg.AnchorPoint = Vector2.new(0.5, 0.5); dg.Position = UDim2.fromScale(0.5, 0.5)
-	dg.BackgroundColor3 = Color3.fromRGB(26, 34, 60); dg.Visible = false; dg.Parent = UI.gui
-	UI.corner(dg, 18); UI.stroke(dg, 4, Color3.fromRGB(80, 215, 255))
+	local dg = Instance.new("Frame"); dg.Size = UDim2.fromScale(0.7, 0.56); dg.AnchorPoint = Vector2.new(0.5, 0.5); dg.Position = UDim2.fromScale(0.5, 0.5)
+	dg.BackgroundColor3 = Color3.fromRGB(16, 21, 36); dg.Visible = false; dg.Parent = UI.gui
+	UI.corner(dg, 16); UI.stroke(dg, 2.5, Color3.fromRGB(70, 205, 255))
 	local dar = Instance.new("UIAspectRatioConstraint"); dar.AspectRatio = 1.55; dar.Parent = dg
 	local dsz = Instance.new("UISizeConstraint"); dsz.MaxSize = Vector2.new(560, 360); dsz.Parent = dg
-	local dh = Instance.new("Frame"); dh.Size = UDim2.fromScale(1, 0.18); dh.BackgroundColor3 = Color3.fromRGB(45, 165, 235); dh.Parent = dg
+	local dh = Instance.new("Frame"); dh.Size = UDim2.fromScale(1, 0.18); dh.BackgroundColor3 = Color3.fromRGB(28, 125, 195); dh.Parent = dg
 	UI.corner(dh, 16)
-	UI.label(dh, "💎 DONASI ROBUX • TOP DONATE", UDim2.fromScale(0.78, 0.75), UDim2.fromScale(0.04, 0.12), Color3.new(1, 1, 1))
-	local dClose = Instance.new("TextButton"); dClose.Size = UDim2.fromScale(0.11, 0.76); dClose.Position = UDim2.fromScale(0.87, 0.12)
-	dClose.BackgroundColor3 = Color3.fromRGB(55, 45, 85); dClose.Text = "X"; dClose.TextScaled = true; dClose.Font = Enum.Font.LuckiestGuy; dClose.TextColor3 = Color3.new(1, 1, 1); dClose.Parent = dh
-	UI.corner(dClose, 10); UI.stroke(dClose, 2)
-	local dMsg = UI.label(dg, "Pilih nominal Robux untuk mendukung game &amp; masuk Podium Top Donate!", UDim2.fromScale(0.9, 0.18), UDim2.fromScale(0.05, 0.23), Color3.fromRGB(215, 235, 255), Enum.Font.FredokaOne, nil, 1.5)
+	UI.label(dh, "💎 DONASI ROBUX • TOP DONATE", UDim2.fromScale(0.78, 0.72), UDim2.fromScale(0.04, 0.14), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8).TextXAlignment = Enum.TextXAlignment.Left
+	local dClose = Instance.new("TextButton"); dClose.Size = UDim2.fromScale(0.1, 0.72); dClose.Position = UDim2.fromScale(0.88, 0.14)
+	dClose.BackgroundColor3 = Color3.fromRGB(36, 30, 62); dClose.Text = "✖"; dClose.TextScaled = true; dClose.Font = Enum.Font.GothamBlack; dClose.TextColor3 = Color3.new(1, 1, 1); dClose.Parent = dh
+	UI.corner(dClose, 10); UI.stroke(dClose, 2, Color3.fromRGB(255, 110, 130))
+	local dMsg = UI.label(dg, "Pilih nominal Robux untuk mendukung game &amp; masuk Podium Top Donate!", UDim2.fromScale(0.9, 0.18), UDim2.fromScale(0.05, 0.24), Color3.fromRGB(205, 228, 255), Enum.Font.GothamMedium, nil, 0)
 	dMsg.TextWrapped = true
 	local tiers = {{"Donasi_10", 10}, {"Donasi_50", 50}, {"Donasi_100", 100}, {"Donasi_500", 500}, {"Donasi_1000", 1000}}
 	for idx, t in ipairs(tiers) do
 		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.175, 0.26); b.Position = UDim2.fromScale(0.04 + (idx - 1) * 0.186, 0.54)
-		b.BackgroundColor3 = Color3.fromRGB(60, 185, 245); b.Text = "R$ " .. t[2]; b.TextScaled = true; b.Font = Enum.Font.LuckiestGuy; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = dg
-		UI.corner(b, 12); UI.stroke(b, 2.5)
+		b.BackgroundColor3 = Color3.fromRGB(32, 135, 210); b.Text = "R$ " .. t[2]; b.TextScaled = true; b.Font = Enum.Font.GothamBlack; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = dg
+		UI.corner(b, 12); UI.stroke(b, 2, Color3.fromRGB(110, 220, 255))
 		b.Activated:Connect(function()
 			local asetD = ReplicatedStorage:FindFirstChild("AsetSkill") and ReplicatedStorage.AsetSkill:FindFirstChild("Donasi")
 			local sv = asetD and asetD:FindFirstChild(t[1])
@@ -5384,30 +5896,37 @@ do
 			MarketplaceService:PromptProductPurchase(LP, prodId)
 		end)
 	end
-	function SHOP.openDonate(on) dg.Visible = on end
+	SHOP.donateOpen = false
+	function SHOP.openDonate(on)
+		if on then
+			SHOP.root.Visible = false; SHOP.open = false
+			INV.root.Visible = false; INV.open = false
+		end
+		dg.Visible = on
+		SHOP.donateOpen = on
+	end
 	dClose.Activated:Connect(function() SHOP.openDonate(false) end)
 
 	-- ADMIN PANEL UI
 	local ag = Instance.new("Frame"); ag.Size = UDim2.fromScale(0.76, 0.74); ag.AnchorPoint = Vector2.new(0.5, 0.5); ag.Position = UDim2.fromScale(0.5, 0.5)
-	ag.BackgroundColor3 = Color3.fromRGB(30, 24, 42); ag.Visible = false; ag.Parent = UI.gui
-	UI.corner(ag, 16); UI.stroke(ag, 3.5, Color3.fromRGB(240, 70, 90))
+	ag.BackgroundColor3 = Color3.fromRGB(16, 19, 32); ag.Visible = false; ag.Parent = UI.gui
+	UI.corner(ag, 16); UI.stroke(ag, 2.5, Color3.fromRGB(235, 65, 90))
 	local aar = Instance.new("UIAspectRatioConstraint"); aar.AspectRatio = 1.6; aar.Parent = ag
 	local asz = Instance.new("UISizeConstraint"); asz.MaxSize = Vector2.new(720, 450); asz.Parent = ag
-	local ah = Instance.new("Frame"); ah.Size = UDim2.fromScale(1, 0.14); ah.BackgroundColor3 = Color3.fromRGB(200, 45, 70); ah.Parent = ag
+	local ah = Instance.new("Frame"); ah.Size = UDim2.fromScale(1, 0.14); ah.BackgroundColor3 = Color3.fromRGB(175, 36, 60); ah.Parent = ag
 	UI.corner(ah, 14)
-	UI.label(ah, "🛡️ ADMIN PANEL", UDim2.fromScale(0.6, 0.75), UDim2.fromScale(0.03, 0.12), Color3.new(1, 1, 1))
-	local aClose = Instance.new("TextButton"); aClose.Size = UDim2.fromScale(0.08, 0.76); aClose.Position = UDim2.fromScale(0.9, 0.12)
-	aClose.BackgroundColor3 = Color3.fromRGB(55, 40, 65); aClose.Text = "X"; aClose.TextScaled = true; aClose.Font = Enum.Font.LuckiestGuy; aClose.TextColor3 = Color3.new(1, 1, 1); aClose.Parent = ah
-	UI.corner(aClose, 10); UI.stroke(aClose, 2)
-	local aStatus = UI.label(ag, "Pilih pemain atau gunakan Perlengkapan OP", UDim2.fromScale(0.94, 0.08), UDim2.fromScale(0.03, 0.15), Color3.fromRGB(255, 230, 140), Enum.Font.GothamBold, nil, 1)
+	UI.label(ah, "🛡️ ADMIN PANEL", UDim2.fromScale(0.6, 0.72), UDim2.fromScale(0.03, 0.14), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8).TextXAlignment = Enum.TextXAlignment.Left
+	local aClose = Instance.new("TextButton"); aClose.Size = UDim2.fromScale(0.08, 0.74); aClose.Position = UDim2.fromScale(0.9, 0.13)
+	aClose.BackgroundColor3 = Color3.fromRGB(36, 30, 52); aClose.Text = "✖"; aClose.TextScaled = true; aClose.Font = Enum.Font.GothamBlack; aClose.TextColor3 = Color3.new(1, 1, 1); aClose.Parent = ah
+	UI.corner(aClose, 10); UI.stroke(aClose, 2, Color3.fromRGB(255, 110, 130))
+	local aStatus = UI.label(ag, "Pilih pemain atau gunakan Perlengkapan OP", UDim2.fromScale(0.94, 0.075), UDim2.fromScale(0.03, 0.155), Color3.fromRGB(255, 225, 125), Enum.Font.GothamMedium, nil, 0)
 
-	-- OP Gear Bar
 	local opBar = Instance.new("Frame"); opBar.Size = UDim2.fromScale(0.94, 0.12); opBar.Position = UDim2.fromScale(0.03, 0.24); opBar.BackgroundTransparency = 1; opBar.Parent = ag
 	local opLay = Instance.new("UIListLayout"); opLay.FillDirection = Enum.FillDirection.Horizontal; opLay.Padding = UDim.new(0.015, 0); opLay.Parent = opBar
 	for _, ob in ipairs({{"god", "🛡️ GOD MODE"}, {"onehit", "💥 1-HIT KO"}, {"inf_en", "⚡ FULL ENERGI"}, {"unlock_all", "👑 SEMUA ITEM OP"}}) do
-		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.238, 1); b.BackgroundColor3 = Color3.fromRGB(95, 65, 180)
-		b.Text = ob[2]; b.TextScaled = true; b.Font = Enum.Font.LuckiestGuy; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = opBar
-		UI.corner(b, 10); UI.stroke(b, 2)
+		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.238, 1); b.BackgroundColor3 = Color3.fromRGB(68, 48, 155)
+		b.Text = ob[2]; b.TextScaled = true; b.Font = Enum.Font.GothamBlack; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = opBar
+		UI.corner(b, 10); UI.stroke(b, 1.8, Color3.fromRGB(140, 120, 240))
 		b.Activated:Connect(function()
 			local ok, msg = AdminRF:InvokeServer("op_toggle", ob[1])
 			aStatus.Text = msg or ""
@@ -5415,61 +5934,74 @@ do
 		end)
 	end
 
-	-- Daftar Pemain + Aksi
 	local pList = Instance.new("ScrollingFrame"); pList.Size = UDim2.fromScale(0.94, 0.58); pList.Position = UDim2.fromScale(0.03, 0.38)
-	pList.BackgroundColor3 = Color3.fromRGB(22, 18, 34); pList.BorderSizePixel = 0; pList.ScrollBarThickness = 6; pList.AutomaticCanvasSize = Enum.AutomaticSize.Y; pList.CanvasSize = UDim2.new(); pList.Parent = ag
-	UI.corner(pList, 10)
+	pList.BackgroundColor3 = Color3.fromRGB(20, 24, 40); pList.BorderSizePixel = 0; pList.ScrollBarThickness = 6; pList.AutomaticCanvasSize = Enum.AutomaticSize.Y; pList.CanvasSize = UDim2.new(); pList.Parent = ag
+	UI.corner(pList, 10); UI.stroke(pList, 1.5, Color3.fromRGB(58, 70, 110))
 	local pLay = Instance.new("UIListLayout"); pLay.Padding = UDim.new(0, 6); pLay.Parent = pList
 	local function refreshAdmin()
 		for _, c in ipairs(pList:GetChildren()) do if c:IsA("Frame") then c:Destroy() end end
 		local ok, list = AdminRF:InvokeServer("list")
 		if not ok or type(list) ~= "table" then return end
 		for _, info in ipairs(list) do
-			local row = Instance.new("Frame"); row.Size = UDim2.new(1, -10, 0, 44); row.BackgroundColor3 = Color3.fromRGB(50, 42, 74); row.Parent = pList
-			UI.corner(row, 8)
-			UI.label(row, string.format("%s (🪙%d)", info.name, info.coins), UDim2.fromScale(0.32, 0.8), UDim2.fromScale(0.02, 0.1), Color3.new(1, 1, 1), Enum.Font.FredokaOne, nil, 1).TextXAlignment = Enum.TextXAlignment.Left
+			local row = Instance.new("Frame"); row.Size = UDim2.new(1, -10, 0, 44); row.BackgroundColor3 = Color3.fromRGB(30, 35, 58); row.Parent = pList
+			UI.corner(row, 8); UI.stroke(row, 1.2, Color3.fromRGB(64, 78, 122))
+			UI.label(row, string.format("%s (🪙%d)", info.name, info.coins), UDim2.fromScale(0.32, 0.8), UDim2.fromScale(0.02, 0.1), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 1).TextXAlignment = Enum.TextXAlignment.Left
 			local function actBtn(txt, x, col, fn)
 				local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.15, 0.78); b.Position = UDim2.fromScale(x, 0.11)
-				b.BackgroundColor3 = col; b.Text = txt; b.TextScaled = true; b.Font = Enum.Font.LuckiestGuy; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = row
+				b.BackgroundColor3 = col; b.Text = txt; b.TextScaled = true; b.Font = Enum.Font.GothamBlack; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = row
 				UI.corner(b, 8); b.Activated:Connect(fn)
 			end
-			actBtn("+1K 🪙", 0.35, Color3.fromRGB(245, 170, 45), function() local _, m = AdminRF:InvokeServer("give_coin", info.uid, 1000); aStatus.Text = m or ""; refreshAdmin() end)
-			actBtn("+10K 🪙", 0.51, Color3.fromRGB(235, 130, 35), function() local _, m = AdminRF:InvokeServer("give_coin", info.uid, 10000); aStatus.Text = m or ""; refreshAdmin() end)
-			actBtn("KICK", 0.67, Color3.fromRGB(220, 80, 60), function() local _, m = AdminRF:InvokeServer("kick", info.uid, "Admin Kick"); aStatus.Text = m or ""; refreshAdmin() end)
-			actBtn("BAN 30m", 0.83, Color3.fromRGB(165, 35, 55), function() local _, m = AdminRF:InvokeServer("temp_ban", info.uid, 30, "Ban Sementara 30 Menit"); aStatus.Text = m or ""; refreshAdmin() end)
+			actBtn("+1K 🪙", 0.35, Color3.fromRGB(220, 145, 35), function() local _, m = AdminRF:InvokeServer("give_coin", info.uid, 1000); aStatus.Text = m or ""; refreshAdmin() end)
+			actBtn("+10K 🪙", 0.51, Color3.fromRGB(205, 105, 25), function() local _, m = AdminRF:InvokeServer("give_coin", info.uid, 10000); aStatus.Text = m or ""; refreshAdmin() end)
+			actBtn("KICK", 0.67, Color3.fromRGB(195, 65, 55), function() local _, m = AdminRF:InvokeServer("kick", info.uid, "Admin Kick"); aStatus.Text = m or ""; refreshAdmin() end)
+			actBtn("BAN 30m", 0.83, Color3.fromRGB(145, 30, 48), function() local _, m = AdminRF:InvokeServer("temp_ban", info.uid, 30, "Ban Sementara 30 Menit"); aStatus.Text = m or ""; refreshAdmin() end)
 		end
 	end
-	aClose.Activated:Connect(function() ag.Visible = false end)
+	SHOP.adminOpen = false
+	aClose.Activated:Connect(function() ag.Visible = false; SHOP.adminOpen = false end)
 	if UI.adminBtn then
 		UI.adminBtn.Activated:Connect(function()
 			ag.Visible = not ag.Visible
+			SHOP.adminOpen = ag.Visible
 			if ag.Visible then refreshAdmin() end
 		end)
 	end
 end
-
 local ME = {busyUntil = 0, jumpHoldUntil = 0, boardFocus = false, busyMove = "", running = false, blocking = false, lastStep = 0}
 
 MOVEFX.m1 = function(ch, plr, p)
 	local style = p.style or "fist"
+	local weapId = p.weapon or style
 	local step = p.step or 1
-	local name = style .. "_" .. step
-	local def = A.LIB[name] or A.LIB[style .. "_1"]
+	local name = weapId .. "_" .. step
+	local def = A.LIB[name] or A.LIB[style .. "_" .. step] or A.LIB[style .. "_1"]
 	local spd = p.spd or 1
 	local fin = p.fin
+	local w = S.WEAPON_BY_ID[weapId]
+	local wCol = w and w.color or teamColorOf(plr)
 	A.play(ch, name, p.t, spd, def)
 	local side = def.trail[1]
 	after(p.t, def.trail[2] / spd, function()
-		setTrails(ch, side, true)
+		setTrails(ch, side, true, wCol)
 		local root = rootOf(ch)
 		if root then
-			local w = S.WEAPON_BY_ID[p.weapon or ""]
 			local wid = w and AS.id(AS.weaponFolder(w), "SuaraAyun")
-			if wid then SND.raw(wid, root.Position, 0.7) else SND.play("swing", root.Position, fin and 0.95 or 0.6, style == "heavy" and 0.75 or (fin and 0.8 or 1.05 + step * 0.05)) end
+			if wid then
+				SND.raw(wid, root.Position, 0.72)
+			else
+				local pitch = 1.05 + step * 0.05
+				if weapId == "katana_neon" then pitch = fin and 1.35 or 1.45
+				elseif weapId == "tongkat_sihir" then pitch = 1.25 + step * 0.06
+				elseif weapId == "kapak_viking" then pitch = fin and 0.72 or 0.82
+				elseif weapId == "palu_raksasa" then pitch = fin and 0.62 or 0.72
+				elseif weapId == "sabit_bulan" then pitch = fin and 0.88 or 1.15
+				elseif fin then pitch = 0.82 end
+				SND.play(weapId == "tongkat_sihir" and "circle" or "swing", root.Position, fin and 0.95 or 0.62, pitch)
+			end
 		end
 	end)
 	after(p.t, def.trail[3] / spd, function() setTrails(ch, side, false) end)
-	-- frame kontak: gelombang udara dari kepalan/bilah (gaya anime)
+	-- frame kontak: VFX khas per senjata!
 	after(p.t, (def.hit or def.trail[2] + 0.04) / spd, function()
 		local root = rootOf(ch); if not root then return end
 		local r = getRig(ch)
@@ -5477,7 +6009,70 @@ MOVEFX.m1 = function(ch, plr, p)
 		local look = root.CFrame.LookVector
 		local col = teamColorOf(plr)
 		local pos = (hand and hand.Position or root.Position) + look * 1.2
-		if style == "fist" then
+		if weapId == "sarung_emas" then
+			local gold = Color3.fromRGB(255, 215, 65)
+			FX.sparks(pos + look, fin and 14 or 6, gold, fin and 10 or 5)
+			if fin then
+				FX.vring(pos + Vector3.new(0, 0.6, 0), look, 0.6, 6.2, gold, 0.24)
+				FX.ring(root.Position - Vector3.new(0, 2.8, 0), 1.4, 10, gold, 0.35, 0.35)
+				FX.cracks(root.Position + look * 3 - Vector3.new(0, 2.8, 0), gold, 0.95)
+			else
+				FX.vring(pos, look, 0.35, 2.2 + step * 0.5, gold, 0.16)
+				FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.4, 0), root.Position + Vector3.new(0, 0.4, 0) + look) * CFrame.Angles(0, 0, math.rad(step == 3 and 0 or (step == 1 and 24 or -75))), 4.4, gold)
+			end
+		elseif weapId == "pedang_besi" then
+			local steel = Color3.fromRGB(220, 232, 255)
+			if step == 3 then
+				FX.vring(root.Position + look * 3.5, look, 0.5, 4.5, steel, 0.2)
+				FX.speedLine(pos, look, steel)
+				FX.speedLine(pos + Vector3.new(0, 0.5, 0), look, col)
+			else
+				local tilt = step == 1 and -55 or (step == 2 and 55 or 90)
+				FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(tilt)), fin and 7.6 or 5.4, steel)
+				if fin then FX.cracks(root.Position + look * 4 - Vector3.new(0, 2.8, 0), steel, 0.95); FX.rocks(root.Position + look * 4 - Vector3.new(0, 2.4, 0), 5) end
+			end
+		elseif weapId == "katana_neon" then
+			local neon = Color3.fromRGB(90, 235, 255)
+			local tilt = step == 1 and 8 or (step == 2 and -35 or (step == 3 and 0 or 20))
+			FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(tilt)), fin and 8.2 or 5.8, neon)
+			if step == 2 or fin then
+				FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(fin and -70 or 35)), fin and 7.8 or 5.2, Color3.new(1, 1, 1))
+			end
+			FX.vring(root.Position + look * 3.2, look, 0.4, fin and 6.5 or 3.8, neon, 0.18)
+			FX.speedLine(pos - look * 1.5, look, neon)
+			FX.speedLine(pos - look * 2 + Vector3.new(0, 0.6, 0), look, Color3.new(1, 1, 1))
+		elseif weapId == "tongkat_sihir" then
+			local mag1, mag2 = Color3.fromRGB(205, 135, 255), Color3.fromRGB(115, 225, 255)
+			local burstPos = root.Position + look * 4 + Vector3.new(0, 0.6, 0)
+			FX.vring(burstPos, look, 0.6, fin and 7.5 or 4.2, mag1, 0.24)
+			FX.sparks(burstPos, fin and 16 or 7, mag2, fin and 9 or 5)
+			if fin then
+				FX.burst(burstPos, 4.5, mag1, mag2, 1.2)
+				FX.ring(root.Position + look * 4 - Vector3.new(0, 2.8, 0), 1, 10, mag1, 0.4, 0.45)
+			else
+				FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(step == 2 and 18 or -15)), 5.4, mag2)
+			end
+		elseif weapId == "kapak_viking" then
+			local axeCol = Color3.fromRGB(255, 130, 65)
+			local tilt = step == 1 and 72 or (step == 2 and 0 or 90)
+			FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(tilt)), fin and 8.4 or 6.2, axeCol)
+			FX.sparks(root.Position + look * 3.5, fin and 14 or 7, axeCol, 7)
+			FX.dust(root.Position + look * 3.5 - Vector3.new(0, 2.6, 0), fin and 9 or 4, fin and 3.0 or 1.6, 2.4)
+			if fin then FX.cracks(root.Position + look * 4 - Vector3.new(0, 2.8, 0), axeCol, 1.15); FX.rocks(root.Position + look * 4 - Vector3.new(0, 2.4, 0), 7); CAM.shakeAt(root.Position, 1.4, 70) end
+		elseif weapId == "palu_raksasa" then
+			local hamCol = Color3.fromRGB(255, 110, 80)
+			local tilt = step == 1 and 26 or (step == 2 and -26 or 90)
+			FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(tilt)), fin and 9.0 or 6.2, hamCol)
+			FX.dust(root.Position + look * 4 - Vector3.new(0, 2.6, 0), fin and 12 or 5, fin and 3.8 or 2.0, fin and 3.6 or 2.2)
+			if fin then FX.ring(root.Position + look * 4 - Vector3.new(0, 2.8, 0), 1.5, 12, hamCol, 0.45, 0.45); FX.cracks(root.Position + look * 4 - Vector3.new(0, 2.8, 0), hamCol, 1.35); FX.rocks(root.Position + look * 4 - Vector3.new(0, 2.4, 0), 9); CAM.shakeAt(root.Position, 1.7, 80) end
+		elseif weapId == "sabit_bulan" then
+			local moonCol = Color3.fromRGB(215, 155, 255)
+			local tilt = step == 1 and -28 or (step == 2 and 28 or (step == 3 and 0 or 85))
+			FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(tilt)), fin and 8.8 or 6.6, moonCol)
+			FX.vring(root.Position + look * 3.5, look, 0.5, fin and 7.0 or 4.2, Color3.fromRGB(245, 225, 255), 0.22)
+			FX.sparks(root.Position + look * 3.5, fin and 12 or 6, moonCol, 7)
+			if fin then FX.cracks(root.Position + look * 4 - Vector3.new(0, 2.8, 0), moonCol, 1.0) end
+		elseif style == "fist" then
 			if step == 4 then
 				FX.vring(pos + Vector3.new(0, 1, 0), Vector3.new(0, 1, 0), 0.5, 4.5, Color3.new(1, 1, 1), 0.22)
 				FX.vring(pos, look, 0.4, 3.6, col, 0.2)
@@ -5491,17 +6086,6 @@ MOVEFX.m1 = function(ch, plr, p)
 				FX.speedLine(pos - look * 2 + Vector3.new(0, RNG:NextNumber(-0.4, 0.4), 0), look, col)
 				FX.speedLine(pos - look * 1.5 + Vector3.new(0, RNG:NextNumber(-0.6, 0.6), 0), look, Color3.new(1, 1, 1))
 			end
-		elseif style == "blade" then
-			local tilt = step == 1 and 22 or (step == 2 and -22 or (step == 3 and 0 or 90))
-			FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(tilt)), fin and 7.2 or 5.2, col)
-			FX.vring(root.Position + look * 3, look, 0.5, fin and 6.2 or 3.6, col, 0.2)
-			FX.speedLine(pos - look * 2, look, col)
-			if fin then FX.cracks(root.Position + look * 4 - Vector3.new(0, 2.8, 0), col, 0.85) end
-		else
-			local tilt = step == 1 and 28 or (step == 2 and -28 or 90)
-			FX.slashArc(CFrame.lookAt(root.Position + Vector3.new(0, 0.5, 0), root.Position + Vector3.new(0, 0.5, 0) + look) * CFrame.Angles(0, 0, math.rad(tilt)), fin and 8.5 or 6.0, col)
-			FX.dust(root.Position + look * 4 - Vector3.new(0, 2.6, 0), fin and 10 or 4, fin and 3.5 or 1.8, fin and 3.4 or 2.2)
-			if fin then FX.cracks(root.Position + look * 4 - Vector3.new(0, 2.8, 0), col, 1.25); FX.rocks(root.Position + look * 4 - Vector3.new(0, 2.4, 0), 8); CAM.shakeAt(root.Position, 1.6, 75) end
 		end
 		if plr == LP then
 			CAM.addShake(fin and 0.55 or 0.16)
@@ -5899,8 +6483,9 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 		if ch and MOVEFX[p.move] then MOVEFX[p.move](ch, plr, p) end
 		if plr == LP then
 			if p.move == "m1" then
-				local cfg = C.M1[p.style or "fist"] or C.M1.fist
-				ME.busyUntil = p.t + cfg.steps[p.step or 1].dur / (p.spd or 1) * 0.8
+				local cfg = C.m1Config(S.WEAPON_BY_ID[p.weapon or ""])
+				local stp = cfg.steps[p.step or 1] or cfg.steps[1]
+				ME.busyUntil = p.t + stp.dur / (p.spd or 1) * 0.8
 			else
 				ME.busyUntil = p.t + 0.3
 			end
@@ -6468,7 +7053,7 @@ local function canAct()
 	local st = myState()
 	if st ~= "lobby" and st ~= "active" then return false end
 	if ME.busyUntil &gt; t then return false end
-	if SHOP.open then return false end
+	if anyModalOpen() then return false end
 	if LP:GetAttribute("AP_Clash") then return false end
 	return true
 end
@@ -6608,8 +7193,11 @@ LP:GetAttributeChangedSignal("AP_State"):Connect(function()
 	if ch then LOCO[ch] = nil; A.resetChar(ch, LP) end
 end)
 local DUMMYBASE = setmetatable({}, {__mode = "k"})
+local function weaponOf(plr)
+	return plr and plr:GetAttribute("AP_Weapon") or "tinju"
+end
 local function styleOf(plr)
-	local w = S.WEAPON_BY_ID[plr and plr:GetAttribute("AP_Weapon") or ""]
+	local w = S.WEAPON_BY_ID[weaponOf(plr)]
 	return w and w.style or "fist"
 end
 local function locoPose(ch, plr, L, hum, root, dt)
@@ -6638,6 +7226,7 @@ local function locoPose(ch, plr, L, hum, root, dt)
 	end
 	if plr:GetAttribute("AP_Block") then return A.BLOCK end
 	local grounded = hum.FloorMaterial ~= Enum.Material.Air
+	local weapId = weaponOf(plr)
 	local style = styleOf(plr)
 	local fight = (plr:GetAttribute("AP_Match") or 0) ~= 0 or (t - (ch:GetAttribute("APFightT") or -99)) &lt; 6
 	if not grounded then
@@ -6662,7 +7251,23 @@ local function locoPose(ch, plr, L, hum, root, dt)
 		local pose = {lean = 0.42, yaw = s1 * 0.08, tw = -s1 * 0.18, head = -0.20, hy = s1 * 0.05,
 			rLeg = s1 * 0.98, lLeg = -s1 * 0.98, rLegO = 0.06, lLegO = 0.06, rK = kneeR, lK = kneeL,
 			drop = 0.12 - math.abs(c1) * 0.18, roll = c1 * 0.025 + bank}
-		if style == "fist" then
+		if weapId == "sarung_emas" then
+			pose.rF, pose.lF = -s1 * 1.05 + 0.30, s1 * 1.05 + 0.30
+			pose.rO, pose.lO, pose.rE, pose.lE = 0.22, 0.22, 1.55, 1.55
+		elseif weapId == "katana_neon" then
+			pose.rF, pose.rO, pose.rE = -1.18, 0.34, 0.25
+			pose.lF, pose.lO, pose.lE = -s1 * 0.92, 0.14, 1.25
+			pose.lean = 0.52
+		elseif weapId == "tongkat_sihir" then
+			pose.rF, pose.rO, pose.rE = 0.72, 0.32, 0.65
+			pose.lF, pose.lO, pose.lE = -s1 * 0.85, 0.20, 1.15
+		elseif weapId == "sabit_bulan" then
+			pose.rF, pose.rO, pose.rE = -0.65, 0.48, 0.45
+			pose.lF, pose.lO, pose.lE = -s1 * 0.90, 0.18, 1.18
+		elseif weapId == "kapak_viking" then
+			pose.rF, pose.rO, pose.rE = 0.42, 0.64, 0.62
+			pose.lF, pose.lO, pose.lE = -s1 * 0.95, 0.24, 1.25
+		elseif style == "fist" then
 			pose.rF, pose.lF = -s1 * 0.95 + 0.18, s1 * 0.95 + 0.18
 			pose.rO, pose.lO, pose.rE, pose.lE = 0.16, 0.16, 1.35, 1.35
 		elseif style == "blade" then
@@ -6680,22 +7285,27 @@ local function locoPose(ch, plr, L, hum, root, dt)
 		local kneeR, kneeL = 0.12 + math.max(0, math.sin(L.ph + 1.2)) * 0.78, 0.12 + math.max(0, math.sin(L.ph + 1.2 + math.pi)) * 0.78
 		local bob = math.abs(c1) * 0.10
 		if fight then
-			local G = A.GUARD[style] or A.GUARD.fist
+			local G = A.WEAPON_GUARD[weapId] or A.GUARD[style] or A.GUARD.fist
 			return A.P(G, {rLeg = G.rLeg * 0.4 + s1 * 0.52, lLeg = G.lLeg * 0.4 - s1 * 0.52, rK = kneeR + 0.22, lK = kneeL + 0.22,
 				drop = G.drop * 0.7 + bob, yaw = G.yaw * 0.6, hy = G.hy * 0.6, tw = G.tw + s1 * 0.08})
 		end
 		local pose = {lean = 0.06, yaw = s1 * 0.08, tw = -s1 * 0.14, head = -0.02 + c1 * 0.02, hy = 0, roll = c1 * 0.02,
 			rLeg = s1 * 0.72, lLeg = -s1 * 0.72, rLegO = 0.05, lLegO = 0.05, rK = kneeR, lK = kneeL, drop = bob,
 			rF = -s1 * 0.52, rO = 0.12, rE = 0.25 + math.max(0, -s1) * 0.30, lF = s1 * 0.52, lO = 0.12, lE = 0.25 + math.max(0, s1) * 0.30}
-		if style == "blade" then pose.rF, pose.rO, pose.rE = 0.35 - s1 * 0.10, 0.18, 0.55
+		if weapId == "katana_neon" then pose.rF, pose.rO, pose.rE = 0.18 - s1 * 0.08, 0.26, 0.45
+		elseif weapId == "tongkat_sihir" then pose.rF, pose.rO, pose.rE = 0.88 - s1 * 0.06, 0.24, 0.75
+		elseif weapId == "sabit_bulan" then pose.rF, pose.rO, pose.rE = -0.34 - s1 * 0.08, 0.42, 0.68
+		elseif weapId == "kapak_viking" then pose.rF, pose.rO, pose.rE = 0.48 - s1 * 0.08, 0.42, 0.62
+		elseif weapId == "sarung_emas" then pose.rE = 0.65 + math.max(0, -s1) * 0.25; pose.lE = 0.65 + math.max(0, s1) * 0.25
+		elseif style == "blade" then pose.rF, pose.rO, pose.rE = 0.35 - s1 * 0.10, 0.18, 0.55
 		elseif style == "heavy" then pose.rF, pose.rO, pose.rE = 1.72, 0.20, 1.65 end
 		return pose
 	end
 	-- DIAM: kuda-kuda tarung hidup atau berdiri santai simetris di lobby
 	L.idleT = (L.idleT or 0) + dt
 	if fight then
-		local G = A.GUARD[style] or A.GUARD.fist
-		local f = style == "fist" and 4.4 or 2.4
+		local G = A.WEAPON_GUARD[weapId] or A.GUARD[style] or A.GUARD.fist
+		local f = (weapId == "sarung_emas" and 5.0) or (style == "fist" and 4.4 or 2.4)
 		local bounce = style == "fist" and math.abs(math.sin(t * f + L.seed)) or (0.5 + 0.5 * math.sin(t * f + L.seed))
 		local shift = math.sin(t * f * 0.5 + L.seed)
 		local lag = math.sin(t * f + L.seed - 0.65)
@@ -6704,14 +7314,35 @@ local function locoPose(ch, plr, L, hum, root, dt)
 			rF = G.rF + lag * 0.05, lF = G.lF - lag * 0.05, rE = (G.rE or 0) + bounce * 0.04, lE = (G.lE or 0) - bounce * 0.04,
 			rK = G.rK + bounce * 0.12, lK = G.lK + bounce * 0.12})
 	end
-	-- lobby: napas seimbang &amp; bahu rileks simetris
+	-- lobby: napas seimbang &amp; pose idle unik per senjata
 	local br = math.sin(t * 1.8 + L.seed)
 	local sw = math.sin(t * 0.65 + L.seed)
-	local rF = (style == "heavy") and (1.72 + br * 0.03) or ((style == "blade") and (0.35 + br * 0.03) or (0.04 + br * 0.03))
-	local rO = (style == "heavy") and 0.20 or ((style == "blade") and 0.18 or 0.14)
-	local rE = (style == "heavy") and 1.65 or ((style == "blade") and 0.55 or (0.32 + br * 0.04))
-	return {lean = -0.02 + br * 0.02, yaw = 0, tw = sw * 0.03, head = -0.02 - br * 0.025, hy = sw * 0.08, roll = sw * 0.015,
-		rF = rF, rO = rO, rE = rE, lF = 0.04 - br * 0.03, lO = 0.14, lE = 0.32 - br * 0.04,
+	local rF, rO, rE = 0.04 + br * 0.03, 0.14, 0.32 + br * 0.04
+	local lF, lO, lE = 0.04 - br * 0.03, 0.14, 0.32 - br * 0.04
+	local yaw, lean = 0, -0.02 + br * 0.02
+	if weapId == "sarung_emas" then
+		rF, rO, rE = 0.38 + br * 0.05, 0.18, 0.82 + br * 0.05
+		lF, lO, lE = 0.48 - br * 0.05, 0.18, 0.88 - br * 0.05
+	elseif weapId == "pedang_besi" then
+		rF, rO, rE = 0.42 + br * 0.03, 0.22, 0.55
+	elseif weapId == "katana_neon" then
+		rF, rO, rE = 0.16 + br * 0.02, 0.32, 0.52
+		lF, lO, lE = 0.32, -0.14, 0.95
+		yaw, lean = -0.18, 0.06
+	elseif weapId == "tongkat_sihir" then
+		rF, rO, rE = 0.88 + br * 0.04, 0.26, 0.72
+		lF, lO, lE = 0.52 + sw * 0.06, 0.16, 0.96
+	elseif weapId == "kapak_viking" then
+		rF, rO, rE = 0.45 + br * 0.03, 0.46, 0.62
+		yaw = -0.12
+	elseif weapId == "palu_raksasa" then
+		rF, rO, rE = 1.72 + br * 0.03, 0.20, 1.65
+	elseif weapId == "sabit_bulan" then
+		rF, rO, rE = -0.32 + br * 0.03, 0.46, 0.76
+		yaw = 0.16
+	end
+	return {lean = lean, yaw = yaw, tw = sw * 0.03, head = -0.02 - br * 0.025, hy = sw * 0.08 - yaw * 0.5, roll = sw * 0.015,
+		rF = rF, rO = rO, rE = rE, lF = lF, lO = lO, lE = lE,
 		rLeg = 0.06, rLegO = 0.07, lLegO = 0.07, rK = 0.14, lLeg = -0.06, lK = 0.10, drop = 0.03 + br * 0.02}
 end
 
@@ -6932,7 +7563,7 @@ RunService.Heartbeat:Connect(function()
 		elseif bm == "dash" then speed = speed
 		else speed = 0; canJump = false; autoRot = false end
 	elseif ME.blocking then speed = 7; canJump = false end
-	if SHOP.open then speed = 0 end
+	if anyModalOpen() then speed = 0 end
 	hum.WalkSpeed = speed
 	hum.AutoRotate = autoRot
 	-- auto-lock: badan menghadap lawan yang dikunci (kecuali saat sprint)
@@ -6956,7 +7587,7 @@ RunService.Heartbeat:Connect(function()
 	if ME.blocking and ((LP:GetAttribute("AP_Stun") or 0) &gt; t) then setBlock(false) end
 	-- papan juara: kamera mengarah halus saat mendekat ATAU saat diklik / tombol PERINGKAT
 	CAM.boardTarget = nil
-	if myState() == "lobby" and not SHOP.open and not CAM.gachaTarget then
+	if myState() == "lobby" and not anyModalOpen() and not CAM.gachaTarget then
 		local lobby = workspace:FindFirstChild("APLobby")
 		local lb = lobby and lobby:FindFirstChild("Leaderboard")
 		local board = lb and lb:FindFirstChild("PapanJuara")
@@ -6971,7 +7602,12 @@ RunService.Heartbeat:Connect(function()
 		ME.boardFocus = false
 		if UI.closeRankBtn then UI.closeRankBtn.Visible = false end
 	end
-	if UI.rankBtn then UI.rankBtn.Visible = (myState() == "lobby") end
+	local inLobby = myState() == "lobby"
+	if UI.rankBtn then UI.rankBtn.Visible = inLobby end
+	if UI.invBtn then UI.invBtn.Visible = inLobby end
+	if UI.gachaBtn then UI.gachaBtn.Visible = inLobby end
+	if UI.shopBtn then UI.shopBtn.Visible = inLobby end
+	if UI.lobbyTop then UI.lobbyTop.Visible = inLobby and not IS_TOUCH end
 end)
 
 -- HUD
@@ -7006,7 +7642,8 @@ task.spawn(function()
 				end
 			end
 			if id == "ult" then
-				b.btn.BackgroundColor3 = full and Color3.fromHSV((os.clock() * 0.8) % 1, 0.45, 1) or Color3.fromRGB(110, 90, 125)
+				b.btn.BackgroundColor3 = full and Color3.fromHSV((os.clock() * 0.78) % 1, 0.65, 0.95) or (IS_TOUCH and Color3.fromRGB(110, 90, 125) or Color3.fromRGB(22, 26, 44))
+				if b.stroke and not IS_TOUCH then b.stroke.Color = full and Color3.fromHSV((os.clock() * 0.78) % 1, 0.8, 1) or b.base end
 			elseif id == "run" then
 				b.btn.BackgroundColor3 = ME.running and Color3.fromRGB(90, 255, 120) or b.base
 			end
@@ -7057,13 +7694,13 @@ task.spawn(function()
 					tag.Name = "APTag"; tag.Size = UDim2.fromScale(5.6, 2.3); tag.StudsOffset = Vector3.new(0, 3.1, 0)
 					tag.AlwaysOnTop = false; tag.MaxDistance = 140; tag.LightInfluence = 0
 					tag.ResetOnSpawn = false
-					local tt = UI.label(tag, "", UDim2.fromScale(1, 0.24), UDim2.new(), Color3.new(1, 1, 1), Enum.Font.LuckiestGuy, nil, 1.5)
+					local tt = UI.label(tag, "", UDim2.fromScale(1, 0.24), UDim2.new(), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.5)
 					tt.Name = "Title"
 					local gr = Instance.new("UIGradient"); gr.Parent = tt
-					local nm = UI.label(tag, plr.DisplayName, UDim2.fromScale(1, 0.25), UDim2.fromScale(0, 0.25), Color3.new(1, 1, 1), Enum.Font.FredokaOne, nil, 1.5)
+					local nm = UI.label(tag, plr.DisplayName, UDim2.fromScale(1, 0.25), UDim2.fromScale(0, 0.25), Color3.new(1, 1, 1), Enum.Font.GothamBold, nil, 1.5)
 					nm.Name = "Nama"
 					local hp = mkBar(tag, "HP", 0.24, 0.53, Color3.fromRGB(90, 230, 110))
-					local hn = UI.label(hp, "100", UDim2.fromScale(1, 0.95), UDim2.fromScale(0, 0.03), Color3.new(1, 1, 1), Enum.Font.LuckiestGuy, nil, 1.2)
+					local hn = UI.label(hp, "100", UDim2.fromScale(1, 0.95), UDim2.fromScale(0, 0.03), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.2)
 					hn.Name = "Num"; hn.ZIndex = 3
 					local en = mkBar(tag, "EN", 0.09, 0.81, Color3.fromRGB(170, 110, 255))
 					en.Size = UDim2.new(0.62, 0, 0.09, 0); en.Position = UDim2.new(0.19, 0, 0.81, 0)
@@ -7200,7 +7837,7 @@ task.spawn(function()
 		title:SetAttribute("Img", true)
 	end
 	title.Visible = false   -- v4: nama game di tengah layar dihapus (mengganggu pemandangan)
-	local welcome = UI.label(ig, "Selamat datang, " .. LP.DisplayName .. "!", UDim2.new(0, 460, 0, 24), UDim2.new(0.5, 0, 1, -40), Color3.new(1, 1, 1), Enum.Font.FredokaOne, Vector2.new(0.5, 0.5), 2)
+	local welcome = UI.label(ig, "Selamat datang, " .. LP.DisplayName .. "!", UDim2.new(0, 460, 0, 24), UDim2.new(0.5, 0, 1, -40), Color3.new(1, 1, 1), Enum.Font.GothamBold, Vector2.new(0.5, 0.5), 1.8)
 	welcome.TextTransparency = 1
 	welcome:FindFirstChildOfClass("UIStroke").Transparency = 1
 	local skip = Instance.new("TextButton"); skip.Size = UDim2.new(0, 130, 0, 38); skip.AnchorPoint = Vector2.new(1, 1)
@@ -7326,7 +7963,7 @@ do
 	CAM.preFn = function(dt)
 		ME.lockPos = nil
 		local root = rootOf(LP.Character)
-		local blocked = not root or CAM.cineFn or CAM.introFn or ME.faceoff or ME.intro or SHOP.open
+		local blocked = not root or CAM.cineFn or CAM.introFn or ME.faceoff or ME.intro or anyModalOpen()
 			or LP:GetAttribute("AP_Queue") or LP:GetAttribute("AP_Clash") or LP:GetAttribute("AP_Float")
 		if blocked then
 			LOCK.target = nil; bb.Enabled = false
@@ -7416,9 +8053,9 @@ do
 	knob.BackgroundColor3 = Color3.new(1, 1, 1); knob.ZIndex = 3; knob.Parent = bar
 	UI.corner(knob, 17); UI.stroke(knob, 3)
 	UI.label(knob, "⚡", UDim2.fromScale(0.8, 0.8), UDim2.fromScale(0.1, 0.1), Color3.fromRGB(255, 200, 40), Enum.Font.GothamBlack, nil, 0).ZIndex = 4
-	CLUI.me = UI.label(panel, "KAMU", UDim2.new(0.5, 0, 0, 18), UDim2.new(0, 0, 0, 70), Color3.fromRGB(90, 200, 255), Enum.Font.FredokaOne, nil, 1.5)
+	CLUI.me = UI.label(panel, "KAMU", UDim2.new(0.5, 0, 0, 18), UDim2.new(0, 0, 0, 70), Color3.fromRGB(90, 200, 255), Enum.Font.GothamBold, nil, 1.5)
 	CLUI.me.TextXAlignment = Enum.TextXAlignment.Left
-	CLUI.foe = UI.label(panel, "LAWAN", UDim2.new(0.5, 0, 0, 18), UDim2.new(0.5, 0, 0, 70), Color3.fromRGB(255, 80, 90), Enum.Font.FredokaOne, nil, 1.5)
+	CLUI.foe = UI.label(panel, "LAWAN", UDim2.new(0.5, 0, 0, 18), UDim2.new(0.5, 0, 0, 70), Color3.fromRGB(255, 80, 90), Enum.Font.GothamBold, nil, 1.5)
 	CLUI.foe.TextXAlignment = Enum.TextXAlignment.Right
 	local btn = Instance.new("TextButton"); btn.Text = ""; btn.AutoButtonColor = false
 	btn.Size = UDim2.new(0, 250, 0, 86); btn.AnchorPoint = Vector2.new(0.5, 0); btn.Position = UDim2.new(0.5, 0, 0, 96)
@@ -7695,7 +8332,7 @@ UIRE.OnClientEvent:Connect(function(kind, p)
 end)
 
 
--- Renderer Aura 3D (Orbiting Energy Wisps + Partikel Bertekstur + Mythic Black Hole Vortex)
+-- Renderer Aura 3D (10 Aura Unik: Geometri, Partikel, Cahaya &amp; Animasi Berbeda Tiap Aura)
 do
 	local ASET_G = ReplicatedStorage:FindFirstChild("AsetSkill") and ReplicatedStorage.AsetSkill:FindFirstChild("Gacha")
 	local function gachaTex(key, fallback)
@@ -7704,15 +8341,35 @@ do
 		if s ~= "" then return s:match("^rbxassetid://") and s or ("rbxassetid://" .. s) end
 		return fallback
 	end
-	local function makeWisp(parent, name, col, sz)
-		local p = Instance.new("Part"); p.Name = name; p.Shape = Enum.PartType.Ball; p.Size = Vector3.new(sz, sz, sz)
-		p.Color = col; p.Material = Enum.Material.Neon; p.Anchored = true; p.CanCollide = false; p.Massless = true; p.Parent = parent
-		local a0 = Instance.new("Attachment"); a0.Position = Vector3.new(0, sz * 0.4, 0); a0.Parent = p
-		local a1 = Instance.new("Attachment"); a1.Position = Vector3.new(0, -sz * 0.4, 0); a1.Parent = p
-		local tr = Instance.new("Trail"); tr.Attachment0 = a0; tr.Attachment1 = a1; tr.Color = ColorSequence.new(col)
-		tr.LightEmission = 1; tr.Lifetime = 0.45; tr.Transparency = NumberSequence.new(0.15, 1); tr.Parent = p
+	local function mkAuraPart(parent, name, shape, size, col, mat, trans, withTrail, trailCol, trailLife)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Shape = shape or Enum.PartType.Block
+		p.Size = size
+		p.Color = col
+		p.Material = mat or Enum.Material.Neon
+		p.Transparency = trans or 0
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Massless = true
+		p.Parent = parent
+		if withTrail then
+			local a0 = Instance.new("Attachment"); a0.Position = Vector3.new(0, size.Y * 0.35, 0); a0.Parent = p
+			local a1 = Instance.new("Attachment"); a1.Position = Vector3.new(0, -size.Y * 0.35, 0); a1.Parent = p
+			local tr = Instance.new("Trail")
+			tr.Attachment0 = a0; tr.Attachment1 = a1
+			tr.Color = ColorSequence.new(trailCol or col)
+			tr.LightEmission = 1
+			tr.Lifetime = trailLife or 0.42
+			tr.Transparency = NumberSequence.new(0.15, 1)
+			tr.Parent = p
+		end
 		return p
 	end
+
 	local function ensureAura(ch, auraId)
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
 		if not root then return end
@@ -7722,40 +8379,105 @@ do
 		if not auraId or auraId == "" then return end
 		local a = S.AURA_BY_ID[auraId]
 		if not a then return end
-		local folder = Instance.new("Attachment"); folder.Name = "APAuraFX"; folder:SetAttribute("AuraId", auraId); folder.Parent = root
+		local folder = Instance.new("Attachment")
+		folder.Name = "APAuraFX"
+		folder:SetAttribute("AuraId", auraId)
+		folder.Parent = root
 
 		local pe = Instance.new("ParticleEmitter")
 		pe.Texture = gachaTex(a.special == "blackhole" and "PartikelBlackHole" or "PartikelAura", "rbxassetid://123348108171423")
 		pe.Color = ColorSequence.new(a.c1, a.c2)
-		pe.LightEmission = 1; pe.Brightness = 2.5; pe.ZOffset = 0.8
-		pe.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 1.4), NumberSequenceKeypoint.new(0.5, 2.0), NumberSequenceKeypoint.new(1, 0.2)})
-		pe.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(0.8, 0.5), NumberSequenceKeypoint.new(1, 1)})
+		pe.LightEmission = 1
+		pe.Brightness = 2.4
+		pe.ZOffset = 0.8
+		pe.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 1.2), NumberSequenceKeypoint.new(0.5, 1.8), NumberSequenceKeypoint.new(1, 0.2)})
+		pe.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(0.8, 0.55), NumberSequenceKeypoint.new(1, 1)})
 		pe.Lifetime = NumberRange.new(0.7, 1.3)
-		pe.Rate = a.special == "blackhole" and 24 or 16
-		pe.Speed = a.special == "blackhole" and NumberRange.new(1, 3) or NumberRange.new(2, 5)
+		pe.Rate = 16
+		pe.Speed = NumberRange.new(2, 5)
 		pe.SpreadAngle = Vector2.new(180, 180)
 		pe.RotSpeed = NumberRange.new(-160, 160)
 		pe.Parent = folder
 
-		local pl = Instance.new("PointLight"); pl.Color = a.c1; pl.Brightness = 1.6; pl.Range = 12; pl.Parent = folder
+		local pl = Instance.new("PointLight")
+		pl.Color = a.c1
+		pl.Brightness = 1.5
+		pl.Range = 12
+		pl.Parent = folder
 
-		-- Orbiting glowing wisps (tanpa piringan silinder jelek)
-		local wCount = a.special == "blackhole" and 4 or 3
-		for i = 1, wCount do
-			makeWisp(folder, "Wisp" .. i, (i % 2 == 1) and a.c1 or a.c2, a.special == "blackhole" and 0.38 or 0.3)
-		end
-
-		if a.special == "blackhole" then
-			-- Inti Black Hole + Halo Ungu + Billboard Pusaran Tekstur PartikelBlackHole berputar
-			local core = Instance.new("Part"); core.Name = "BHCore"; core.Shape = Enum.PartType.Ball; core.Size = Vector3.new(2.2, 2.2, 2.2)
-			core.Color = Color3.new(0, 0, 0); core.Material = Enum.Material.SmoothPlastic; core.Anchored = true; core.CanCollide = false; core.Massless = true; core.Parent = folder
-			local halo = Instance.new("Part"); halo.Name = "BHHalo"; halo.Shape = Enum.PartType.Ball; halo.Size = Vector3.new(2.7, 2.7, 2.7)
-			halo.Color = a.c1; halo.Material = Enum.Material.Neon; halo.Transparency = 0.65; halo.Anchored = true; halo.CanCollide = false; halo.Massless = true; halo.Parent = folder
+		if auraId == "aura_angin" then
+			pe.Rate = 18; pe.Speed = NumberRange.new(4, 8); pe.Acceleration = Vector3.new(0, 7, 0); pe.SpreadAngle = Vector2.new(50, 50)
+			pl.Brightness = 1.1; pl.Range = 10
+			for i = 1, 3 do
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Block, Vector3.new(0.14, 0.14, 2.5), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0.28, true, a.c1, 0.35)
+			end
+		elseif auraId == "aura_tanah" then
+			pe.Rate = 14; pe.LightEmission = 0.25; pe.Brightness = 1.2; pe.Acceleration = Vector3.new(0, -5, 0); pe.Speed = NumberRange.new(2, 4)
+			pl.Brightness = 0.9; pl.Range = 9
+			for i = 1, 4 do
+				local sz = 0.48 + (i % 2) * 0.22
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Block, Vector3.new(sz, sz * 0.85, sz * 1.15), (i % 2 == 1) and a.c2 or a.c1, Enum.Material.Slate, 0, false)
+			end
+		elseif auraId == "aura_daun" then
+			pe.Rate = 20; pe.Acceleration = Vector3.new(0, 3.2, 0); pe.Speed = NumberRange.new(1.5, 4); pe.Lifetime = NumberRange.new(1.0, 1.7)
+			pl.Color = a.c1; pl.Brightness = 1.4; pl.Range = 11
+			for i = 1, 5 do
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Block, Vector3.new(0.1, 0.42, 0.72), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0.15, true, a.c1, 0.35)
+			end
+		elseif auraId == "aura_listrik" then
+			pe.Rate = 28; pe.Speed = NumberRange.new(6, 12); pe.Lifetime = NumberRange.new(0.3, 0.65); pe.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.8), NumberSequenceKeypoint.new(1, 0.1)})
+			pl.Color = a.c1; pl.Brightness = 2.0; pl.Range = 14
+			for i = 1, 4 do
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Block, Vector3.new(0.14, 1.6, 0.14), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0.05, true, a.c1, 0.22)
+			end
+		elseif auraId == "aura_es" then
+			pe.Rate = 20; pe.Speed = NumberRange.new(1, 3.2); pe.Acceleration = Vector3.new(0, -2.5, 0); pe.Lifetime = NumberRange.new(1.0, 1.8)
+			pl.Color = a.c1; pl.Brightness = 1.7; pl.Range = 13
+			for i = 1, 5 do
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Block, Vector3.new(0.32, 1.15, 0.32), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Ice, 0.12, true, a.c1, 0.38)
+			end
+		elseif auraId == "aura_api" then
+			pe.Rate = 28; pe.Speed = NumberRange.new(4, 8); pe.Acceleration = Vector3.new(0, 12, 0); pe.SpreadAngle = Vector2.new(35, 35)
+			pl.Color = a.c1; pl.Brightness = 2.1; pl.Range = 14
+			for i = 1, 5 do
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Block, Vector3.new(0.34, 1.25, 0.34), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0.1, true, a.c2, 0.35)
+			end
+		elseif auraId == "aura_bayangan" then
+			pe.Rate = 24; pe.LightEmission = 0.35; pe.Brightness = 1.8; pe.Acceleration = Vector3.new(0, 4, 0)
+			pl.Color = a.c1; pl.Brightness = 1.7; pl.Range = 14
+			for i = 1, 4 do
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Ball, Vector3.new(0.55, 0.55, 0.55), Color3.fromRGB(14, 8, 26), Enum.Material.SmoothPlastic, 0.05, true, a.c1, 0.52)
+				mkAuraPart(folder, "Ring" .. i, Enum.PartType.Cylinder, Vector3.new(0.1, 0.88, 0.88), a.c1, Enum.Material.Neon, 0.2, false)
+			end
+		elseif auraId == "aura_galaksi" then
+			pe.Rate = 26; pe.Speed = NumberRange.new(1.5, 4.5); pe.Lifetime = NumberRange.new(0.9, 1.6)
+			pl.Color = a.c1; pl.Brightness = 2.0; pl.Range = 15
+			for i = 1, 6 do
+				local isPlanet = (i &lt;= 2)
+				local sz = isPlanet and 0.58 or 0.28
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Ball, Vector3.new(sz, sz, sz), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0, true, (i % 2 == 1) and a.c1 or a.c2, isPlanet and 0.65 or 0.4)
+			end
+		elseif auraId == "aura_naga" then
+			pe.Rate = 30; pe.Speed = NumberRange.new(4, 9); pe.Acceleration = Vector3.new(0, 10, 0); pe.SpreadAngle = Vector2.new(45, 45)
+			pl.Color = a.c1; pl.Brightness = 2.4; pl.Range = 17
+			for i = 1, 6 do
+				local segSz = 0.62 - (i - 1) * 0.06
+				mkAuraPart(folder, "FX" .. i, i == 1 and Enum.PartType.Ball or Enum.PartType.Block, Vector3.new(segSz, segSz * 0.85, segSz * 1.35), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0.05, i == 1 or i == 6, a.c1, 0.55)
+			end
+		elseif a.special == "blackhole" then
+			pe.Rate = 30; pe.Speed = NumberRange.new(1, 3.2)
+			pl.Color = a.c1; pl.Brightness = 2.2; pl.Range = 16
+			for i = 1, 4 do
+				mkAuraPart(folder, "FX" .. i, Enum.PartType.Ball, Vector3.new(0.38, 0.38, 0.38), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0, true, (i % 2 == 1) and a.c1 or a.c2, 0.48)
+			end
+			local core = mkAuraPart(folder, "BHCore", Enum.PartType.Ball, Vector3.new(2.2, 2.2, 2.2), Color3.new(0, 0, 0), Enum.Material.SmoothPlastic, 0, false)
+			local halo = mkAuraPart(folder, "BHHalo", Enum.PartType.Ball, Vector3.new(2.7, 2.7, 2.7), a.c1, Enum.Material.Neon, 0.62, false)
 			local bb = Instance.new("BillboardGui"); bb.Name = "BHVortex"; bb.Size = UDim2.fromScale(7.5, 7.5); bb.LightInfluence = 0; bb.AlwaysOnTop = false; bb.Adornee = core; bb.Parent = core
 			local img = Instance.new("ImageLabel"); img.Name = "SpinImg"; img.Size = UDim2.fromScale(1, 1); img.BackgroundTransparency = 1
 			img.Image = gachaTex("PartikelBlackHole", "rbxassetid://85200235677396"); img.ImageColor3 = Color3.fromRGB(220, 170, 255); img.Parent = bb
 		end
 	end
+
 	RunService.RenderStepped:Connect(function()
 		local tNow = os.clock()
 		local lobby = workspace:FindFirstChild("APLobby")
@@ -7773,32 +8495,138 @@ do
 		for _, plr in ipairs(Players:GetPlayers()) do
 			local ch = plr.Character
 			if ch then
-				ensureAura(ch, plr:GetAttribute("AP_Aura") or "")
+				local auraId = plr:GetAttribute("AP_Aura") or ""
+				ensureAura(ch, auraId)
 				local root = ch:FindFirstChild("HumanoidRootPart")
 				local fx = root and root:FindFirstChild("APAuraFX")
 				if fx then
-					local core = fx:FindFirstChild("BHCore")
-					if core then
-						local bhPos = (root.CFrame * CFrame.new(0, 1.1, 3.2)).Position
-						core.CFrame = CFrame.new(bhPos)
-						local halo = fx:FindFirstChild("BHHalo")
-						if halo then
-							local sc = 2.6 + math.sin(tNow * 5) * 0.18
-							halo.Size = Vector3.new(sc, sc, sc)
-							halo.CFrame = CFrame.new(bhPos)
+					local pl = fx:FindFirstChildOfClass("PointLight")
+					local basePos = root.Position
+
+					if auraId == "aura_angin" then
+						for i = 1, 3 do
+							local p = fx:FindFirstChild("FX" .. i)
+							if p then
+								local ang = tNow * 5.2 + i * (math.pi * 2 / 3)
+								local rad = 2.6 + math.sin(tNow * 3 + i) * 0.3
+								local pos = basePos + Vector3.new(math.cos(ang) * rad, math.sin(tNow * 4 + i * 2) * 1.1, math.sin(ang) * rad)
+								p.CFrame = CFrame.lookAt(pos, pos + Vector3.new(-math.sin(ang), 0.25, math.cos(ang)))
+							end
 						end
-						local bb = core:FindFirstChild("BHVortex")
-						local img = bb and bb:FindFirstChild("SpinImg")
-						if img then img.Rotation = (tNow * 140) % 360 end
-					end
-					for i = 1, 4 do
-						local w = fx:FindFirstChild("Wisp" .. i)
-						if w then
-							local ang = tNow * (core and 4.2 or 2.8) + i * (math.pi * 2 / (core and 4 or 3))
-							local rad = core and 3.4 or 2.8
-							local center = core and (root.CFrame * CFrame.new(0, 1.1, 3.2)).Position or root.Position
-							local tilt = (i % 2 == 0) and 0.7 or -0.7
-							w.Position = center + Vector3.new(math.cos(ang) * rad, math.sin(ang * 1.3) * tilt, math.sin(ang) * rad)
+					elseif auraId == "aura_tanah" then
+						for i = 1, 4 do
+							local p = fx:FindFirstChild("FX" .. i)
+							if p then
+								local ang = tNow * 1.7 + i * (math.pi * 0.5)
+								local rad = 2.7
+								local pos = basePos + Vector3.new(math.cos(ang) * rad, -0.4 + math.sin(tNow * 2.4 + i) * 0.55, math.sin(ang) * rad)
+								p.CFrame = CFrame.new(pos) * CFrame.Angles(tNow * 1.2 + i, tNow * 1.8, tNow * 0.9)
+							end
+						end
+					elseif auraId == "aura_daun" then
+						for i = 1, 5 do
+							local p = fx:FindFirstChild("FX" .. i)
+							if p then
+								local ang = tNow * 2.5 + i * (math.pi * 2 / 5)
+								local rad = 2.35 + math.sin(tNow * 2.8 + i) * 0.35
+								local yOff = math.sin(tNow * 3.1 + i * 1.3) * 1.4
+								local pos = basePos + Vector3.new(math.cos(ang) * rad, yOff, math.sin(ang) * rad)
+								p.CFrame = CFrame.new(pos) * CFrame.Angles(math.sin(tNow * 4 + i) * 0.7, -ang, math.cos(tNow * 3 + i) * 0.5)
+							end
+						end
+					elseif auraId == "aura_listrik" then
+						if pl then pl.Brightness = 1.4 + math.abs(math.sin(tNow * 28)) * 1.3 end
+						for i = 1, 4 do
+							local p = fx:FindFirstChild("FX" .. i)
+							if p then
+								local ang = tNow * 7.5 + i * (math.pi * 0.5) + math.sin(tNow * 24 + i) * 0.35
+								local rad = 2.2 + (i % 2) * 0.5
+								local pos = basePos + Vector3.new(math.cos(ang) * rad, math.cos(tNow * 16 + i * 2) * 1.2, math.sin(ang) * rad)
+								p.CFrame = CFrame.new(pos) * CFrame.Angles(math.sin(tNow * 19 + i) * 1.2, ang, math.cos(tNow * 21 + i) * 1.2)
+							end
+						end
+					elseif auraId == "aura_es" then
+						for i = 1, 5 do
+							local p = fx:FindFirstChild("FX" .. i)
+							if p then
+								local ang = tNow * 2.1 + i * (math.pi * 2 / 5)
+								local rad = 2.65
+								local pos = basePos + Vector3.new(math.cos(ang) * rad, 0.3 + math.sin(tNow * 2.6 + i) * 0.85, math.sin(ang) * rad)
+								p.CFrame = CFrame.new(pos) * CFrame.Angles(0.28, -ang, 0.18 * math.sin(tNow * 2 + i))
+							end
+						end
+					elseif auraId == "aura_api" then
+						if pl then pl.Brightness = 1.7 + math.sin(tNow * 16) * 0.5 end
+						for i = 1, 5 do
+							local p = fx:FindFirstChild("FX" .. i)
+							if p then
+								local cycle = ((tNow * 1.4 + i * 0.2) % 1)
+								local ang = tNow * 4.2 + i * (math.pi * 2 / 5)
+								local rad = 2.5 - cycle * 0.7
+								local pos = basePos + Vector3.new(math.cos(ang) * rad, -1.6 + cycle * 3.8, math.sin(ang) * rad)
+								p.CFrame = CFrame.new(pos) * CFrame.Angles(0.2, -ang, 0)
+							end
+						end
+					elseif auraId == "aura_bayangan" then
+						for i = 1, 4 do
+							local p = fx:FindFirstChild("FX" .. i)
+							local rg = fx:FindFirstChild("Ring" .. i)
+							if p then
+								local ang = tNow * 2.9 + i * (math.pi * 0.5)
+								local rad = 2.75
+								local pos = basePos + Vector3.new(math.cos(ang) * rad, math.sin(tNow * 3.2 + i * 1.6) * 0.95, math.sin(ang) * rad)
+								p.CFrame = CFrame.new(pos)
+								if rg then rg.CFrame = CFrame.new(pos) * CFrame.Angles(tNow * 3 + i, tNow * 2, math.rad(90)) end
+							end
+						end
+					elseif auraId == "aura_galaksi" then
+						for i = 1, 6 do
+							local p = fx:FindFirstChild("FX" .. i)
+							if p then
+								local ringB = (i &gt; 3)
+								local spd = ringB and -3.2 or 2.6
+								local ang = tNow * spd + i * (math.pi * 2 / 3)
+								local rad = ringB and 3.1 or 2.45
+								local tilt = ringB and -0.48 or 0.48
+								local offset = (CFrame.Angles(tilt, 0, tilt * 0.5)):VectorToWorldSpace(Vector3.new(math.cos(ang) * rad, 0, math.sin(ang) * rad))
+								p.CFrame = CFrame.new(basePos + Vector3.new(0, 0.3, 0) + offset)
+							end
+						end
+					elseif auraId == "aura_naga" then
+						for i = 1, 6 do
+							local p = fx:FindFirstChild("FX" .. i)
+							if p then
+								local phase = tNow * 4.6 - (i - 1) * 0.42
+								local rad = 2.6 + math.sin(phase * 0.6) * 0.35
+								local pos = basePos + Vector3.new(math.cos(phase) * rad, math.sin(phase * 0.75) * 1.85 + 0.3, math.sin(phase) * rad)
+								local nextPhase = phase + 0.15
+								local nextPos = basePos + Vector3.new(math.cos(nextPhase) * rad, math.sin(nextPhase * 0.75) * 1.85 + 0.3, math.sin(nextPhase) * rad)
+								p.CFrame = CFrame.lookAt(pos, nextPos)
+							end
+						end
+					elseif auraId == "aura_blackhole" then
+						local bhPos = (root.CFrame * CFrame.new(0, 1.2, 3.3)).Position
+						local core = fx:FindFirstChild("BHCore")
+						if core then
+							core.CFrame = CFrame.new(bhPos)
+							local halo = fx:FindFirstChild("BHHalo")
+							if halo then
+								local sc = 2.65 + math.sin(tNow * 5.2) * 0.2
+								halo.Size = Vector3.new(sc, sc, sc)
+								halo.CFrame = CFrame.new(bhPos)
+							end
+							local bb = core:FindFirstChild("BHVortex")
+							local img = bb and bb:FindFirstChild("SpinImg")
+							if img then img.Rotation = (tNow * 150) % 360 end
+						end
+						for i = 1, 4 do
+							local w = fx:FindFirstChild("FX" .. i)
+							if w then
+								local ang = tNow * 4.8 + i * (math.pi * 0.5)
+								local rad = 3.35
+								local offset = (CFrame.Angles(0.45, 0, -0.35)):VectorToWorldSpace(Vector3.new(math.cos(ang) * rad, 0, math.sin(ang) * rad))
+								w.Position = bhPos + offset
+							end
 						end
 					end
 				end
