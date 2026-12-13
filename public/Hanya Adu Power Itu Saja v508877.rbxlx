@@ -372,13 +372,13 @@ function S.weaponFolderName(w)
 end
 
 return S
-</ProtectedString></Properties></Item><Item class="Folder" referent="RBX428"><Properties><string name="Name">AsetSkill</string></Properties><Item class="StringValue" referent="RBX425"><Properties><string name="Name">BACA_SAYA</string><string name="Value">PETUNJUK ASET (isi sendiri setelah upload):
+</ProtectedString></Properties></Item><Item class="Folder" referent="RBX428"><Properties><string name="Name">AsetSkill</string></Properties><Item class="Folder" referent="RBX9038"><Properties><string name="Name">Ulti</string></Properties><Item class="StringValue" referent="RBX9033"><Properties><string name="Name">CutInBanner</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9034"><Properties><string name="Name">BeamCore</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9035"><Properties><string name="Name">LedakanUlti</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9036"><Properties><string name="Name">TebasanGalaksi</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9037"><Properties><string name="Name">RantaiIblis</string><string name="Value"></string></Properties></Item></Item><Item class="Folder" referent="RBX9044"><Properties><string name="Name">Papan</string></Properties><Item class="StringValue" referent="RBX9039"><Properties><string name="Name">HeaderPapanJuara</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9040"><Properties><string name="Name">LatarPapanJuara</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9041"><Properties><string name="Name">Medali1</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9042"><Properties><string name="Name">Medali2</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9043"><Properties><string name="Name">Medali3</string><string name="Value"></string></Properties></Item></Item><Item class="StringValue" referent="RBX425"><Properties><string name="Name">BACA_SAYA</string><string name="Value">PETUNJUK ASET (isi sendiri setelah upload):
 - Klik StringValue, lalu isi Value dengan ID aset (angka saja).
 - Skill: Tekstur = flipbook 4x4 untuk efek kena, SuaraCast = suara saat jurus dipakai,
   SuaraKena = suara saat kena, Ikon = gambar ikon di tombol &amp; toko.
 - Senjata: MeshId + TextureId = model 3D buatanmu (Skala &amp; Rotasi untuk menyesuaikan),
   SuaraAyun = suara ayunan, SuaraKena = suara saat kena.
-- Kosong = pakai efek &amp; suara bawaan game.</string></Properties></Item><Item class="Folder" referent="RBX426"><Properties><string name="Name">Skill</string></Properties><Item class="Folder" referent="RBX156"><Properties><string name="Name">Skill 01 - Tinju Angin</string></Properties><Item class="StringValue" referent="RBX151"><Properties><string name="Name">Tekstur</string><string name="Value">108882477244789</string></Properties></Item><Item class="StringValue" referent="RBX152"><Properties><string name="Name">SuaraCast</string><string name="Value">72479841900210</string></Properties></Item><Item class="StringValue" referent="RBX153"><Properties><string name="Name">SuaraKena</string><string name="Value">110523284209228</string></Properties></Item><Item class="StringValue" referent="RBX154"><Properties><string name="Name">Ikon</string><string name="Value">93884944275113</string></Properties></Item><Item class="StringValue" referent="RBX155"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tinju_angin</string></Properties></Item></Item><Item class="Folder" referent="RBX162"><Properties><string name="Name">Skill 02 - Tendangan Petir</string></Properties><Item class="StringValue" referent="RBX157"><Properties><string name="Name">Tekstur</string><string name="Value">123794817956900</string></Properties></Item><Item class="StringValue" referent="RBX158"><Properties><string name="Name">SuaraCast</string><string name="Value">97670194528938</string></Properties></Item><Item class="StringValue" referent="RBX159"><Properties><string name="Name">SuaraKena</string><string name="Value">81674658102014</string></Properties></Item><Item class="StringValue" referent="RBX160"><Properties><string name="Name">Ikon</string><string name="Value">97064771607395</string></Properties></Item><Item class="StringValue" referent="RBX161"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tendangan_petir</string></Properties></Item></Item><Item class="Folder" referent="RBX168"><Properties><string name="Name">Skill 03 - Rantai Jerat</string></Properties><Item class="StringValue" referent="RBX163"><Properties><string name="Name">Tekstur</string><string name="Value">78569742389617</string></Properties></Item><Item class="StringValue" referent="RBX164"><Properties><string name="Name">SuaraCast</string><string name="Value">74390360821304</string></Properties></Item><Item class="StringValue" referent="RBX165"><Properties><string name="Name">SuaraKena</string><string name="Value">90380478251637</string></Properties></Item><Item class="StringValue" referent="RBX166"><Properties><string name="Name">Ikon</string><string name="Value">98093447576960</string></Properties></Item><Item class="StringValue" referent="RBX167"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - rantai_jerat</string></Properties></Item></Item><Item class="Folder" referent="RBX174"><Properties><string name="Name">Skill 04 - Hantam Bumi</string></Properties><Item class="StringValue" referent="RBX169"><Properties><string name="Name">Tekstur</string><string name="Value">127756781228797</string></Properties></Item><Item class="StringValue" referent="RBX170"><Properties><string name="Name">SuaraCast</string><string name="Value">96991540965398</string></Properties></Item><Item class="StringValue" referent="RBX171"><Properties><string name="Name">SuaraKena</string><string name="Value">82367460221792</string></Properties></Item><Item class="StringValue" referent="RBX172"><Properties><string name="Name">Ikon</string><string name="Value">104798810439675</string></Properties></Item><Item class="StringValue" referent="RBX173"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - hantam_bumi</string></Properties></Item></Item><Item class="Folder" referent="RBX180"><Properties><string name="Name">Skill 05 - Bola Api</string></Properties><Item class="StringValue" referent="RBX175"><Properties><string name="Name">Tekstur</string><string name="Value">99706682892518</string></Properties></Item><Item class="StringValue" referent="RBX176"><Properties><string name="Name">SuaraCast</string><string name="Value">80907359598077</string></Properties></Item><Item class="StringValue" referent="RBX177"><Properties><string name="Name">SuaraKena</string><string name="Value">75580293775441</string></Properties></Item><Item class="StringValue" referent="RBX178"><Properties><string name="Name">Ikon</string><string name="Value">71438925213818</string></Properties></Item><Item class="StringValue" referent="RBX179"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - bola_api</string></Properties></Item></Item><Item class="Folder" referent="RBX186"><Properties><string name="Name">Skill 06 - Hujan Es</string></Properties><Item class="StringValue" referent="RBX181"><Properties><string name="Name">Tekstur</string><string name="Value">95003033229185</string></Properties></Item><Item class="StringValue" referent="RBX182"><Properties><string name="Name">SuaraCast</string><string name="Value">102691019216565</string></Properties></Item><Item class="StringValue" referent="RBX183"><Properties><string name="Name">SuaraKena</string><string name="Value">94251969960970</string></Properties></Item><Item class="StringValue" referent="RBX184"><Properties><string name="Name">Ikon</string><string name="Value">95134221235349</string></Properties></Item><Item class="StringValue" referent="RBX185"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - hujan_es</string></Properties></Item></Item><Item class="Folder" referent="RBX192"><Properties><string name="Name">Skill 07 - Pusaran Badai</string></Properties><Item class="StringValue" referent="RBX187"><Properties><string name="Name">Tekstur</string><string name="Value">101156315086044</string></Properties></Item><Item class="StringValue" referent="RBX188"><Properties><string name="Name">SuaraCast</string><string name="Value">90846046135064</string></Properties></Item><Item class="StringValue" referent="RBX189"><Properties><string name="Name">SuaraKena</string><string name="Value">130311027969001</string></Properties></Item><Item class="StringValue" referent="RBX190"><Properties><string name="Name">Ikon</string><string name="Value">111376267387583</string></Properties></Item><Item class="StringValue" referent="RBX191"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - pusaran_badai</string></Properties></Item></Item><Item class="Folder" referent="RBX198"><Properties><string name="Name">Skill 08 - Tebasan Bulan</string></Properties><Item class="StringValue" referent="RBX193"><Properties><string name="Name">Tekstur</string><string name="Value">104268380337736</string></Properties></Item><Item class="StringValue" referent="RBX194"><Properties><string name="Name">SuaraCast</string><string name="Value">126081829763283</string></Properties></Item><Item class="StringValue" referent="RBX195"><Properties><string name="Name">SuaraKena</string><string name="Value">137947390879664</string></Properties></Item><Item class="StringValue" referent="RBX196"><Properties><string name="Name">Ikon</string><string name="Value">137934268076737</string></Properties></Item><Item class="StringValue" referent="RBX197"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tebasan_bulan</string></Properties></Item></Item><Item class="Folder" referent="RBX204"><Properties><string name="Name">Skill 09 - Kilat Bayangan</string></Properties><Item class="StringValue" referent="RBX199"><Properties><string name="Name">Tekstur</string><string name="Value">107853027699812</string></Properties></Item><Item class="StringValue" referent="RBX200"><Properties><string name="Name">SuaraCast</string><string name="Value">124117998451680</string></Properties></Item><Item class="StringValue" referent="RBX201"><Properties><string name="Name">SuaraKena</string><string name="Value">81148593615893</string></Properties></Item><Item class="StringValue" referent="RBX202"><Properties><string name="Name">Ikon</string><string name="Value">88812708623821</string></Properties></Item><Item class="StringValue" referent="RBX203"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - kilat_bayangan</string></Properties></Item></Item><Item class="Folder" referent="RBX210"><Properties><string name="Name">Skill 10 - Seribu Pukulan</string></Properties><Item class="StringValue" referent="RBX205"><Properties><string name="Name">Tekstur</string><string name="Value">126956296050061</string></Properties></Item><Item class="StringValue" referent="RBX206"><Properties><string name="Name">SuaraCast</string><string name="Value">128271224216671</string></Properties></Item><Item class="StringValue" referent="RBX207"><Properties><string name="Name">SuaraKena</string><string name="Value">79750846678227</string></Properties></Item><Item class="StringValue" referent="RBX208"><Properties><string name="Name">Ikon</string><string name="Value">111110109338507</string></Properties></Item><Item class="StringValue" referent="RBX209"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - seribu_pukulan</string></Properties></Item></Item><Item class="Folder" referent="RBX216"><Properties><string name="Name">Skill 11 - Naga Naik</string></Properties><Item class="StringValue" referent="RBX211"><Properties><string name="Name">Tekstur</string><string name="Value">118045394793413</string></Properties></Item><Item class="StringValue" referent="RBX212"><Properties><string name="Name">SuaraCast</string><string name="Value">80091129364360</string></Properties></Item><Item class="StringValue" referent="RBX213"><Properties><string name="Name">SuaraKena</string><string name="Value">83064084794758</string></Properties></Item><Item class="StringValue" referent="RBX214"><Properties><string name="Name">Ikon</string><string name="Value">134429102387425</string></Properties></Item><Item class="StringValue" referent="RBX215"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - naga_naik</string></Properties></Item></Item><Item class="Folder" referent="RBX222"><Properties><string name="Name">Skill 12 - Cermin Kristal</string></Properties><Item class="StringValue" referent="RBX217"><Properties><string name="Name">Tekstur</string><string name="Value">127857610640746</string></Properties></Item><Item class="StringValue" referent="RBX218"><Properties><string name="Name">SuaraCast</string><string name="Value">115844557308530</string></Properties></Item><Item class="StringValue" referent="RBX219"><Properties><string name="Name">SuaraKena</string><string name="Value">110910735472575</string></Properties></Item><Item class="StringValue" referent="RBX220"><Properties><string name="Name">Ikon</string><string name="Value">124128586391298</string></Properties></Item><Item class="StringValue" referent="RBX221"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - cermin_kristal</string></Properties></Item></Item><Item class="Folder" referent="RBX228"><Properties><string name="Name">Skill 13 - Mode Berserk</string></Properties><Item class="StringValue" referent="RBX223"><Properties><string name="Name">Tekstur</string><string name="Value">106132974521571</string></Properties></Item><Item class="StringValue" referent="RBX224"><Properties><string name="Name">SuaraCast</string><string name="Value">108503664541556</string></Properties></Item><Item class="StringValue" referent="RBX225"><Properties><string name="Name">SuaraKena</string><string name="Value">101866538245168</string></Properties></Item><Item class="StringValue" referent="RBX226"><Properties><string name="Name">Ikon</string><string name="Value">84857623127827</string></Properties></Item><Item class="StringValue" referent="RBX227"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - mode_berserk</string></Properties></Item></Item><Item class="Folder" referent="RBX234"><Properties><string name="Name">Skill 14 - Langkah Kilat</string></Properties><Item class="StringValue" referent="RBX229"><Properties><string name="Name">Tekstur</string><string name="Value">82449836284343</string></Properties></Item><Item class="StringValue" referent="RBX230"><Properties><string name="Name">SuaraCast</string><string name="Value">79876452858463</string></Properties></Item><Item class="StringValue" referent="RBX231"><Properties><string name="Name">SuaraKena</string><string name="Value">117139379923402</string></Properties></Item><Item class="StringValue" referent="RBX232"><Properties><string name="Name">Ikon</string><string name="Value">130972364802874</string></Properties></Item><Item class="StringValue" referent="RBX233"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - langkah_kilat</string></Properties></Item></Item><Item class="Folder" referent="RBX240"><Properties><string name="Name">Skill 15 - Gempa Retak</string></Properties><Item class="StringValue" referent="RBX235"><Properties><string name="Name">Tekstur</string><string name="Value">74290669941063</string></Properties></Item><Item class="StringValue" referent="RBX236"><Properties><string name="Name">SuaraCast</string><string name="Value">86536721974805</string></Properties></Item><Item class="StringValue" referent="RBX237"><Properties><string name="Name">SuaraKena</string><string name="Value">132646756859680</string></Properties></Item><Item class="StringValue" referent="RBX238"><Properties><string name="Name">Ikon</string><string name="Value">90752316238853</string></Properties></Item><Item class="StringValue" referent="RBX239"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - gempa_retak</string></Properties></Item></Item><Item class="Folder" referent="RBX246"><Properties><string name="Name">Skill 16 - Lubang Hitam</string></Properties><Item class="StringValue" referent="RBX241"><Properties><string name="Name">Tekstur</string><string name="Value">84017750672505</string></Properties></Item><Item class="StringValue" referent="RBX242"><Properties><string name="Name">SuaraCast</string><string name="Value">134960437051158</string></Properties></Item><Item class="StringValue" referent="RBX243"><Properties><string name="Name">SuaraKena</string><string name="Value">103224068128153</string></Properties></Item><Item class="StringValue" referent="RBX244"><Properties><string name="Name">Ikon</string><string name="Value">102478345866470</string></Properties></Item><Item class="StringValue" referent="RBX245"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - lubang_hitam</string></Properties></Item></Item><Item class="Folder" referent="RBX252"><Properties><string name="Name">Skill 17 - Tombak Cahaya</string></Properties><Item class="StringValue" referent="RBX247"><Properties><string name="Name">Tekstur</string><string name="Value">88418477965970</string></Properties></Item><Item class="StringValue" referent="RBX248"><Properties><string name="Name">SuaraCast</string><string name="Value">120549157823293</string></Properties></Item><Item class="StringValue" referent="RBX249"><Properties><string name="Name">SuaraKena</string><string name="Value">92233625647889</string></Properties></Item><Item class="StringValue" referent="RBX250"><Properties><string name="Name">Ikon</string><string name="Value">72355310041787</string></Properties></Item><Item class="StringValue" referent="RBX251"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tombak_cahaya</string></Properties></Item></Item><Item class="Folder" referent="RBX258"><Properties><string name="Name">Skill 18 - Ledakan Nova</string></Properties><Item class="StringValue" referent="RBX253"><Properties><string name="Name">Tekstur</string><string name="Value">73852993407366</string></Properties></Item><Item class="StringValue" referent="RBX254"><Properties><string name="Name">SuaraCast</string><string name="Value">92854915283426</string></Properties></Item><Item class="StringValue" referent="RBX255"><Properties><string name="Name">SuaraKena</string><string name="Value">112342846668190</string></Properties></Item><Item class="StringValue" referent="RBX256"><Properties><string name="Name">Ikon</string><string name="Value">74249057629302</string></Properties></Item><Item class="StringValue" referent="RBX257"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - ledakan_nova</string></Properties></Item></Item><Item class="Folder" referent="RBX264"><Properties><string name="Name">Skill 19 - Bantingan Raksasa</string></Properties><Item class="StringValue" referent="RBX259"><Properties><string name="Name">Tekstur</string><string name="Value">126088171563191</string></Properties></Item><Item class="StringValue" referent="RBX260"><Properties><string name="Name">SuaraCast</string><string name="Value">104090872494890</string></Properties></Item><Item class="StringValue" referent="RBX261"><Properties><string name="Name">SuaraKena</string><string name="Value">123294320587660</string></Properties></Item><Item class="StringValue" referent="RBX262"><Properties><string name="Name">Ikon</string><string name="Value">117034879076618</string></Properties></Item><Item class="StringValue" referent="RBX263"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - bantingan_raksasa</string></Properties></Item></Item><Item class="Folder" referent="RBX270"><Properties><string name="Name">Skill 20 - Tornado Api</string></Properties><Item class="StringValue" referent="RBX265"><Properties><string name="Name">Tekstur</string><string name="Value">94311316318816</string></Properties></Item><Item class="StringValue" referent="RBX266"><Properties><string name="Name">SuaraCast</string><string name="Value">139322388898342</string></Properties></Item><Item class="StringValue" referent="RBX267"><Properties><string name="Name">SuaraKena</string><string name="Value">76231871348546</string></Properties></Item><Item class="StringValue" referent="RBX268"><Properties><string name="Name">Ikon</string><string name="Value">99503193940078</string></Properties></Item><Item class="StringValue" referent="RBX269"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tornado_api</string></Properties></Item></Item><Item class="Folder" referent="RBX276"><Properties><string name="Name">Skill 21 - Bunga Sakura</string></Properties><Item class="StringValue" referent="RBX271"><Properties><string name="Name">Tekstur</string><string name="Value">134569883640390</string></Properties></Item><Item class="StringValue" referent="RBX272"><Properties><string name="Name">SuaraCast</string><string name="Value">74993621020702</string></Properties></Item><Item class="StringValue" referent="RBX273"><Properties><string name="Name">SuaraKena</string><string name="Value">99044119138173</string></Properties></Item><Item class="StringValue" referent="RBX274"><Properties><string name="Name">Ikon</string><string name="Value">108776534700876</string></Properties></Item><Item class="StringValue" referent="RBX275"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - bunga_sakura</string></Properties></Item></Item><Item class="Folder" referent="RBX282"><Properties><string name="Name">Skill 22 - Cakar Serigala</string></Properties><Item class="StringValue" referent="RBX277"><Properties><string name="Name">Tekstur</string><string name="Value">116631521910150</string></Properties></Item><Item class="StringValue" referent="RBX278"><Properties><string name="Name">SuaraCast</string><string name="Value">108480818166542</string></Properties></Item><Item class="StringValue" referent="RBX279"><Properties><string name="Name">SuaraKena</string><string name="Value">80544047922673</string></Properties></Item><Item class="StringValue" referent="RBX280"><Properties><string name="Name">Ikon</string><string name="Value">134407283874670</string></Properties></Item><Item class="StringValue" referent="RBX281"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - cakar_serigala</string></Properties></Item></Item><Item class="Folder" referent="RBX288"><Properties><string name="Name">Skill 23 - Gelombang Ombak</string></Properties><Item class="StringValue" referent="RBX283"><Properties><string name="Name">Tekstur</string><string name="Value">109677831999604</string></Properties></Item><Item class="StringValue" referent="RBX284"><Properties><string name="Name">SuaraCast</string><string name="Value">109354002216480</string></Properties></Item><Item class="StringValue" referent="RBX285"><Properties><string name="Name">SuaraKena</string><string name="Value">111950646684737</string></Properties></Item><Item class="StringValue" referent="RBX286"><Properties><string name="Name">Ikon</string><string name="Value">81196148631993</string></Properties></Item><Item class="StringValue" referent="RBX287"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - gelombang_ombak</string></Properties></Item></Item><Item class="Folder" referent="RBX294"><Properties><string name="Name">Skill 24 - Tinju Meteor</string></Properties><Item class="StringValue" referent="RBX289"><Properties><string name="Name">Tekstur</string><string name="Value">128278950078539</string></Properties></Item><Item class="StringValue" referent="RBX290"><Properties><string name="Name">SuaraCast</string><string name="Value">95892099121651</string></Properties></Item><Item class="StringValue" referent="RBX291"><Properties><string name="Name">SuaraKena</string><string name="Value">79175592504391</string></Properties></Item><Item class="StringValue" referent="RBX292"><Properties><string name="Name">Ikon</string><string name="Value">103857312686738</string></Properties></Item><Item class="StringValue" referent="RBX293"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tinju_meteor</string></Properties></Item></Item><Item class="Folder" referent="RBX300"><Properties><string name="Name">Skill 25 - Meriam Power</string></Properties><Item class="StringValue" referent="RBX295"><Properties><string name="Name">Tekstur</string><string name="Value">127131413110880</string></Properties></Item><Item class="StringValue" referent="RBX296"><Properties><string name="Name">SuaraCast</string><string name="Value">127680660622305</string></Properties></Item><Item class="StringValue" referent="RBX297"><Properties><string name="Name">SuaraKena</string><string name="Value">116006832089780</string></Properties></Item><Item class="StringValue" referent="RBX298"><Properties><string name="Name">Ikon</string><string name="Value">112647334199233</string></Properties></Item><Item class="StringValue" referent="RBX299"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - meriam_power</string></Properties></Item></Item><Item class="Folder" referent="RBX306"><Properties><string name="Name">Skill 26 - Tebasan Galaksi</string></Properties><Item class="StringValue" referent="RBX301"><Properties><string name="Name">Tekstur</string><string name="Value">90920977605961</string></Properties></Item><Item class="StringValue" referent="RBX302"><Properties><string name="Name">SuaraCast</string><string name="Value">125865284316733</string></Properties></Item><Item class="StringValue" referent="RBX303"><Properties><string name="Name">SuaraKena</string><string name="Value">132503694259576</string></Properties></Item><Item class="StringValue" referent="RBX304"><Properties><string name="Name">Ikon</string><string name="Value">87707672006467</string></Properties></Item><Item class="StringValue" referent="RBX305"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - tebasan_galaksi</string></Properties></Item></Item><Item class="Folder" referent="RBX312"><Properties><string name="Name">Skill 27 - Hujan Meteor</string></Properties><Item class="StringValue" referent="RBX307"><Properties><string name="Name">Tekstur</string><string name="Value">139878816860488</string></Properties></Item><Item class="StringValue" referent="RBX308"><Properties><string name="Name">SuaraCast</string><string name="Value">108250705542565</string></Properties></Item><Item class="StringValue" referent="RBX309"><Properties><string name="Name">SuaraKena</string><string name="Value">115607522160428</string></Properties></Item><Item class="StringValue" referent="RBX310"><Properties><string name="Name">Ikon</string><string name="Value">130475246579635</string></Properties></Item><Item class="StringValue" referent="RBX311"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - hujan_meteor</string></Properties></Item></Item><Item class="Folder" referent="RBX318"><Properties><string name="Name">Skill 28 - Penjara Rantai Iblis</string></Properties><Item class="StringValue" referent="RBX313"><Properties><string name="Name">Tekstur</string><string name="Value">98671441719697</string></Properties></Item><Item class="StringValue" referent="RBX314"><Properties><string name="Name">SuaraCast</string><string name="Value">74908059612921</string></Properties></Item><Item class="StringValue" referent="RBX315"><Properties><string name="Name">SuaraKena</string><string name="Value">126721784387144</string></Properties></Item><Item class="StringValue" referent="RBX316"><Properties><string name="Name">Ikon</string><string name="Value">98393583464669</string></Properties></Item><Item class="StringValue" referent="RBX317"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - penjara_rantai</string></Properties></Item></Item><Item class="Folder" referent="RBX324"><Properties><string name="Name">Skill 29 - Matahari Kecil</string></Properties><Item class="StringValue" referent="RBX319"><Properties><string name="Name">Tekstur</string><string name="Value">79088375458594</string></Properties></Item><Item class="StringValue" referent="RBX320"><Properties><string name="Name">SuaraCast</string><string name="Value">135297237969658</string></Properties></Item><Item class="StringValue" referent="RBX321"><Properties><string name="Name">SuaraKena</string><string name="Value">137881646266729</string></Properties></Item><Item class="StringValue" referent="RBX322"><Properties><string name="Name">Ikon</string><string name="Value">139013089288971</string></Properties></Item><Item class="StringValue" referent="RBX323"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - matahari_kecil</string></Properties></Item></Item><Item class="Folder" referent="RBX330"><Properties><string name="Name">Skill 30 - Badai Petir Dewa</string></Properties><Item class="StringValue" referent="RBX325"><Properties><string name="Name">Tekstur</string><string name="Value">113765832773548</string></Properties></Item><Item class="StringValue" referent="RBX326"><Properties><string name="Name">SuaraCast</string><string name="Value">80187368923641</string></Properties></Item><Item class="StringValue" referent="RBX327"><Properties><string name="Name">SuaraKena</string><string name="Value">95613252055852</string></Properties></Item><Item class="StringValue" referent="RBX328"><Properties><string name="Name">Ikon</string><string name="Value">121863845584458</string></Properties></Item><Item class="StringValue" referent="RBX329"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - badai_petir</string></Properties></Item></Item></Item><Item class="Folder" referent="RBX427"><Properties><string name="Name">Senjata</string></Properties><Item class="Folder" referent="RBX338"><Properties><string name="Name">Senjata 1 - Tangan Kosong</string></Properties><Item class="StringValue" referent="RBX331"><Properties><string name="Name">Ikon</string><string name="Value">100001777662547</string></Properties></Item><Item class="StringValue" referent="RBX332"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX333"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX334"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX335"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX336"><Properties><string name="Name">SuaraAyun</string><string name="Value">85086242956485</string></Properties></Item><Item class="StringValue" referent="RBX337"><Properties><string name="Name">SuaraKena</string><string name="Value">136882124960317</string></Properties></Item></Item><Item class="Folder" referent="RBX346"><Properties><string name="Name">Senjata 2 - Sarung Tinju Emas</string></Properties><Item class="StringValue" referent="RBX339"><Properties><string name="Name">Ikon</string><string name="Value">97524132990032</string></Properties></Item><Item class="StringValue" referent="RBX340"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX341"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX342"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX343"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX344"><Properties><string name="Name">SuaraAyun</string><string name="Value">137680453413827</string></Properties></Item><Item class="StringValue" referent="RBX345"><Properties><string name="Name">SuaraKena</string><string name="Value">83248778590204</string></Properties></Item></Item><Item class="Folder" referent="RBX354"><Properties><string name="Name">Senjata 3 - Pedang Besi</string></Properties><Item class="StringValue" referent="RBX347"><Properties><string name="Name">Ikon</string><string name="Value">77052452424662</string></Properties></Item><Item class="StringValue" referent="RBX348"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX349"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX350"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX351"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX352"><Properties><string name="Name">SuaraAyun</string><string name="Value">109729955657334</string></Properties></Item><Item class="StringValue" referent="RBX353"><Properties><string name="Name">SuaraKena</string><string name="Value">104891612102384</string></Properties></Item></Item><Item class="Folder" referent="RBX362"><Properties><string name="Name">Senjata 4 - Katana Neon</string></Properties><Item class="StringValue" referent="RBX355"><Properties><string name="Name">Ikon</string><string name="Value">99810632393577</string></Properties></Item><Item class="StringValue" referent="RBX356"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX357"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX358"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX359"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX360"><Properties><string name="Name">SuaraAyun</string><string name="Value">106503562641333</string></Properties></Item><Item class="StringValue" referent="RBX361"><Properties><string name="Name">SuaraKena</string><string name="Value">124661560568469</string></Properties></Item></Item><Item class="Folder" referent="RBX370"><Properties><string name="Name">Senjata 5 - Tongkat Sihir</string></Properties><Item class="StringValue" referent="RBX363"><Properties><string name="Name">Ikon</string><string name="Value">111677635161948</string></Properties></Item><Item class="StringValue" referent="RBX364"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX365"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX366"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX367"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX368"><Properties><string name="Name">SuaraAyun</string><string name="Value">133308344441832</string></Properties></Item><Item class="StringValue" referent="RBX369"><Properties><string name="Name">SuaraKena</string><string name="Value">75476689378648</string></Properties></Item></Item><Item class="Folder" referent="RBX378"><Properties><string name="Name">Senjata 6 - Kapak Viking</string></Properties><Item class="StringValue" referent="RBX371"><Properties><string name="Name">Ikon</string><string name="Value">132319062728286</string></Properties></Item><Item class="StringValue" referent="RBX372"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX373"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX374"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX375"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX376"><Properties><string name="Name">SuaraAyun</string><string name="Value">138035514337988</string></Properties></Item><Item class="StringValue" referent="RBX377"><Properties><string name="Name">SuaraKena</string><string name="Value">119046344475619</string></Properties></Item></Item><Item class="Folder" referent="RBX386"><Properties><string name="Name">Senjata 7 - Palu Raksasa</string></Properties><Item class="StringValue" referent="RBX379"><Properties><string name="Name">Ikon</string><string name="Value">75834087412936</string></Properties></Item><Item class="StringValue" referent="RBX380"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX381"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX382"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX383"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX384"><Properties><string name="Name">SuaraAyun</string><string name="Value">90687986079024</string></Properties></Item><Item class="StringValue" referent="RBX385"><Properties><string name="Name">SuaraKena</string><string name="Value">119150105584733</string></Properties></Item></Item><Item class="Folder" referent="RBX394"><Properties><string name="Name">Senjata 8 - Sabit Bulan</string></Properties><Item class="StringValue" referent="RBX387"><Properties><string name="Name">Ikon</string><string name="Value">129729175494628</string></Properties></Item><Item class="StringValue" referent="RBX388"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX389"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX390"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX391"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX392"><Properties><string name="Name">SuaraAyun</string><string name="Value">131145164078120</string></Properties></Item><Item class="StringValue" referent="RBX393"><Properties><string name="Name">SuaraKena</string><string name="Value">84137386479645</string></Properties></Item></Item></Item><Item class="Folder" referent="RBX399"><Properties><string name="Name">UI</string></Properties><Item class="StringValue" referent="RBX395"><Properties><string name="Name">LogoGame</string><string name="Value">139009517286025</string></Properties></Item><Item class="StringValue" referent="RBX396"><Properties><string name="Name">IkonKoin</string><string name="Value">74909191351133</string></Properties></Item><Item class="StringValue" referent="RBX397"><Properties><string name="Name">IkonToko</string><string name="Value">91618867112188</string></Properties></Item><Item class="StringValue" referent="RBX398"><Properties><string name="Name">LatarToko</string><string name="Value">113358255902010</string></Properties></Item></Item><Item class="Folder" referent="RBX403"><Properties><string name="Name">VFXUmum</string></Properties><Item class="StringValue" referent="RBX400"><Properties><string name="Name">Swirl</string><string name="Value">79175550313194</string></Properties></Item><Item class="StringValue" referent="RBX401"><Properties><string name="Name">Debu</string><string name="Value">83833577525607</string></Properties></Item><Item class="StringValue" referent="RBX402"><Properties><string name="Name">Hantaman</string><string name="Value">109512073386119</string></Properties></Item></Item><Item class="Folder" referent="RBX421"><Properties><string name="Name">SuaraUmum</string></Properties><Item class="StringValue" referent="RBX404"><Properties><string name="Name">swing</string><string name="Value">102247860799643</string></Properties></Item><Item class="StringValue" referent="RBX405"><Properties><string name="Name">hit</string><string name="Value">96202010973423</string></Properties></Item><Item class="StringValue" referent="RBX406"><Properties><string name="Name">heavy</string><string name="Value">123698309495152</string></Properties></Item><Item class="StringValue" referent="RBX407"><Properties><string name="Name">dash</string><string name="Value">83172387202724</string></Properties></Item><Item class="StringValue" referent="RBX408"><Properties><string name="Name">step1</string><string name="Value">74607875571649</string></Properties></Item><Item class="StringValue" referent="RBX409"><Properties><string name="Name">step2</string><string name="Value">89687211483557</string></Properties></Item><Item class="StringValue" referent="RBX410"><Properties><string name="Name">step3</string><string name="Value">127416860898014</string></Properties></Item><Item class="StringValue" referent="RBX411"><Properties><string name="Name">chainThrow</string><string name="Value">70967673584347</string></Properties></Item><Item class="StringValue" referent="RBX412"><Properties><string name="Name">chainPull</string><string name="Value">70825784442226</string></Properties></Item><Item class="StringValue" referent="RBX413"><Properties><string name="Name">circle</string><string name="Value">71348143311546</string></Properties></Item><Item class="StringValue" referent="RBX414"><Properties><string name="Name">slam</string><string name="Value">107385183595471</string></Properties></Item><Item class="StringValue" referent="RBX415"><Properties><string name="Name">charge</string><string name="Value">99033529337986</string></Properties></Item><Item class="StringValue" referent="RBX416"><Properties><string name="Name">cutin</string><string name="Value">99270507539487</string></Properties></Item><Item class="StringValue" referent="RBX417"><Properties><string name="Name">beam</string><string name="Value">116138097345181</string></Properties></Item><Item class="StringValue" referent="RBX418"><Properties><string name="Name">explode</string><string name="Value">114961028260348</string></Properties></Item><Item class="StringValue" referent="RBX419"><Properties><string name="Name">thunder</string><string name="Value">136862865600613</string></Properties></Item><Item class="StringValue" referent="RBX420"><Properties><string name="Name">ko</string><string name="Value">84236585790859</string></Properties></Item></Item><Item class="Folder" referent="RBX424"><Properties><string name="Name">Musik</string></Properties><Item class="StringValue" referent="RBX422"><Properties><string name="Name">MusikLobby</string><string name="Value">135123232958085</string></Properties></Item><Item class="StringValue" referent="RBX423"><Properties><string name="Name">MusikTarung</string><string name="Value">103882533264194</string></Properties></Item></Item><Item class="Folder" referent="RBX9001"><Properties><string name="Name">Gacha</string></Properties><Item class="StringValue" referent="RBX9002"><Properties><string name="Name">TexturePeti</string><string name="Value">rbxassetid://115740894090093</string></Properties></Item><Item class="StringValue" referent="RBX9003"><Properties><string name="Name">PartikelAura</string><string name="Value">rbxassetid://123348108171423</string></Properties></Item><Item class="StringValue" referent="RBX9004"><Properties><string name="Name">PartikelBlackHole</string><string name="Value">rbxassetid://85200235677396</string></Properties></Item><Item class="StringValue" referent="RBX9005"><Properties><string name="Name">SuaraBuka</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9006"><Properties><string name="Name">SuaraMythic</string><string name="Value" /></Properties></Item></Item><Item class="Folder" referent="RBX9010"><Properties><string name="Name">Donasi</string></Properties><Item class="StringValue" referent="RBX9011"><Properties><string name="Name">Donasi_10</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9012"><Properties><string name="Name">Donasi_50</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9013"><Properties><string name="Name">Donasi_100</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9014"><Properties><string name="Name">Donasi_500</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9015"><Properties><string name="Name">Donasi_1000</string><string name="Value" /></Properties></Item></Item></Item></Item>
+- Kosong = pakai efek &amp; suara bawaan game.</string></Properties></Item><Item class="Folder" referent="RBX426"><Properties><string name="Name">Skill</string></Properties><Item class="Folder" referent="RBX156"><Properties><string name="Name">Skill 01 - Tinju Angin</string></Properties><Item class="StringValue" referent="RBX151"><Properties><string name="Name">Tekstur</string><string name="Value">108882477244789</string></Properties></Item><Item class="StringValue" referent="RBX152"><Properties><string name="Name">SuaraCast</string><string name="Value">72479841900210</string></Properties></Item><Item class="StringValue" referent="RBX153"><Properties><string name="Name">SuaraKena</string><string name="Value">110523284209228</string></Properties></Item><Item class="StringValue" referent="RBX154"><Properties><string name="Name">Ikon</string><string name="Value">93884944275113</string></Properties></Item><Item class="StringValue" referent="RBX155"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tinju_angin</string></Properties></Item></Item><Item class="Folder" referent="RBX162"><Properties><string name="Name">Skill 02 - Tendangan Petir</string></Properties><Item class="StringValue" referent="RBX157"><Properties><string name="Name">Tekstur</string><string name="Value">123794817956900</string></Properties></Item><Item class="StringValue" referent="RBX158"><Properties><string name="Name">SuaraCast</string><string name="Value">97670194528938</string></Properties></Item><Item class="StringValue" referent="RBX159"><Properties><string name="Name">SuaraKena</string><string name="Value">81674658102014</string></Properties></Item><Item class="StringValue" referent="RBX160"><Properties><string name="Name">Ikon</string><string name="Value">97064771607395</string></Properties></Item><Item class="StringValue" referent="RBX161"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tendangan_petir</string></Properties></Item></Item><Item class="Folder" referent="RBX168"><Properties><string name="Name">Skill 03 - Rantai Jerat</string></Properties><Item class="StringValue" referent="RBX163"><Properties><string name="Name">Tekstur</string><string name="Value">78569742389617</string></Properties></Item><Item class="StringValue" referent="RBX164"><Properties><string name="Name">SuaraCast</string><string name="Value">74390360821304</string></Properties></Item><Item class="StringValue" referent="RBX165"><Properties><string name="Name">SuaraKena</string><string name="Value">90380478251637</string></Properties></Item><Item class="StringValue" referent="RBX166"><Properties><string name="Name">Ikon</string><string name="Value">98093447576960</string></Properties></Item><Item class="StringValue" referent="RBX167"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - rantai_jerat</string></Properties></Item></Item><Item class="Folder" referent="RBX174"><Properties><string name="Name">Skill 04 - Hantam Bumi</string></Properties><Item class="StringValue" referent="RBX169"><Properties><string name="Name">Tekstur</string><string name="Value">127756781228797</string></Properties></Item><Item class="StringValue" referent="RBX170"><Properties><string name="Name">SuaraCast</string><string name="Value">96991540965398</string></Properties></Item><Item class="StringValue" referent="RBX171"><Properties><string name="Name">SuaraKena</string><string name="Value">82367460221792</string></Properties></Item><Item class="StringValue" referent="RBX172"><Properties><string name="Name">Ikon</string><string name="Value">104798810439675</string></Properties></Item><Item class="StringValue" referent="RBX173"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - hantam_bumi</string></Properties></Item></Item><Item class="Folder" referent="RBX180"><Properties><string name="Name">Skill 05 - Bola Api</string></Properties><Item class="StringValue" referent="RBX175"><Properties><string name="Name">Tekstur</string><string name="Value">99706682892518</string></Properties></Item><Item class="StringValue" referent="RBX176"><Properties><string name="Name">SuaraCast</string><string name="Value">80907359598077</string></Properties></Item><Item class="StringValue" referent="RBX177"><Properties><string name="Name">SuaraKena</string><string name="Value">75580293775441</string></Properties></Item><Item class="StringValue" referent="RBX178"><Properties><string name="Name">Ikon</string><string name="Value">71438925213818</string></Properties></Item><Item class="StringValue" referent="RBX179"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - bola_api</string></Properties></Item></Item><Item class="Folder" referent="RBX186"><Properties><string name="Name">Skill 06 - Hujan Es</string></Properties><Item class="StringValue" referent="RBX181"><Properties><string name="Name">Tekstur</string><string name="Value">95003033229185</string></Properties></Item><Item class="StringValue" referent="RBX182"><Properties><string name="Name">SuaraCast</string><string name="Value">102691019216565</string></Properties></Item><Item class="StringValue" referent="RBX183"><Properties><string name="Name">SuaraKena</string><string name="Value">94251969960970</string></Properties></Item><Item class="StringValue" referent="RBX184"><Properties><string name="Name">Ikon</string><string name="Value">95134221235349</string></Properties></Item><Item class="StringValue" referent="RBX185"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - hujan_es</string></Properties></Item></Item><Item class="Folder" referent="RBX192"><Properties><string name="Name">Skill 07 - Pusaran Badai</string></Properties><Item class="StringValue" referent="RBX187"><Properties><string name="Name">Tekstur</string><string name="Value">101156315086044</string></Properties></Item><Item class="StringValue" referent="RBX188"><Properties><string name="Name">SuaraCast</string><string name="Value">90846046135064</string></Properties></Item><Item class="StringValue" referent="RBX189"><Properties><string name="Name">SuaraKena</string><string name="Value">130311027969001</string></Properties></Item><Item class="StringValue" referent="RBX190"><Properties><string name="Name">Ikon</string><string name="Value">111376267387583</string></Properties></Item><Item class="StringValue" referent="RBX191"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - pusaran_badai</string></Properties></Item></Item><Item class="Folder" referent="RBX198"><Properties><string name="Name">Skill 08 - Tebasan Bulan</string></Properties><Item class="StringValue" referent="RBX193"><Properties><string name="Name">Tekstur</string><string name="Value">104268380337736</string></Properties></Item><Item class="StringValue" referent="RBX194"><Properties><string name="Name">SuaraCast</string><string name="Value">126081829763283</string></Properties></Item><Item class="StringValue" referent="RBX195"><Properties><string name="Name">SuaraKena</string><string name="Value">137947390879664</string></Properties></Item><Item class="StringValue" referent="RBX196"><Properties><string name="Name">Ikon</string><string name="Value">137934268076737</string></Properties></Item><Item class="StringValue" referent="RBX197"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tebasan_bulan</string></Properties></Item></Item><Item class="Folder" referent="RBX204"><Properties><string name="Name">Skill 09 - Kilat Bayangan</string></Properties><Item class="StringValue" referent="RBX199"><Properties><string name="Name">Tekstur</string><string name="Value">107853027699812</string></Properties></Item><Item class="StringValue" referent="RBX200"><Properties><string name="Name">SuaraCast</string><string name="Value">124117998451680</string></Properties></Item><Item class="StringValue" referent="RBX201"><Properties><string name="Name">SuaraKena</string><string name="Value">81148593615893</string></Properties></Item><Item class="StringValue" referent="RBX202"><Properties><string name="Name">Ikon</string><string name="Value">88812708623821</string></Properties></Item><Item class="StringValue" referent="RBX203"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - kilat_bayangan</string></Properties></Item></Item><Item class="Folder" referent="RBX210"><Properties><string name="Name">Skill 10 - Seribu Pukulan</string></Properties><Item class="StringValue" referent="RBX205"><Properties><string name="Name">Tekstur</string><string name="Value">126956296050061</string></Properties></Item><Item class="StringValue" referent="RBX206"><Properties><string name="Name">SuaraCast</string><string name="Value">128271224216671</string></Properties></Item><Item class="StringValue" referent="RBX207"><Properties><string name="Name">SuaraKena</string><string name="Value">79750846678227</string></Properties></Item><Item class="StringValue" referent="RBX208"><Properties><string name="Name">Ikon</string><string name="Value">111110109338507</string></Properties></Item><Item class="StringValue" referent="RBX209"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - seribu_pukulan</string></Properties></Item></Item><Item class="Folder" referent="RBX216"><Properties><string name="Name">Skill 11 - Naga Naik</string></Properties><Item class="StringValue" referent="RBX211"><Properties><string name="Name">Tekstur</string><string name="Value">118045394793413</string></Properties></Item><Item class="StringValue" referent="RBX212"><Properties><string name="Name">SuaraCast</string><string name="Value">80091129364360</string></Properties></Item><Item class="StringValue" referent="RBX213"><Properties><string name="Name">SuaraKena</string><string name="Value">83064084794758</string></Properties></Item><Item class="StringValue" referent="RBX214"><Properties><string name="Name">Ikon</string><string name="Value">134429102387425</string></Properties></Item><Item class="StringValue" referent="RBX215"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - naga_naik</string></Properties></Item></Item><Item class="Folder" referent="RBX222"><Properties><string name="Name">Skill 12 - Cermin Kristal</string></Properties><Item class="StringValue" referent="RBX217"><Properties><string name="Name">Tekstur</string><string name="Value">127857610640746</string></Properties></Item><Item class="StringValue" referent="RBX218"><Properties><string name="Name">SuaraCast</string><string name="Value">115844557308530</string></Properties></Item><Item class="StringValue" referent="RBX219"><Properties><string name="Name">SuaraKena</string><string name="Value">110910735472575</string></Properties></Item><Item class="StringValue" referent="RBX220"><Properties><string name="Name">Ikon</string><string name="Value">124128586391298</string></Properties></Item><Item class="StringValue" referent="RBX221"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - cermin_kristal</string></Properties></Item></Item><Item class="Folder" referent="RBX228"><Properties><string name="Name">Skill 13 - Mode Berserk</string></Properties><Item class="StringValue" referent="RBX223"><Properties><string name="Name">Tekstur</string><string name="Value">106132974521571</string></Properties></Item><Item class="StringValue" referent="RBX224"><Properties><string name="Name">SuaraCast</string><string name="Value">108503664541556</string></Properties></Item><Item class="StringValue" referent="RBX225"><Properties><string name="Name">SuaraKena</string><string name="Value">101866538245168</string></Properties></Item><Item class="StringValue" referent="RBX226"><Properties><string name="Name">Ikon</string><string name="Value">84857623127827</string></Properties></Item><Item class="StringValue" referent="RBX227"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - mode_berserk</string></Properties></Item></Item><Item class="Folder" referent="RBX234"><Properties><string name="Name">Skill 14 - Langkah Kilat</string></Properties><Item class="StringValue" referent="RBX229"><Properties><string name="Name">Tekstur</string><string name="Value">82449836284343</string></Properties></Item><Item class="StringValue" referent="RBX230"><Properties><string name="Name">SuaraCast</string><string name="Value">79876452858463</string></Properties></Item><Item class="StringValue" referent="RBX231"><Properties><string name="Name">SuaraKena</string><string name="Value">117139379923402</string></Properties></Item><Item class="StringValue" referent="RBX232"><Properties><string name="Name">Ikon</string><string name="Value">130972364802874</string></Properties></Item><Item class="StringValue" referent="RBX233"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - langkah_kilat</string></Properties></Item></Item><Item class="Folder" referent="RBX240"><Properties><string name="Name">Skill 15 - Gempa Retak</string></Properties><Item class="StringValue" referent="RBX235"><Properties><string name="Name">Tekstur</string><string name="Value">74290669941063</string></Properties></Item><Item class="StringValue" referent="RBX236"><Properties><string name="Name">SuaraCast</string><string name="Value">86536721974805</string></Properties></Item><Item class="StringValue" referent="RBX237"><Properties><string name="Name">SuaraKena</string><string name="Value">132646756859680</string></Properties></Item><Item class="StringValue" referent="RBX238"><Properties><string name="Name">Ikon</string><string name="Value">90752316238853</string></Properties></Item><Item class="StringValue" referent="RBX239"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - gempa_retak</string></Properties></Item></Item><Item class="Folder" referent="RBX246"><Properties><string name="Name">Skill 16 - Lubang Hitam</string></Properties><Item class="StringValue" referent="RBX241"><Properties><string name="Name">Tekstur</string><string name="Value">84017750672505</string></Properties></Item><Item class="StringValue" referent="RBX242"><Properties><string name="Name">SuaraCast</string><string name="Value">134960437051158</string></Properties></Item><Item class="StringValue" referent="RBX243"><Properties><string name="Name">SuaraKena</string><string name="Value">103224068128153</string></Properties></Item><Item class="StringValue" referent="RBX244"><Properties><string name="Name">Ikon</string><string name="Value">102478345866470</string></Properties></Item><Item class="StringValue" referent="RBX245"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - lubang_hitam</string></Properties></Item></Item><Item class="Folder" referent="RBX252"><Properties><string name="Name">Skill 17 - Tombak Cahaya</string></Properties><Item class="StringValue" referent="RBX247"><Properties><string name="Name">Tekstur</string><string name="Value">88418477965970</string></Properties></Item><Item class="StringValue" referent="RBX248"><Properties><string name="Name">SuaraCast</string><string name="Value">120549157823293</string></Properties></Item><Item class="StringValue" referent="RBX249"><Properties><string name="Name">SuaraKena</string><string name="Value">92233625647889</string></Properties></Item><Item class="StringValue" referent="RBX250"><Properties><string name="Name">Ikon</string><string name="Value">72355310041787</string></Properties></Item><Item class="StringValue" referent="RBX251"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tombak_cahaya</string></Properties></Item></Item><Item class="Folder" referent="RBX258"><Properties><string name="Name">Skill 18 - Ledakan Nova</string></Properties><Item class="StringValue" referent="RBX253"><Properties><string name="Name">Tekstur</string><string name="Value">73852993407366</string></Properties></Item><Item class="StringValue" referent="RBX254"><Properties><string name="Name">SuaraCast</string><string name="Value">92854915283426</string></Properties></Item><Item class="StringValue" referent="RBX255"><Properties><string name="Name">SuaraKena</string><string name="Value">112342846668190</string></Properties></Item><Item class="StringValue" referent="RBX256"><Properties><string name="Name">Ikon</string><string name="Value">74249057629302</string></Properties></Item><Item class="StringValue" referent="RBX257"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - ledakan_nova</string></Properties></Item></Item><Item class="Folder" referent="RBX264"><Properties><string name="Name">Skill 19 - Bantingan Raksasa</string></Properties><Item class="StringValue" referent="RBX259"><Properties><string name="Name">Tekstur</string><string name="Value">126088171563191</string></Properties></Item><Item class="StringValue" referent="RBX260"><Properties><string name="Name">SuaraCast</string><string name="Value">104090872494890</string></Properties></Item><Item class="StringValue" referent="RBX261"><Properties><string name="Name">SuaraKena</string><string name="Value">123294320587660</string></Properties></Item><Item class="StringValue" referent="RBX262"><Properties><string name="Name">Ikon</string><string name="Value">117034879076618</string></Properties></Item><Item class="StringValue" referent="RBX263"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - bantingan_raksasa</string></Properties></Item></Item><Item class="Folder" referent="RBX270"><Properties><string name="Name">Skill 20 - Tornado Api</string></Properties><Item class="StringValue" referent="RBX265"><Properties><string name="Name">Tekstur</string><string name="Value">94311316318816</string></Properties></Item><Item class="StringValue" referent="RBX266"><Properties><string name="Name">SuaraCast</string><string name="Value">139322388898342</string></Properties></Item><Item class="StringValue" referent="RBX267"><Properties><string name="Name">SuaraKena</string><string name="Value">76231871348546</string></Properties></Item><Item class="StringValue" referent="RBX268"><Properties><string name="Name">Ikon</string><string name="Value">99503193940078</string></Properties></Item><Item class="StringValue" referent="RBX269"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tornado_api</string></Properties></Item></Item><Item class="Folder" referent="RBX276"><Properties><string name="Name">Skill 21 - Bunga Sakura</string></Properties><Item class="StringValue" referent="RBX271"><Properties><string name="Name">Tekstur</string><string name="Value">134569883640390</string></Properties></Item><Item class="StringValue" referent="RBX272"><Properties><string name="Name">SuaraCast</string><string name="Value">74993621020702</string></Properties></Item><Item class="StringValue" referent="RBX273"><Properties><string name="Name">SuaraKena</string><string name="Value">99044119138173</string></Properties></Item><Item class="StringValue" referent="RBX274"><Properties><string name="Name">Ikon</string><string name="Value">108776534700876</string></Properties></Item><Item class="StringValue" referent="RBX275"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - bunga_sakura</string></Properties></Item></Item><Item class="Folder" referent="RBX282"><Properties><string name="Name">Skill 22 - Cakar Serigala</string></Properties><Item class="StringValue" referent="RBX277"><Properties><string name="Name">Tekstur</string><string name="Value">116631521910150</string></Properties></Item><Item class="StringValue" referent="RBX278"><Properties><string name="Name">SuaraCast</string><string name="Value">108480818166542</string></Properties></Item><Item class="StringValue" referent="RBX279"><Properties><string name="Name">SuaraKena</string><string name="Value">80544047922673</string></Properties></Item><Item class="StringValue" referent="RBX280"><Properties><string name="Name">Ikon</string><string name="Value">134407283874670</string></Properties></Item><Item class="StringValue" referent="RBX281"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - cakar_serigala</string></Properties></Item></Item><Item class="Folder" referent="RBX288"><Properties><string name="Name">Skill 23 - Gelombang Ombak</string></Properties><Item class="StringValue" referent="RBX283"><Properties><string name="Name">Tekstur</string><string name="Value">109677831999604</string></Properties></Item><Item class="StringValue" referent="RBX284"><Properties><string name="Name">SuaraCast</string><string name="Value">109354002216480</string></Properties></Item><Item class="StringValue" referent="RBX285"><Properties><string name="Name">SuaraKena</string><string name="Value">111950646684737</string></Properties></Item><Item class="StringValue" referent="RBX286"><Properties><string name="Name">Ikon</string><string name="Value">81196148631993</string></Properties></Item><Item class="StringValue" referent="RBX287"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - gelombang_ombak</string></Properties></Item></Item><Item class="Folder" referent="RBX294"><Properties><string name="Name">Skill 24 - Tinju Meteor</string></Properties><Item class="StringValue" referent="RBX289"><Properties><string name="Name">Tekstur</string><string name="Value">128278950078539</string></Properties></Item><Item class="StringValue" referent="RBX290"><Properties><string name="Name">SuaraCast</string><string name="Value">95892099121651</string></Properties></Item><Item class="StringValue" referent="RBX291"><Properties><string name="Name">SuaraKena</string><string name="Value">79175592504391</string></Properties></Item><Item class="StringValue" referent="RBX292"><Properties><string name="Name">Ikon</string><string name="Value">103857312686738</string></Properties></Item><Item class="StringValue" referent="RBX293"><Properties><string name="Name">Catatan</string><string name="Value">Skill biasa - tinju_meteor</string></Properties></Item></Item><Item class="Folder" referent="RBX300"><Properties><string name="Name">Skill 25 - Meriam Power</string></Properties><Item class="StringValue" referent="RBX295"><Properties><string name="Name">Tekstur</string><string name="Value">127131413110880</string></Properties></Item><Item class="StringValue" referent="RBX296"><Properties><string name="Name">SuaraCast</string><string name="Value">127680660622305</string></Properties></Item><Item class="StringValue" referent="RBX297"><Properties><string name="Name">SuaraKena</string><string name="Value">116006832089780</string></Properties></Item><Item class="StringValue" referent="RBX298"><Properties><string name="Name">Ikon</string><string name="Value">112647334199233</string></Properties></Item><Item class="StringValue" referent="RBX299"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - meriam_power</string></Properties></Item></Item><Item class="Folder" referent="RBX306"><Properties><string name="Name">Skill 26 - Tebasan Galaksi</string></Properties><Item class="StringValue" referent="RBX301"><Properties><string name="Name">Tekstur</string><string name="Value">90920977605961</string></Properties></Item><Item class="StringValue" referent="RBX302"><Properties><string name="Name">SuaraCast</string><string name="Value">125865284316733</string></Properties></Item><Item class="StringValue" referent="RBX303"><Properties><string name="Name">SuaraKena</string><string name="Value">132503694259576</string></Properties></Item><Item class="StringValue" referent="RBX304"><Properties><string name="Name">Ikon</string><string name="Value">87707672006467</string></Properties></Item><Item class="StringValue" referent="RBX305"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - tebasan_galaksi</string></Properties></Item></Item><Item class="Folder" referent="RBX312"><Properties><string name="Name">Skill 27 - Hujan Meteor</string></Properties><Item class="StringValue" referent="RBX307"><Properties><string name="Name">Tekstur</string><string name="Value">139878816860488</string></Properties></Item><Item class="StringValue" referent="RBX308"><Properties><string name="Name">SuaraCast</string><string name="Value">108250705542565</string></Properties></Item><Item class="StringValue" referent="RBX309"><Properties><string name="Name">SuaraKena</string><string name="Value">115607522160428</string></Properties></Item><Item class="StringValue" referent="RBX310"><Properties><string name="Name">Ikon</string><string name="Value">130475246579635</string></Properties></Item><Item class="StringValue" referent="RBX311"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - hujan_meteor</string></Properties></Item></Item><Item class="Folder" referent="RBX318"><Properties><string name="Name">Skill 28 - Penjara Rantai Iblis</string></Properties><Item class="StringValue" referent="RBX313"><Properties><string name="Name">Tekstur</string><string name="Value">98671441719697</string></Properties></Item><Item class="StringValue" referent="RBX314"><Properties><string name="Name">SuaraCast</string><string name="Value">74908059612921</string></Properties></Item><Item class="StringValue" referent="RBX315"><Properties><string name="Name">SuaraKena</string><string name="Value">126721784387144</string></Properties></Item><Item class="StringValue" referent="RBX316"><Properties><string name="Name">Ikon</string><string name="Value">98393583464669</string></Properties></Item><Item class="StringValue" referent="RBX317"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - penjara_rantai</string></Properties></Item></Item><Item class="Folder" referent="RBX324"><Properties><string name="Name">Skill 29 - Matahari Kecil</string></Properties><Item class="StringValue" referent="RBX319"><Properties><string name="Name">Tekstur</string><string name="Value">79088375458594</string></Properties></Item><Item class="StringValue" referent="RBX320"><Properties><string name="Name">SuaraCast</string><string name="Value">135297237969658</string></Properties></Item><Item class="StringValue" referent="RBX321"><Properties><string name="Name">SuaraKena</string><string name="Value">137881646266729</string></Properties></Item><Item class="StringValue" referent="RBX322"><Properties><string name="Name">Ikon</string><string name="Value">139013089288971</string></Properties></Item><Item class="StringValue" referent="RBX323"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - matahari_kecil</string></Properties></Item></Item><Item class="Folder" referent="RBX330"><Properties><string name="Name">Skill 30 - Badai Petir Dewa</string></Properties><Item class="StringValue" referent="RBX325"><Properties><string name="Name">Tekstur</string><string name="Value">113765832773548</string></Properties></Item><Item class="StringValue" referent="RBX326"><Properties><string name="Name">SuaraCast</string><string name="Value">80187368923641</string></Properties></Item><Item class="StringValue" referent="RBX327"><Properties><string name="Name">SuaraKena</string><string name="Value">95613252055852</string></Properties></Item><Item class="StringValue" referent="RBX328"><Properties><string name="Name">Ikon</string><string name="Value">121863845584458</string></Properties></Item><Item class="StringValue" referent="RBX329"><Properties><string name="Name">Catatan</string><string name="Value">ULTIMATE - badai_petir</string></Properties></Item></Item></Item><Item class="Folder" referent="RBX427"><Properties><string name="Name">Senjata</string></Properties><Item class="Folder" referent="RBX338"><Properties><string name="Name">Senjata 1 - Tangan Kosong</string></Properties><Item class="StringValue" referent="RBX331"><Properties><string name="Name">Ikon</string><string name="Value">100001777662547</string></Properties></Item><Item class="StringValue" referent="RBX332"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX333"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX334"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX335"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX336"><Properties><string name="Name">SuaraAyun</string><string name="Value">85086242956485</string></Properties></Item><Item class="StringValue" referent="RBX337"><Properties><string name="Name">SuaraKena</string><string name="Value">136882124960317</string></Properties></Item></Item><Item class="Folder" referent="RBX346"><Properties><string name="Name">Senjata 2 - Sarung Tinju Emas</string></Properties><Item class="StringValue" referent="RBX339"><Properties><string name="Name">Ikon</string><string name="Value">97524132990032</string></Properties></Item><Item class="StringValue" referent="RBX340"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX341"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX342"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX343"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX344"><Properties><string name="Name">SuaraAyun</string><string name="Value">137680453413827</string></Properties></Item><Item class="StringValue" referent="RBX345"><Properties><string name="Name">SuaraKena</string><string name="Value">83248778590204</string></Properties></Item></Item><Item class="Folder" referent="RBX354"><Properties><string name="Name">Senjata 3 - Pedang Besi</string></Properties><Item class="StringValue" referent="RBX347"><Properties><string name="Name">Ikon</string><string name="Value">77052452424662</string></Properties></Item><Item class="StringValue" referent="RBX348"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX349"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX350"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX351"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX352"><Properties><string name="Name">SuaraAyun</string><string name="Value">109729955657334</string></Properties></Item><Item class="StringValue" referent="RBX353"><Properties><string name="Name">SuaraKena</string><string name="Value">104891612102384</string></Properties></Item></Item><Item class="Folder" referent="RBX362"><Properties><string name="Name">Senjata 4 - Katana Neon</string></Properties><Item class="StringValue" referent="RBX355"><Properties><string name="Name">Ikon</string><string name="Value">99810632393577</string></Properties></Item><Item class="StringValue" referent="RBX356"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX357"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX358"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX359"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX360"><Properties><string name="Name">SuaraAyun</string><string name="Value">106503562641333</string></Properties></Item><Item class="StringValue" referent="RBX361"><Properties><string name="Name">SuaraKena</string><string name="Value">124661560568469</string></Properties></Item></Item><Item class="Folder" referent="RBX370"><Properties><string name="Name">Senjata 5 - Tongkat Sihir</string></Properties><Item class="StringValue" referent="RBX363"><Properties><string name="Name">Ikon</string><string name="Value">111677635161948</string></Properties></Item><Item class="StringValue" referent="RBX364"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX365"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX366"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX367"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX368"><Properties><string name="Name">SuaraAyun</string><string name="Value">133308344441832</string></Properties></Item><Item class="StringValue" referent="RBX369"><Properties><string name="Name">SuaraKena</string><string name="Value">75476689378648</string></Properties></Item></Item><Item class="Folder" referent="RBX378"><Properties><string name="Name">Senjata 6 - Kapak Viking</string></Properties><Item class="StringValue" referent="RBX371"><Properties><string name="Name">Ikon</string><string name="Value">132319062728286</string></Properties></Item><Item class="StringValue" referent="RBX372"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX373"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX374"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX375"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX376"><Properties><string name="Name">SuaraAyun</string><string name="Value">138035514337988</string></Properties></Item><Item class="StringValue" referent="RBX377"><Properties><string name="Name">SuaraKena</string><string name="Value">119046344475619</string></Properties></Item></Item><Item class="Folder" referent="RBX386"><Properties><string name="Name">Senjata 7 - Palu Raksasa</string></Properties><Item class="StringValue" referent="RBX379"><Properties><string name="Name">Ikon</string><string name="Value">75834087412936</string></Properties></Item><Item class="StringValue" referent="RBX380"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX381"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX382"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX383"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX384"><Properties><string name="Name">SuaraAyun</string><string name="Value">90687986079024</string></Properties></Item><Item class="StringValue" referent="RBX385"><Properties><string name="Name">SuaraKena</string><string name="Value">119150105584733</string></Properties></Item></Item><Item class="Folder" referent="RBX394"><Properties><string name="Name">Senjata 8 - Sabit Bulan</string></Properties><Item class="StringValue" referent="RBX387"><Properties><string name="Name">Ikon</string><string name="Value">129729175494628</string></Properties></Item><Item class="StringValue" referent="RBX388"><Properties><string name="Name">MeshId</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX389"><Properties><string name="Name">TextureId</string><string name="Value" /></Properties></Item><Item class="NumberValue" referent="RBX390"><Properties><string name="Name">Skala</string><double name="Value">1</double></Properties></Item><Item class="Vector3Value" referent="RBX391"><Properties><string name="Name">Rotasi</string><Vector3 name="Value"><X>0</X><Y>0</Y><Z>0</Z></Vector3></Properties></Item><Item class="StringValue" referent="RBX392"><Properties><string name="Name">SuaraAyun</string><string name="Value">131145164078120</string></Properties></Item><Item class="StringValue" referent="RBX393"><Properties><string name="Name">SuaraKena</string><string name="Value">84137386479645</string></Properties></Item></Item></Item><Item class="Folder" referent="RBX399"><Properties><string name="Name">UI</string></Properties><Item class="StringValue" referent="RBX9016"><Properties><string name="Name">FrameToko</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9017"><Properties><string name="Name">HeaderToko</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9018"><Properties><string name="Name">KartuToko</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9019"><Properties><string name="Name">IkonInventori</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9020"><Properties><string name="Name">IkonGacha</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9021"><Properties><string name="Name">IkonUndang</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9022"><Properties><string name="Name">LatarUndang</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9023"><Properties><string name="Name">TombolAdu</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX395"><Properties><string name="Name">LogoGame</string><string name="Value">139009517286025</string></Properties></Item><Item class="StringValue" referent="RBX396"><Properties><string name="Name">IkonKoin</string><string name="Value">74909191351133</string></Properties></Item><Item class="StringValue" referent="RBX397"><Properties><string name="Name">IkonToko</string><string name="Value">91618867112188</string></Properties></Item><Item class="StringValue" referent="RBX398"><Properties><string name="Name">LatarToko</string><string name="Value">113358255902010</string></Properties></Item></Item><Item class="Folder" referent="RBX403"><Properties><string name="Name">VFXUmum</string></Properties><Item class="StringValue" referent="RBX400"><Properties><string name="Name">Swirl</string><string name="Value">79175550313194</string></Properties></Item><Item class="StringValue" referent="RBX401"><Properties><string name="Name">Debu</string><string name="Value">83833577525607</string></Properties></Item><Item class="StringValue" referent="RBX402"><Properties><string name="Name">Hantaman</string><string name="Value">109512073386119</string></Properties></Item></Item><Item class="Folder" referent="RBX421"><Properties><string name="Name">SuaraUmum</string></Properties><Item class="StringValue" referent="RBX404"><Properties><string name="Name">swing</string><string name="Value">102247860799643</string></Properties></Item><Item class="StringValue" referent="RBX405"><Properties><string name="Name">hit</string><string name="Value">96202010973423</string></Properties></Item><Item class="StringValue" referent="RBX406"><Properties><string name="Name">heavy</string><string name="Value">123698309495152</string></Properties></Item><Item class="StringValue" referent="RBX407"><Properties><string name="Name">dash</string><string name="Value">83172387202724</string></Properties></Item><Item class="StringValue" referent="RBX408"><Properties><string name="Name">step1</string><string name="Value">74607875571649</string></Properties></Item><Item class="StringValue" referent="RBX409"><Properties><string name="Name">step2</string><string name="Value">89687211483557</string></Properties></Item><Item class="StringValue" referent="RBX410"><Properties><string name="Name">step3</string><string name="Value">127416860898014</string></Properties></Item><Item class="StringValue" referent="RBX411"><Properties><string name="Name">chainThrow</string><string name="Value">70967673584347</string></Properties></Item><Item class="StringValue" referent="RBX412"><Properties><string name="Name">chainPull</string><string name="Value">70825784442226</string></Properties></Item><Item class="StringValue" referent="RBX413"><Properties><string name="Name">circle</string><string name="Value">71348143311546</string></Properties></Item><Item class="StringValue" referent="RBX414"><Properties><string name="Name">slam</string><string name="Value">107385183595471</string></Properties></Item><Item class="StringValue" referent="RBX415"><Properties><string name="Name">charge</string><string name="Value">99033529337986</string></Properties></Item><Item class="StringValue" referent="RBX416"><Properties><string name="Name">cutin</string><string name="Value">99270507539487</string></Properties></Item><Item class="StringValue" referent="RBX417"><Properties><string name="Name">beam</string><string name="Value">116138097345181</string></Properties></Item><Item class="StringValue" referent="RBX418"><Properties><string name="Name">explode</string><string name="Value">114961028260348</string></Properties></Item><Item class="StringValue" referent="RBX419"><Properties><string name="Name">thunder</string><string name="Value">136862865600613</string></Properties></Item><Item class="StringValue" referent="RBX420"><Properties><string name="Name">ko</string><string name="Value">84236585790859</string></Properties></Item></Item><Item class="Folder" referent="RBX424"><Properties><string name="Name">Musik</string></Properties><Item class="StringValue" referent="RBX422"><Properties><string name="Name">MusikLobby</string><string name="Value">135123232958085</string></Properties></Item><Item class="StringValue" referent="RBX423"><Properties><string name="Name">MusikTarung</string><string name="Value">103882533264194</string></Properties></Item></Item><Item class="Folder" referent="RBX9001"><Properties><string name="Name">Gacha</string></Properties><Item class="StringValue" referent="RBX9024"><Properties><string name="Name">TextureTutupPeti</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9025"><Properties><string name="Name">TextureTrimPeti</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9026"><Properties><string name="Name">AuraNaga</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9027"><Properties><string name="Name">AuraApi</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9028"><Properties><string name="Name">AuraListrik</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9029"><Properties><string name="Name">AuraEs</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9030"><Properties><string name="Name">AuraGalaksi</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9002"><Properties><string name="Name">TexturePeti</string><string name="Value">rbxassetid://115740894090093</string></Properties></Item><Item class="StringValue" referent="RBX9003"><Properties><string name="Name">PartikelAura</string><string name="Value">rbxassetid://123348108171423</string></Properties></Item><Item class="StringValue" referent="RBX9004"><Properties><string name="Name">PartikelBlackHole</string><string name="Value">rbxassetid://85200235677396</string></Properties></Item><Item class="StringValue" referent="RBX9005"><Properties><string name="Name">SuaraBuka</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9006"><Properties><string name="Name">SuaraMythic</string><string name="Value" /></Properties></Item></Item><Item class="Folder" referent="RBX9010"><Properties><string name="Name">Donasi</string></Properties><Item class="StringValue" referent="RBX9031"><Properties><string name="Name">BannerDonasi</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9032"><Properties><string name="Name">IkonGemRobux</string><string name="Value"></string></Properties></Item><Item class="StringValue" referent="RBX9011"><Properties><string name="Name">Donasi_10</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9012"><Properties><string name="Name">Donasi_50</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9013"><Properties><string name="Name">Donasi_100</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9014"><Properties><string name="Name">Donasi_500</string><string name="Value" /></Properties></Item><Item class="StringValue" referent="RBX9015"><Properties><string name="Name">Donasi_1000</string><string name="Value" /></Properties></Item></Item></Item></Item>
 <Item class="ServerScriptService" referent="RBX437"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX436"><Properties><string name="Name">APServer</string><bool name="Disabled">false</bool><ProtectedString name="Source">-- ==================================================================
 -- HANYA ADU POWER, ITU SAJA  -  Server
 -- Lobby kartun, antrean 2v2 / 5v5 / Campuran (dengan cadangan),
@@ -723,15 +723,33 @@ do
 			B.part(m, Vector3.new(1.2, 20, 1.2), look * CFrame.new(s * 9.5, 10, 0), Color3.fromRGB(150, 95, 55), {ink = true})
 			B.ball(m, 2.4, (look * CFrame.new(s * 9.5, 20.5, 0)).Position, Color3.fromRGB(255, 214, 60), {mat = Enum.Material.Neon})
 		end
+		local asetRoot = ReplicatedStorage:FindFirstChild("AsetSkill")
+		local function asetId(folderName, key)
+			local f = asetRoot and asetRoot:FindFirstChild(folderName)
+			local v = f and f:FindFirstChild(key)
+			local txt = v and v:IsA("StringValue") and v.Value or ""
+			local num = txt:match("%d+")
+			if num then return "rbxassetid://" .. num end
+			return nil
+		end
 		local board = B.part(m, Vector3.new(18, 16, 1), look * CFrame.new(0, 11.5, 0), Color3.fromRGB(36, 30, 66), {ink = true, inkw = 0.15, name = "PapanJuara"})
 		board:SetAttribute("APFocus", true)
-		local boardClick = Instance.new("ClickDetector"); boardClick.Name = "BoardClick"; boardClick.MaxActivationDistance = 120; boardClick.Parent = board
-		LOBBY.boardClick = boardClick
 		local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 		sg.PixelsPerStud = 32; sg.LightInfluence = 0; sg.Parent = board
+		local papanBgId = asetId("Papan", "LatarPapanJuara")
+		if papanBgId then
+			local bg = Instance.new("ImageLabel"); bg.BackgroundTransparency = 1; bg.Image = papanBgId; bg.ScaleType = Enum.ScaleType.Crop
+			bg.ImageTransparency = 0.35; bg.Size = UDim2.fromScale(1, 1); bg.ZIndex = 0; bg.Parent = sg
+		end
+		local papanHeadId = asetId("Papan", "HeaderPapanJuara")
+		if papanHeadId then
+			local hb = Instance.new("ImageLabel"); hb.BackgroundTransparency = 1; hb.Image = papanHeadId; hb.ScaleType = Enum.ScaleType.Stretch
+			hb.ImageTransparency = 0.15; hb.Size = UDim2.fromScale(1, 0.14); hb.ZIndex = 1; hb.Parent = sg
+		end
 		local title = B.label(sg, UDim2.fromScale(1, 0.12), UDim2.fromScale(0, 0.02), "🏆 PERINGKAT #4 - #20", Color3.fromRGB(255, 220, 60))
-		title.Font = Enum.Font.GothamBlack
-		B.label(sg, UDim2.fromScale(0.94, 0.06), UDim2.fromScale(0.03, 0.14), "Klik papan ini atau tombol PERINGKAT • Geser ke bawah", Color3.fromRGB(200, 210, 255), Enum.Font.GothamBold)
+		title.Font = Enum.Font.GothamBlack; title.ZIndex = 2
+		local subLbl = B.label(sg, UDim2.fromScale(0.94, 0.06), UDim2.fromScale(0.03, 0.14), "Dekati papan ini untuk melihat • Geser ke bawah", Color3.fromRGB(200, 210, 255), Enum.Font.GothamBold)
+		subLbl.ZIndex = 2
 		local scroll = Instance.new("ScrollingFrame")
 		scroll.Size = UDim2.fromScale(0.92, 0.74); scroll.Position = UDim2.fromScale(0.04, 0.22)
 		scroll.BackgroundTransparency = 1; scroll.BorderSizePixel = 0; scroll.ScrollBarThickness = 10
@@ -756,6 +774,12 @@ do
 			local pm = Instance.new("Model"); pm.Name = setName; pm.Parent = m
 			local pBase = look * CFrame.new(sideOffsetX, 0, 2.5)
 			local header = B.part(pm, Vector3.new(12, 2.2, 0.7), pBase * CFrame.new(0, 16.5, -1.5), accentCol, {ink = true})
+			local hTex = setName == "PodiumDonasi" and asetId("Donasi", "BannerDonasi") or asetId("Papan", "HeaderPapanJuara")
+			if hTex then
+				for _, face in ipairs({Enum.NormalId.Front, Enum.NormalId.Back}) do
+					local dc = Instance.new("Decal"); dc.Face = face; dc.Texture = hTex; dc.Transparency = 0.2; dc.Parent = header
+				end
+			end
 			B.text(header, Enum.NormalId.Front, titleText, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
 			B.text(header, Enum.NormalId.Back, titleText, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
 			local specs = {
@@ -767,6 +791,10 @@ do
 			for _, sp in ipairs(specs) do
 				local blk = B.part(pm, Vector3.new(4, sp.h, 4), pBase * CFrame.new(sp.x, sp.h * 0.5, 0), sp.col, {ink = true, name = "Podium" .. sp.rank})
 				B.text(blk, Enum.NormalId.Front, "#" .. sp.rank, Color3.new(1, 1, 1), B.INK).Font = Enum.Font.GothamBlack
+				local medTex = setName == "PodiumPeringkat" and asetId("Papan", "Medali" .. sp.rank) or nil
+				if medTex then
+					local md = Instance.new("Decal"); md.Face = Enum.NormalId.Front; md.Texture = medTex; md.Transparency = 0.1; md.Parent = blk
+				end
 				local topCF = pBase * CFrame.new(sp.x, sp.h, 0)
 				local infoPart = B.part(pm, Vector3.new(0.4, 0.4, 0.4), topCF * CFrame.new(0, 6.4, 0), Color3.new(1, 1, 1), {trans = 1, collide = false, shadow = false})
 				local bg = Instance.new("BillboardGui"); bg.Size = UDim2.fromScale(5.2, 1.5); bg.AlwaysOnTop = false; bg.MaxDistance = 75; bg.LightInfluence = 0; bg.Parent = infoPart
@@ -853,17 +881,36 @@ do
 		end
 		weldPart(cBody, cTrim); weldPart(cBody, cBandL); weldPart(cBody, cBandR); weldPart(cBody, cLock)
 		weldPart(cLid, cLidTop)
-		-- Pasang Decal jika TexturePeti di AsetSkill.Gacha sudah diisi user
+		-- Pasang Decal jika TexturePeti / TextureTutupPeti / TextureTrimPeti di AsetSkill.Gacha sudah diisi user
 		local asetG = ReplicatedStorage:FindFirstChild("AsetSkill") and ReplicatedStorage.AsetSkill:FindFirstChild("Gacha")
-		local texVal = asetG and asetG:FindFirstChild("TexturePeti")
-		local texStr = texVal and texVal:IsA("StringValue") and texVal.Value or ""
-		if texStr ~= "" then
-			local cid = texStr:match("^rbxassetid://") and texStr or ("rbxassetid://" .. texStr)
+		local function gachaStr(k)
+			local v = asetG and asetG:FindFirstChild(k)
+			local sv = v and v:IsA("StringValue") and v.Value or ""
+			if sv ~= "" then return sv:match("^rbxassetid://") and sv or ("rbxassetid://" .. sv) end
+			return nil
+		end
+		local bodyTex = gachaStr("TexturePeti")
+		local lidTex = gachaStr("TextureTutupPeti") or bodyTex
+		local trimTex = gachaStr("TextureTrimPeti")
+		local allFaces = {Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right, Enum.NormalId.Top, Enum.NormalId.Bottom}
+		if bodyTex then
 			cBody.Color = Color3.new(1, 1, 1); cBody.Material = Enum.Material.SmoothPlastic
+			for _, face in ipairs(allFaces) do
+				local dc = Instance.new("Decal"); dc.Face = face; dc.Texture = bodyTex; dc.Parent = cBody
+			end
+		end
+		if lidTex then
 			cLid.Color = Color3.new(1, 1, 1); cLid.Material = Enum.Material.SmoothPlastic
-			for _, face in ipairs({Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right, Enum.NormalId.Top, Enum.NormalId.Bottom}) do
-				local dc = Instance.new("Decal"); dc.Face = face; dc.Texture = cid; dc.Parent = cBody
-				local dc2 = Instance.new("Decal"); dc2.Face = face; dc2.Texture = cid; dc2.Parent = cLid
+			for _, face in ipairs(allFaces) do
+				local dc2 = Instance.new("Decal"); dc2.Face = face; dc2.Texture = lidTex; dc2.Parent = cLid
+			end
+		end
+		if trimTex then
+			for _, tp in ipairs({cTrim, cBandL, cBandR, cLidTop}) do
+				tp.Material = Enum.Material.SmoothPlastic
+				for _, face in ipairs(allFaces) do
+					local dct = Instance.new("Decal"); dct.Face = face; dct.Texture = trimTex; dct.Parent = tp
+				end
 			end
 		end
 		-- Pilar cahaya &amp; papan nama gacha
@@ -1575,17 +1622,29 @@ local function hover(plr, pos, full, faceTo)
 	end
 end
 
+local CLASH = {recent = {}, active = {}, seq = 0}
+
 local function resetToLobby(plr)
 	if not plr.Parent then return end
 	clearForces(plr)
+	local d = pd(plr)
+	d.busy = 0
+	d.token = (d.token or 0) + 1
 	setState(plr, "lobby")
 	plr:SetAttribute("AP_Team", "")
 	plr:SetAttribute("AP_Match", 0)
 	plr:SetAttribute("AP_HP", C.MAX_HP)
 	plr:SetAttribute("AP_Stun", 0)
+	plr:SetAttribute("AP_RootUntil", 0)
 	plr:SetAttribute("AP_Block", false)
 	plr:SetAttribute("AP_Freeze", 0)
-	pd(plr).busy = 0
+	plr:SetAttribute("AP_Clash", nil)
+	local _, hum = hrpOf(plr)
+	if hum then
+		hum.Health = hum.MaxHealth
+		hum.PlatformStand = false
+		pcall(function() hum:ChangeState(Enum.HumanoidStateType.GettingUp) end)
+	end
 	teleport(plr, lobbySpawnCF().Position)
 	UIRE:FireClient(plr, "lobby", {})
 end
@@ -2106,7 +2165,7 @@ local function addEnergy(plr, amt)
 	plr:SetAttribute("AP_EN", e)
 end
 
-local CLASH = {recent = {}, active = {}, seq = 0}
+-- CLASH sudah dideklarasikan di atas
 
 -- info: dmg, stun, kb, up, power, text, from (Vector3), unblockable
 local function damage(attacker, target, info)
@@ -3340,6 +3399,7 @@ local Debris = game:GetService("Debris")
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
 local StarterGui = game:GetService("StarterGui")
+local SocialService = game:GetService("SocialService")
 pcall(function() StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, false) end)
 
 local C = require(ReplicatedStorage:WaitForChild("APConfig"))
@@ -3369,6 +3429,11 @@ local INK = Color3.fromRGB(25, 22, 35)
 local IS_TOUCH = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 
 local FXF = Instance.new("Folder")
+local CAM = {shake = 0, fovKick = 0, tiltKick = 0, w = 0, applied = false, lastDefault = nil, lastTarget = nil, cineFn = nil, introFn = nil, handoffCF = nil, boardTarget = nil, snap = false, bobT = 0}
+local UI = {buttons = {}, roster = {}}
+local ME = {busyUntil = 0, jumpHoldUntil = 0, busyMove = "", running = false, blocking = false, lastStep = 0}
+local DUMMYBASE = setmetatable({}, {__mode = "k"})
+local CLUI = {}
 FXF.Name = "APFX_Local"
 FXF.Parent = workspace
 
@@ -3632,16 +3697,21 @@ A.EASE = {
 }
 function A.k(t, pose, e) return {t = t, p = pose or {}, e = e or "io"} end
 function A.sample(keys, t)
+	local o = {}
+	if not keys or #keys == 0 then
+		for _, f in ipairs(A.FIELDS) do o[f] = 0 end
+		return o
+	end
 	local i = 1
 	while i &lt; #keys - 1 and t &gt; keys[i + 1].t do i += 1 end
 	local a, b = keys[i], keys[i + 1]
-	local o = {}
 	if not b then
-		for _, f in ipairs(A.FIELDS) do o[f] = a.p[f] or 0 end
+		for _, f in ipairs(A.FIELDS) do o[f] = (a and a.p and a.p[f]) or 0 end
 		return o
 	end
 	local u = math.clamp((t - a.t) / math.max(1e-3, b.t - a.t), 0, 1)
-	local e = A.EASE[b.e](u)
+	local easeFn = A.EASE[b.e] or A.EASE.io
+	local e = easeFn(u)
 	for _, f in ipairs(A.FIELDS) do
 		local va, vb = a.p[f] or 0, b.p[f] or 0
 		o[f] = va + (vb - va) * e
@@ -3699,11 +3769,9 @@ function A.resetChar(ch, plr)
 		if d:IsA("Motor6D") then d.Transform = CFrame.identity end
 	end
 	if plr == LP or ch == LP.Character then
-		if ME then
-			ME.busyUntil = 0; ME.busyMove = nil; ME.blocking = false
-			ME.running = false; ME.faceoff = nil
-		end
-		if CAM and not ME.intro then
+		ME.busyUntil = 0; ME.busyMove = ""; ME.blocking = false
+		ME.running = false; ME.faceoff = nil; ME.jumpHoldUntil = 0
+		if not ME.intro then
 			CAM.cineFn = nil; CAM.introFn = nil
 		end
 		local hum = ch:FindFirstChildOfClass("Humanoid")
@@ -4059,7 +4127,7 @@ end
 -- ==================================================================
 -- KAMERA: override halus (papan juara, intro melayang, sinematik ulti) + getar
 -- ==================================================================
-local CAM = {shake = 0, fovKick = 0, tiltKick = 0, w = 0, applied = false, lastDefault = nil, lastTarget = nil, cineFn = nil, introFn = nil, handoffCF = nil, boardTarget = nil, snap = false, bobT = 0}
+-- CAM sudah dideklarasikan di atas (anti lexical nil)
 function CAM.addShake(a) CAM.shake = math.min(2.8, CAM.shake + a) end
 RunService:BindToRenderStep("APCamUndo", Enum.RenderPriority.Camera.Value - 1, function(dt)
 	if CAM.handoffCF then
@@ -4352,6 +4420,18 @@ function FX.chain(fromFn, toFn, dur, color)
 		local l = FX.part(Vector3.new(0.18, 0.7, 0.7), CFrame.new(), color, {shape = Enum.PartType.Cylinder, mat = Enum.Material.Neon})
 		table.insert(links, l)
 	end
+	local chainTex = AS.general("Ulti", "RantaiIblis")
+	local pA, pB, bm
+	if chainTex then
+		pA = FX.part(Vector3.new(0.1, 0.1, 0.1), CFrame.new(), color, {trans = 1})
+		pB = FX.part(Vector3.new(0.1, 0.1, 0.1), CFrame.new(), color, {trans = 1})
+		local a0 = Instance.new("Attachment"); a0.Parent = pA
+		local a1 = Instance.new("Attachment"); a1.Parent = pB
+		bm = Instance.new("Beam"); bm.Attachment0 = a0; bm.Attachment1 = a1
+		bm.Texture = chainTex; bm.TextureMode = Enum.TextureMode.Wrap; bm.TextureLength = 3.5; bm.TextureSpeed = -2.2
+		bm.Width0 = 1.65; bm.Width1 = 1.65; bm.LightEmission = 1; bm.FaceCamera = true
+		bm.Color = ColorSequence.new(Color3.new(1, 1, 1), color); bm.Parent = pA
+	end
 	local t0 = os.clock()
 	local conn
 	conn = RunService.RenderStepped:Connect(function()
@@ -4360,11 +4440,14 @@ function FX.chain(fromFn, toFn, dur, color)
 		if t &gt; dur or not a or not b then
 			conn:Disconnect()
 			for _, l in ipairs(links) do l:Destroy() end
+			if pA then pA:Destroy() end
+			if pB then pB:Destroy() end
 			return
 		end
 		local grow = math.clamp(t / 0.22, 0, 1)
 		local reel = t &gt; dur - 0.18 and (dur - t) / 0.18 or 1
 		local tip = a:Lerp(b, grow * reel)
+		if pA and pB then pA.Position = a; pB.Position = tip end
 		for i, l in ipairs(links) do
 			local u = (i - 0.5) / #links
 			local p = a:Lerp(tip, u) + Vector3.new(0, math.sin(u * math.pi) * 0.6 * (1 - grow), 0)
@@ -4713,7 +4796,7 @@ end
 -- ==================================================================
 -- UI (Dark-Obsidian Anime Battlegrounds UI + Shimmer + Transisi + Anti-Overlap)
 -- ==================================================================
-local UI = {buttons = {}, roster = {}}
+-- UI sudah dideklarasikan di atas (anti lexical nil)
 local PROFILE = nil   -- snapshot dari server (owned, loadout, coins)
 local SHIMMERS = {}
 
@@ -4843,7 +4926,7 @@ do
 	local uiBlur = Instance.new("BlurEffect"); uiBlur.Name = "APUiBlur"; uiBlur.Enabled = true; uiBlur.Size = 0; uiBlur.Parent = Lighting
 	UI.uiBlur = uiBlur
 
-	-- top bar kiri: koin, toko, inventori, gacha, peringkat, musik, admin (wrapping aman di layar sempit)
+	-- top bar kiri: koin, toko, inventori, gacha, undang teman, musik, admin (wrapping aman di layar sempit)
 	local topL = Instance.new("Frame"); topL.BackgroundTransparency = 1; topL.Size = UDim2.new(1, -24, 0, 74); topL.Position = UDim2.new(0, 12, 0, 8); topL.Parent = hud
 	local topLay = Instance.new("UIListLayout"); topLay.FillDirection = Enum.FillDirection.Horizontal; topLay.VerticalAlignment = Enum.VerticalAlignment.Top; topLay.Padding = UDim.new(0, 6); topLay.SortOrder = Enum.SortOrder.LayoutOrder; topLay.Parent = topL
 	pcall(function() topLay.Wraps = true end)
@@ -4878,17 +4961,20 @@ do
 	local shopBtn = mkTopBtn(2, 102, Color3.fromRGB(175, 36, 92), Color3.fromRGB(255, 110, 170), shopIcon and "TOKO" or "🛒 TOKO", shopIcon, Color3.fromRGB(255, 195, 225))
 	UI.shopBtn = shopBtn
 
-	local invBtn = mkTopBtn(3, 124, Color3.fromRGB(20, 118, 126), Color3.fromRGB(70, 235, 225), "🎒 INVENTORI", nil, Color3.fromRGB(170, 255, 245))
+	local invIcon = AS.generalThumb("UI", "IkonInventori")
+	local invBtn = mkTopBtn(3, 124, Color3.fromRGB(20, 118, 126), Color3.fromRGB(70, 235, 225), invIcon and "INVENTORI" or "🎒 INVENTORI", invIcon, Color3.fromRGB(170, 255, 245))
 	local invDot = Instance.new("Frame"); invDot.Size = UDim2.new(0, 11, 0, 11); invDot.Position = UDim2.new(1, -3, 0, -3); invDot.AnchorPoint = Vector2.new(0.5, 0)
 	invDot.BackgroundColor3 = Color3.fromRGB(255, 215, 65); invDot.Visible = false; invDot.ZIndex = 6; invDot.Parent = invBtn
 	corner(invDot, 6); stroke(invDot, 1.5, OBSIDIAN)
 	UI.invBtn, UI.invDot = invBtn, invDot
 
-	local gachaBtn = mkTopBtn(4, 104, Color3.fromRGB(98, 44, 185), Color3.fromRGB(190, 120, 255), "🎲 GACHA", nil, Color3.fromRGB(220, 175, 255))
+	local gachaIcon = AS.generalThumb("UI", "IkonGacha")
+	local gachaBtn = mkTopBtn(4, 104, Color3.fromRGB(98, 44, 185), Color3.fromRGB(190, 120, 255), gachaIcon and "GACHA" or "🎲 GACHA", gachaIcon, Color3.fromRGB(220, 175, 255))
 	UI.gachaBtn = gachaBtn
 
-	local rankBtn = mkTopBtn(5, 124, Color3.fromRGB(190, 115, 22), Color3.fromRGB(255, 200, 80), "🏆 PERINGKAT", nil, Color3.fromRGB(255, 235, 150))
-	UI.rankBtn = rankBtn
+	local inviteIcon = AS.generalThumb("UI", "IkonUndang")
+	local inviteBtn = mkTopBtn(5, 114, Color3.fromRGB(32, 134, 82), Color3.fromRGB(95, 245, 165), inviteIcon and "UNDANG" or "👥 UNDANG", inviteIcon, Color3.fromRGB(185, 255, 215))
+	UI.inviteBtn = inviteBtn
 
 	local muteBtn = Instance.new("TextButton"); muteBtn.LayoutOrder = 6; muteBtn.Size = UDim2.new(0, 34, 0, 34)
 	muteBtn.BackgroundColor3 = Color3.fromRGB(40, 88, 155); muteBtn.Text = "🎵"; muteBtn.TextScaled = true
@@ -4897,16 +4983,6 @@ do
 	attachHover(muteBtn, 1.06, 0.92)
 	muteBtn.Activated:Connect(function() SND.play("step2", nil, 0.25, 1.8); SND.toggleMute() end)
 	UI.muteBtn = muteBtn
-
-	local closeRankBtn = Instance.new("TextButton"); closeRankBtn.Size = UDim2.new(0, 186, 0, 36)
-	closeRankBtn.AnchorPoint = Vector2.new(0.5, 0); closeRankBtn.Position = UDim2.new(0.5, 0, 0, 52)
-	closeRankBtn.BackgroundColor3 = Color3.fromRGB(185, 38, 62); closeRankBtn.Text = "✖ TUTUP PERINGKAT"
-	closeRankBtn.Font = Enum.Font.GothamBlack; closeRankBtn.TextScaled = true; closeRankBtn.TextColor3 = Color3.new(1, 1, 1)
-	closeRankBtn.Visible = false; closeRankBtn.Parent = hud
-	corner(closeRankBtn, 12); stroke(closeRankBtn, 2, Color3.fromRGB(255, 125, 145))
-	addShimmer(closeRankBtn, Color3.fromRGB(255, 180, 195), 0.75, 2.8, 0.7, 2, 12)
-	local crScale = attachHover(closeRankBtn, 1.04, 0.94)
-	UI.closeRankBtn, UI.closeRankScale = closeRankBtn, crScale
 
 	local adminBtn = mkTopBtn(7, 98, Color3.fromRGB(175, 32, 52), Color3.fromRGB(255, 100, 120), "🛡️ ADMIN")
 	adminBtn.Visible = LP:GetAttribute("AP_Admin") == true
@@ -5100,11 +5176,18 @@ do
 	label(qb, "✖ KELUAR ANTREAN", UDim2.new(1, -16, 0.75, 0), UDim2.new(0, 8, 0.12, 0), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.5).ZIndex = 3
 	UI.queuePanel, UI.queueBtn = q, qb
 
-	-- cut-in ultimate
-	local cut = Instance.new("Frame"); cut.Size = UDim2.new(1, 0, 0, 96); cut.AnchorPoint = Vector2.new(0, 0.5)
+	-- cut-in ultimate (mendukung tekstur CutInBanner dari Ulti &gt; CutInBanner)
+	local cut = Instance.new("Frame"); cut.Size = UDim2.new(1, 0, 0, 102); cut.AnchorPoint = Vector2.new(0, 0.5)
 	cut.Position = UDim2.new(-1, 0, 0.45, 0); cut.BackgroundColor3 = Color3.fromRGB(20, 110, 225); cut.BorderSizePixel = 0
 	cut.ZIndex = 25; cut.ClipsDescendants = true; cut.Parent = hud
 	stroke(cut, 3, Color3.new(1, 1, 1))
+	local cutTex = AS.general("Ulti", "CutInBanner")
+	if cutTex then
+		local cImg = Instance.new("ImageLabel"); cImg.Name = "CutTex"; cImg.BackgroundTransparency = 1
+		cImg.Image = cutTex; cImg.ScaleType = Enum.ScaleType.Crop; cImg.ImageTransparency = 0.2
+		cImg.Size = UDim2.fromScale(1, 1); cImg.ZIndex = 25; cImg.Parent = cut
+		UI.cutImg = cImg
+	end
 	addShimmer(cut, Color3.new(1, 1, 1), 0.55, 0.95, 0.52, 26)
 	for _ = 1, 24 do
 		local ln = Instance.new("Frame")
@@ -5139,29 +5222,6 @@ function UI.setQueueVisible(on)
 		tween(UI.queueScale, 0.16, {Scale = 0.88}, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 		task.delay(0.17, function()
 			if queueTok == tok then q.Visible = false end
-		end)
-	end
-end
-
-local closeRankShowing, closeRankTok = false, nil
-function UI.setCloseRankVisible(on)
-	if closeRankShowing == on then return end
-	closeRankShowing = on
-	local tok = {}
-	closeRankTok = tok
-	local b = UI.closeRankBtn
-	local topY = (UI.topL and UI.topL.Visible and UI.topLay and UI.topLay.AbsoluteContentSize.Y &gt; 40) and 88 or 52
-	if on then
-		b.Visible = true
-		b.Position = UDim2.new(0.5, 0, 0, topY - 18)
-		UI.closeRankScale.Scale = 0.82
-		tween(b, 0.22, {Position = UDim2.new(0.5, 0, 0, topY)}, Enum.EasingStyle.Back)
-		tween(UI.closeRankScale, 0.22, {Scale = 1}, Enum.EasingStyle.Back)
-	else
-		tween(b, 0.15, {Position = UDim2.new(0.5, 0, 0, topY - 18)}, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-		tween(UI.closeRankScale, 0.15, {Scale = 0.82}, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-		task.delay(0.16, function()
-			if closeRankTok == tok then b.Visible = false end
 		end)
 	end
 end
@@ -5290,10 +5350,10 @@ end
 -- ==================================================================
 -- TOKO &amp; INVENTORI + SISTEM TRANSISI MODAL HALUS
 -- ==================================================================
-local SHOP = {tab = "skill", open = false, gachaOpen = false, donateOpen = false, adminOpen = false, gachaCutscene = false}
+local SHOP = {tab = "skill", open = false, gachaOpen = false, donateOpen = false, adminOpen = false, inviteOpen = false, gachaCutscene = false}
 local INV = {tab = "weapon", open = false}
 local function anyModalOpen()
-	return SHOP.open or INV.open or SHOP.gachaOpen or SHOP.donateOpen or SHOP.adminOpen
+	return SHOP.open or INV.open or SHOP.gachaOpen or SHOP.donateOpen or SHOP.adminOpen or SHOP.inviteOpen
 end
 
 local modalTokens = {}
@@ -5359,15 +5419,27 @@ do
 	local ar = Instance.new("UIAspectRatioConstraint"); ar.AspectRatio = 1.75; ar.Parent = root
 	local sz = Instance.new("UISizeConstraint"); sz.MaxSize = Vector2.new(980, 560); sz.Parent = root
 	SHOP.root = root
-	local bgId = AS.generalThumb("UI", "LatarToko")
+	local bgId = AS.general("UI", "LatarToko") or AS.generalThumb("UI", "LatarToko")
 	if bgId then
 		local bg = Instance.new("ImageLabel"); bg.BackgroundTransparency = 1; bg.Image = bgId; bg.ScaleType = Enum.ScaleType.Crop
-		bg.Size = UDim2.fromScale(1, 1); bg.ImageTransparency = 0.72; bg.ZIndex = 0; bg.Parent = root
+		bg.Size = UDim2.fromScale(1, 1); bg.ImageTransparency = 0.68; bg.ZIndex = 0; bg.Parent = root
 		UI.corner(bg, 16)
+	end
+	local frameTex = AS.general("UI", "FrameToko")
+	if frameTex then
+		local fr = Instance.new("ImageLabel"); fr.Name = "ShopFrameTex"; fr.BackgroundTransparency = 1
+		fr.Image = frameTex; fr.ScaleType = Enum.ScaleType.Slice; fr.SliceCenter = Rect.new(110, 110, 914, 658)
+		fr.Size = UDim2.new(1, 18, 1, 18); fr.Position = UDim2.new(0, -9, 0, -9); fr.ZIndex = 30; fr.Parent = root
 	end
 	local head = Instance.new("Frame"); head.Size = UDim2.fromScale(1, 0.125); head.BackgroundColor3 = Color3.fromRGB(24, 28, 48); head.Parent = root
 	UI.corner(head, 16)
 	local hGrad = Instance.new("UIGradient"); hGrad.Color = ColorSequence.new(Color3.fromRGB(210, 48, 125), Color3.fromRGB(110, 42, 185)); hGrad.Parent = head
+	local headTex = AS.general("UI", "HeaderToko")
+	if headTex then
+		local hImg = Instance.new("ImageLabel"); hImg.BackgroundTransparency = 1; hImg.Image = headTex; hImg.ScaleType = Enum.ScaleType.Crop
+		hImg.ImageTransparency = 0.25; hImg.Size = UDim2.fromScale(1, 1); hImg.ZIndex = 1; hImg.Parent = head
+		UI.corner(hImg, 16)
+	end
 	UI.addShimmer(head, Color3.new(1, 1, 1), 1.05, 3.6, 0.76, 1, 16)
 	local hTitle = UI.label(head, "🛒 TOKO POWER", UDim2.fromScale(0.36, 0.68), UDim2.fromScale(0.025, 0.16), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8)
 	hTitle.TextXAlignment = Enum.TextXAlignment.Left; hTitle.ZIndex = 2
@@ -5455,9 +5527,27 @@ do
 	local sz = Instance.new("UISizeConstraint"); sz.MaxSize = Vector2.new(980, 560); sz.Parent = root
 	INV.root = root
 
+	local invBg = AS.general("UI", "LatarToko") or AS.generalThumb("UI", "LatarToko")
+	if invBg then
+		local bg = Instance.new("ImageLabel"); bg.BackgroundTransparency = 1; bg.Image = invBg; bg.ScaleType = Enum.ScaleType.Crop
+		bg.Size = UDim2.fromScale(1, 1); bg.ImageTransparency = 0.74; bg.ZIndex = 0; bg.Parent = root
+		UI.corner(bg, 16)
+	end
+	local invFrameTex = AS.general("UI", "FrameToko")
+	if invFrameTex then
+		local fr = Instance.new("ImageLabel"); fr.Name = "InvFrameTex"; fr.BackgroundTransparency = 1
+		fr.Image = invFrameTex; fr.ScaleType = Enum.ScaleType.Slice; fr.SliceCenter = Rect.new(110, 110, 914, 658)
+		fr.Size = UDim2.new(1, 18, 1, 18); fr.Position = UDim2.new(0, -9, 0, -9); fr.ZIndex = 30; fr.Parent = root
+	end
 	local head = Instance.new("Frame"); head.Size = UDim2.fromScale(1, 0.125); head.BackgroundColor3 = Color3.fromRGB(22, 34, 52); head.Parent = root
 	UI.corner(head, 16)
 	local hGrad = Instance.new("UIGradient"); hGrad.Color = ColorSequence.new(Color3.fromRGB(18, 128, 145), Color3.fromRGB(48, 72, 190)); hGrad.Parent = head
+	local headTex2 = AS.general("UI", "HeaderToko")
+	if headTex2 then
+		local hImg = Instance.new("ImageLabel"); hImg.BackgroundTransparency = 1; hImg.Image = headTex2; hImg.ScaleType = Enum.ScaleType.Crop
+		hImg.ImageTransparency = 0.3; hImg.Size = UDim2.fromScale(1, 1); hImg.ZIndex = 1; hImg.Parent = head
+		UI.corner(hImg, 16)
+	end
 	UI.addShimmer(head, Color3.new(1, 1, 1), 1.05, 3.6, 0.76, 1, 16)
 	local hTitle = UI.label(head, "🎒 INVENTORI &amp; LOADOUT", UDim2.fromScale(0.45, 0.68), UDim2.fromScale(0.025, 0.16), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8)
 	hTitle.TextXAlignment = Enum.TextXAlignment.Left; hTitle.ZIndex = 2
@@ -5648,6 +5738,12 @@ local function makeItemCard(parent, i, e, P, animateCards)
 	card.Parent = parent
 	UI.corner(card, 12)
 	UI.stroke(card, equipped and 2.2 or 1.6, equipped and Color3.fromRGB(85, 240, 175) or Color3.fromRGB(60, 74, 118))
+	local cardTex = AS.general("UI", "KartuToko")
+	if cardTex then
+		local cIm = Instance.new("ImageLabel"); cIm.BackgroundTransparency = 1; cIm.Image = cardTex
+		cIm.ScaleType = Enum.ScaleType.Slice; cIm.SliceCenter = Rect.new(44, 44, 468, 340)
+		cIm.ImageColor3 = col; cIm.ImageTransparency = 0.32; cIm.Size = UDim2.fromScale(1, 1); cIm.ZIndex = 1; cIm.Parent = card
+	end
 
 	if animateCards and i &lt;= 12 then
 		local csc = Instance.new("UIScale"); csc.Scale = 0.88; csc.Parent = card
@@ -5843,6 +5939,7 @@ function SHOP.setOpen(on, tab)
 		if SHOP.gachaOpen and SHOP.openGacha then SHOP.openGacha(false) end
 		if SHOP.donateOpen and SHOP.openDonate then SHOP.openDonate(false) end
 		if SHOP.adminOpen and SHOP.setAdminOpen then SHOP.setAdminOpen(false) end
+		if SHOP.inviteOpen and SHOP.openInvite then SHOP.openInvite(false) end
 		if tab then SHOP.tab = tab end
 	end
 	SHOP.open = on
@@ -5860,6 +5957,7 @@ function INV.setOpen(on, tab)
 		if SHOP.gachaOpen and SHOP.openGacha then SHOP.openGacha(false) end
 		if SHOP.donateOpen and SHOP.openDonate then SHOP.openDonate(false) end
 		if SHOP.adminOpen and SHOP.setAdminOpen then SHOP.setAdminOpen(false) end
+		if SHOP.inviteOpen and SHOP.openInvite then SHOP.openInvite(false) end
 		if tab then INV.tab = tab end
 		if UI.invDot then UI.invDot.Visible = false end
 	end
@@ -5902,6 +6000,7 @@ UI.modalDim.Activated:Connect(function()
 	if SHOP.gachaOpen and SHOP.openGacha then SHOP.openGacha(false) end
 	if SHOP.donateOpen and SHOP.openDonate then SHOP.openDonate(false) end
 	if SHOP.adminOpen and SHOP.setAdminOpen then SHOP.setAdminOpen(false) end
+	if SHOP.inviteOpen and SHOP.openInvite then SHOP.openInvite(false) end
 end)
 
 LP:GetAttributeChangedSignal("AP_Coins"):Connect(function()
@@ -6184,6 +6283,7 @@ do
 			if INV.open then INV.open = false; animModal(INV.root, false) end
 			if SHOP.donateOpen and SHOP.openDonate then SHOP.openDonate(false) end
 			if SHOP.adminOpen and SHOP.setAdminOpen then SHOP.setAdminOpen(false) end
+			if SHOP.inviteOpen and SHOP.openInvite then SHOP.openInvite(false) end
 		end
 		SHOP.gachaOpen = on
 		animModal(gg, on)
@@ -6217,21 +6317,34 @@ do
 	local dsz = Instance.new("UISizeConstraint"); dsz.MaxSize = Vector2.new(560, 360); dsz.Parent = dg
 	local dh = Instance.new("Frame"); dh.Size = UDim2.fromScale(1, 0.18); dh.BackgroundColor3 = Color3.fromRGB(28, 125, 195); dh.Parent = dg
 	UI.corner(dh, 16)
-	UI.addShimmer(dh, Color3.new(1, 1, 1), 0.95, 3.4, 0.72, 1, 16)
-	UI.label(dh, "💎 DONASI ROBUX • TOP DONATE", UDim2.fromScale(0.78, 0.72), UDim2.fromScale(0.04, 0.14), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8).TextXAlignment = Enum.TextXAlignment.Left
-	local dClose = Instance.new("TextButton"); dClose.Size = UDim2.fromScale(0.1, 0.72); dClose.Position = UDim2.fromScale(0.88, 0.14); dClose.ZIndex = 2
+	local donBanner = AS.general("Donasi", "BannerDonasi")
+	if donBanner then
+		local db = Instance.new("ImageLabel"); db.BackgroundTransparency = 1; db.Image = donBanner; db.ScaleType = Enum.ScaleType.Crop
+		db.ImageTransparency = 0.28; db.Size = UDim2.fromScale(1, 1); db.ZIndex = 1; db.Parent = dh
+		UI.corner(db, 16)
+	end
+	UI.addShimmer(dh, Color3.new(1, 1, 1), 0.95, 3.4, 0.72, 2, 16)
+	local dhTitle = UI.label(dh, "💎 DONASI ROBUX • TOP DONATE", UDim2.fromScale(0.78, 0.72), UDim2.fromScale(0.04, 0.14), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8)
+	dhTitle.TextXAlignment = Enum.TextXAlignment.Left; dhTitle.ZIndex = 3
+	local dClose = Instance.new("TextButton"); dClose.Size = UDim2.fromScale(0.1, 0.72); dClose.Position = UDim2.fromScale(0.88, 0.14); dClose.ZIndex = 3
 	dClose.BackgroundColor3 = Color3.fromRGB(36, 30, 62); dClose.Text = "✖"; dClose.TextScaled = true; dClose.Font = Enum.Font.GothamBlack; dClose.TextColor3 = Color3.new(1, 1, 1); dClose.Parent = dh
 	UI.corner(dClose, 10); UI.stroke(dClose, 2, Color3.fromRGB(255, 110, 130))
 	UI.attachHover(dClose, 1.07, 0.92)
 	local dMsg = UI.label(dg, "Pilih nominal Robux untuk mendukung game &amp; masuk Podium Top Donate!", UDim2.fromScale(0.9, 0.18), UDim2.fromScale(0.05, 0.24), Color3.fromRGB(205, 228, 255), Enum.Font.GothamMedium, nil, 0)
 	dMsg.TextWrapped = true
+	local gemIcon = AS.generalThumb("Donasi", "IkonGemRobux")
 	local tiers = {{"Donasi_10", 10}, {"Donasi_50", 50}, {"Donasi_100", 100}, {"Donasi_500", 500}, {"Donasi_1000", 1000}}
 	for idx, t in ipairs(tiers) do
-		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.175, 0.26); b.Position = UDim2.fromScale(0.04 + (idx - 1) * 0.186, 0.54)
-		b.BackgroundColor3 = Color3.fromRGB(32, 135, 210); b.Text = "R$ " .. t[2]; b.TextScaled = true; b.Font = Enum.Font.GothamBlack; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = dg
+		local b = Instance.new("TextButton"); b.Size = UDim2.fromScale(0.175, 0.28); b.Position = UDim2.fromScale(0.04 + (idx - 1) * 0.186, 0.52)
+		b.BackgroundColor3 = Color3.fromRGB(32, 135, 210); b.Text = gemIcon and "" or ("R$ " .. t[2]); b.TextScaled = true; b.Font = Enum.Font.GothamBlack; b.TextColor3 = Color3.new(1, 1, 1); b.Parent = dg
 		UI.corner(b, 12); UI.stroke(b, 2, Color3.fromRGB(110, 220, 255))
 		UI.addShimmer(b, Color3.fromRGB(180, 240, 255), 0.75, 3.6, 0.72, 2, 12)
 		UI.attachHover(b, 1.05, 0.94)
+		if gemIcon then
+			local gi = Instance.new("ImageLabel"); gi.BackgroundTransparency = 1; gi.Image = gemIcon; gi.ScaleType = Enum.ScaleType.Fit
+			gi.Size = UDim2.fromScale(0.62, 0.5); gi.Position = UDim2.fromScale(0.19, 0.08); gi.ZIndex = 3; gi.Parent = b
+			UI.label(b, "R$ " .. t[2], UDim2.fromScale(0.9, 0.34), UDim2.fromScale(0.05, 0.6), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.4).ZIndex = 3
+		end
 		b.Activated:Connect(function()
 			local asetD = ReplicatedStorage:FindFirstChild("AsetSkill") and ReplicatedStorage.AsetSkill:FindFirstChild("Donasi")
 			local sv = asetD and asetD:FindFirstChild(t[1])
@@ -6250,6 +6363,7 @@ do
 			if INV.open then INV.open = false; animModal(INV.root, false) end
 			if SHOP.gachaOpen and SHOP.openGacha then SHOP.openGacha(false) end
 			if SHOP.adminOpen and SHOP.setAdminOpen then SHOP.setAdminOpen(false) end
+			if SHOP.inviteOpen and SHOP.openInvite then SHOP.openInvite(false) end
 		end
 		SHOP.donateOpen = on
 		animModal(dg, on)
@@ -6316,6 +6430,7 @@ do
 			if INV.open then INV.open = false; animModal(INV.root, false) end
 			if SHOP.gachaOpen and SHOP.openGacha then SHOP.openGacha(false) end
 			if SHOP.donateOpen and SHOP.openDonate then SHOP.openDonate(false) end
+			if SHOP.inviteOpen and SHOP.openInvite then SHOP.openInvite(false) end
 		end
 		SHOP.adminOpen = on
 		animModal(ag, on)
@@ -6326,8 +6441,94 @@ do
 	if UI.adminBtn then
 		UI.adminBtn.Activated:Connect(function() SHOP.setAdminOpen(not SHOP.adminOpen) end)
 	end
+
+	-- MODAL UNDANG TEMAN MABAR (SocialService:PromptGameInvite + LatarUndang)
+	local igf = Instance.new("Frame"); igf.Size = UDim2.fromScale(0.72, 0.58); igf.AnchorPoint = Vector2.new(0.5, 0.5); igf.Position = UDim2.fromScale(0.5, 0.5)
+	igf.BackgroundColor3 = Color3.fromRGB(14, 18, 32); igf.Visible = false; igf.Parent = UI.shopGui
+	UI.corner(igf, 16); UI.stroke(igf, 2.5, Color3.fromRGB(85, 240, 165))
+	local iar = Instance.new("UIAspectRatioConstraint"); iar.AspectRatio = 1.6; iar.Parent = igf
+	local isz = Instance.new("UISizeConstraint"); isz.MaxSize = Vector2.new(580, 365); isz.Parent = igf
+	local invBgTex = AS.general("UI", "LatarUndang") or AS.generalThumb("UI", "LatarUndang")
+	if invBgTex then
+		local ibg = Instance.new("ImageLabel"); ibg.BackgroundTransparency = 1; ibg.Image = invBgTex; ibg.ScaleType = Enum.ScaleType.Crop
+		ibg.ImageTransparency = 0.45; ibg.Size = UDim2.fromScale(1, 1); ibg.ZIndex = 0; ibg.Parent = igf
+		UI.corner(ibg, 16)
+	end
+	local ih = Instance.new("Frame"); ih.Size = UDim2.fromScale(1, 0.17); ih.BackgroundColor3 = Color3.fromRGB(26, 118, 72); ih.Parent = igf
+	UI.corner(ih, 16)
+	local ihGrad = Instance.new("UIGradient"); ihGrad.Color = ColorSequence.new(Color3.fromRGB(30, 145, 88), Color3.fromRGB(20, 92, 130)); ihGrad.Parent = ih
+	UI.addShimmer(ih, Color3.fromRGB(200, 255, 225), 0.95, 3.2, 0.72, 2, 16)
+	local ihTitle = UI.label(ih, "👥 UNDANG TEMAN MABAR", UDim2.fromScale(0.78, 0.72), UDim2.fromScale(0.04, 0.14), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 1.8)
+	ihTitle.TextXAlignment = Enum.TextXAlignment.Left; ihTitle.ZIndex = 3
+	local iClose = Instance.new("TextButton"); iClose.Size = UDim2.fromScale(0.1, 0.72); iClose.Position = UDim2.fromScale(0.88, 0.14); iClose.ZIndex = 3
+	iClose.BackgroundColor3 = Color3.fromRGB(36, 30, 56); iClose.Text = "✖"; iClose.TextScaled = true; iClose.Font = Enum.Font.GothamBlack; iClose.TextColor3 = Color3.new(1, 1, 1); iClose.Parent = ih
+	UI.corner(iClose, 10); UI.stroke(iClose, 2, Color3.fromRGB(255, 110, 130))
+	UI.attachHover(iClose, 1.07, 0.92)
+	local iDesc = UI.label(igf, "Ajak teman Roblox kamu masuk ke server ini untuk berduel &amp; Adu Power bareng!", UDim2.fromScale(0.9, 0.2), UDim2.fromScale(0.05, 0.24), Color3.fromRGB(220, 245, 235), Enum.Font.GothamBold, nil, 1.2)
+	iDesc.TextWrapped = true; iDesc.ZIndex = 2
+	local iStatus = UI.label(igf, "", UDim2.fromScale(0.9, 0.12), UDim2.fromScale(0.05, 0.46), Color3.fromRGB(255, 230, 130), Enum.Font.GothamMedium, nil, 1)
+	iStatus.TextWrapped = true; iStatus.ZIndex = 2
+	local iSend = Instance.new("TextButton"); iSend.Size = UDim2.fromScale(0.72, 0.24); iSend.AnchorPoint = Vector2.new(0.5, 0); iSend.Position = UDim2.fromScale(0.5, 0.64)
+	iSend.BackgroundColor3 = Color3.fromRGB(36, 165, 98); iSend.Text = "👥 UNDANG TEMAN SEKARANG"; iSend.TextScaled = true; iSend.Font = Enum.Font.GothamBlack; iSend.TextColor3 = Color3.new(1, 1, 1); iSend.ZIndex = 3; iSend.Parent = igf
+	UI.corner(iSend, 14); UI.stroke(iSend, 2.4, Color3.fromRGB(130, 255, 185))
+	UI.addShimmer(iSend, Color3.fromRGB(210, 255, 225), 0.72, 2.4, 0.62, 4, 14)
+	UI.attachHover(iSend, 1.04, 0.94)
+	local istc = Instance.new("UITextSizeConstraint"); istc.MaxTextSize = 22; istc.Parent = iSend
+	function SHOP.openInvite(on)
+		if on then
+			if SHOP.open then SHOP.open = false; animModal(SHOP.root, false) end
+			if INV.open then INV.open = false; animModal(INV.root, false) end
+			if SHOP.gachaOpen and SHOP.openGacha then SHOP.openGacha(false) end
+			if SHOP.donateOpen and SHOP.openDonate then SHOP.openDonate(false) end
+			if SHOP.adminOpen and SHOP.setAdminOpen then SHOP.setAdminOpen(false) end
+			iStatus.Text = ""
+		end
+		SHOP.inviteOpen = on
+		animModal(igf, on)
+		syncModalChrome()
+	end
+	iClose.Activated:Connect(function() SND.play("step2", nil, 0.28, 1.2); SHOP.openInvite(false) end)
+	iSend.Activated:Connect(function()
+		SND.play("step2", nil, 0.3, 1.5)
+		local canOk, canInvite = pcall(function() return SocialService:CanSendGameInviteAsync(LP) end)
+		if canOk and canInvite then
+			local okPrompt, err = pcall(function() SocialService:PromptGameInvite(LP) end)
+			if okPrompt then
+				iStatus.TextColor3 = Color3.fromRGB(145, 255, 195)
+				iStatus.Text = "Jendela undangan Roblox dibuka! Pilih teman yang ingin diajak."
+			else
+				iStatus.TextColor3 = Color3.fromRGB(255, 185, 115)
+				iStatus.Text = "Gagal membuka undangan: " .. tostring(err)
+			end
+		else
+			local okDirect = pcall(function() SocialService:PromptGameInvite(LP) end)
+			if not okDirect then
+				iStatus.TextColor3 = Color3.fromRGB(255, 215, 125)
+				iStatus.Text = "Undangan teman aktif setelah map di-publish di Roblox!"
+			end
+		end
+	end)
+	pcall(function()
+		SocialService.GameInvitePromptClosed:Connect(function(plr, recipientIds)
+			if plr == LP then
+				local n = type(recipientIds) == "table" and #recipientIds or 0
+				if n &gt; 0 then
+					iStatus.TextColor3 = Color3.fromRGB(145, 255, 195)
+					iStatus.Text = "Berhasil mengundang " .. n .. " teman!"
+					UI.feedLine("Undangan terkirim ke " .. n .. " teman!", Color3.fromRGB(145, 255, 195))
+				end
+			end
+		end)
+	end)
+	if UI.inviteBtn then
+		UI.inviteBtn.Activated:Connect(function()
+			if (LP:GetAttribute("AP_State") or "lobby") ~= "lobby" then SND.play("hit", nil, 0.3, 0.6); UI.showBanner("Undang teman hanya di lobby", Color3.fromRGB(255, 190, 190), nil, 1) return end
+			SND.play("step2", nil, 0.3, 1.5)
+			SHOP.openInvite(not SHOP.inviteOpen)
+		end)
+	end
 end
-local ME = {busyUntil = 0, jumpHoldUntil = 0, boardFocus = false, busyMove = "", running = false, blocking = false, lastStep = 0}
+-- ME sudah dideklarasikan di atas (anti lexical nil)
 
 MOVEFX.m1 = function(ch, plr, p)
 	local style = p.style or "fist"
@@ -6865,6 +7066,8 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 		FX.comic(pos + Vector3.new(0, 1, 0), txt, blocked and 0.6 or math.min(2, power * 0.7), blocked and Color3.fromRGB(190, 220, 255) or (sk and sk.color) or nil)
 		FX.sparks(pos, blocked and 6 or math.floor(6 + power * 5), blocked and Color3.fromRGB(180, 220, 255) or (sk and sk.color2) or Color3.fromRGB(255, 220, 80), 5 + power * 3)
 		if not blocked then
+			local ultBoom = (sk and sk.kind == "ult") and AS.general("Ulti", "LedakanUlti")
+			if ultBoom then FX.flipId(ultBoom, pos, 10 + power * 2.5) end
 			if not (sk and FX.skillTex(sk, pos, 5 + power * 2.5)) and not FX.flip("impact", pos, 5 + power * 2.5) then
 				FX.vring(pos, p.dir or Vector3.new(0, 0, 1), 0.6, 2.8 + power * 1.8, Color3.new(1, 1, 1), 0.22)
 			end
@@ -6925,6 +7128,8 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 			local a = i / 10 * math.pi * 2
 			FX.dust(pos + Vector3.new(math.cos(a) * 4, 0.5, math.sin(a) * 4), 1, 0.5, 3)
 		end
+		local ultBoom = sk.kind == "ult" and AS.general("Ulti", "LedakanUlti")
+		if ultBoom then FX.flipId(ultBoom, pos + Vector3.new(0, 2.5, 0), rad * 1.4) end
 		FX.skillTex(sk, pos + Vector3.new(0, 2, 0), rad)
 		CAM.shakeAt(pos, 1.4, 90)
 		local ch = charOf(p.who)
@@ -6937,6 +7142,8 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 		PROJ[key] = nil
 		if sk then
 			FX.burst(p.pos, p.boom and p.boom * 0.7 or 3, sk.color, sk.color2, p.boom and 2 or 1)
+			local ultBoom = sk.kind == "ult" and AS.general("Ulti", "LedakanUlti")
+			if ultBoom then FX.flipId(ultBoom, p.pos, (p.boom or 6) * 2.0) end
 			FX.skillTex(sk, p.pos, (p.boom or 4) * 1.4)
 			if p.boom then SND.skill(sk, "hit", p.pos, 1); CAM.shakeAt(p.pos, p.boom &gt; 12 and 1.6 or 0.8, 90) end
 		end
@@ -6967,6 +7174,17 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 		local cf = CFrame.lookAt(mid, mid + dir) * CFrame.Angles(0, math.rad(90), 0)
 		local core = FX.part(Vector3.new(len, 0.2, 0.2), cf, Color3.new(1, 1, 1), {shape = Enum.PartType.Cylinder, life = 0.8})
 		local outer = FX.part(Vector3.new(len, 0.4, 0.4), cf, sk.color2, {shape = Enum.PartType.Cylinder, trans = 0.45, life = 0.8})
+		local beamTex = AS.general("Ulti", "BeamCore")
+		if beamTex then
+			local bStart = FX.part(Vector3.new(0.1, 0.1, 0.1), CFrame.new(start), sk.color, {trans = 1, life = 0.85})
+			local bEnd = FX.part(Vector3.new(0.1, 0.1, 0.1), CFrame.new(start + dir * len), sk.color, {trans = 1, life = 0.85})
+			local a0 = Instance.new("Attachment"); a0.Parent = bStart
+			local a1 = Instance.new("Attachment"); a1.Parent = bEnd
+			local bm = Instance.new("Beam"); bm.Attachment0 = a0; bm.Attachment1 = a1
+			bm.Texture = beamTex; bm.TextureMode = Enum.TextureMode.Wrap; bm.TextureLength = 8; bm.TextureSpeed = 4.5
+			bm.Width0 = 6.2; bm.Width1 = 6.2; bm.LightEmission = 1; bm.FaceCamera = true
+			bm.Color = ColorSequence.new(Color3.new(1, 1, 1), sk.color2); bm.Parent = bStart
+		end
 		tween(core, 0.08, {Size = Vector3.new(len, 2.4, 2.4)})
 		tween(outer, 0.1, {Size = Vector3.new(len, 5.5, 5.5)})
 		task.delay(0.5, function()
@@ -6976,6 +7194,8 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 		FX.vring(start, dir, 1, 7, Color3.new(1, 1, 1), 0.3)
 		task.delay(0.35, function()
 			local endp = start + dir * len
+			local ultBoom = AS.general("Ulti", "LedakanUlti")
+			if ultBoom then FX.flipId(ultBoom, endp, 16) end
 			FX.burst(endp, 8, sk.color, sk.color2, 3)
 			SND.play("explode", endp, 1)
 		end)
@@ -7056,9 +7276,18 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 			end
 			local ribbon = FX.part(Vector3.new(0.4, 0.4, (p.to - p.from).Magnitude), CFrame.lookAt((p.from + p.to) / 2, p.to), sk.color, {life = 0.6})
 			tween(ribbon, 0.5, {Size = Vector3.new(0.05, 3, (p.to - p.from).Magnitude), Transparency = 1})
+			local galTex = AS.general("Ulti", "TebasanGalaksi")
+			local ultBoom = AS.general("Ulti", "LedakanUlti")
 			for _, key in ipairs(p.targets or {}) do
 				local r = rootOf(charOf(key))
 				if r then
+					if galTex then
+						local disc = FX.part(Vector3.new(14, 0.2, 14), CFrame.new(r.Position + Vector3.new(0, 0.5, 0)) * CFrame.Angles(RNG:NextNumber(-0.35, 0.35), 0, RNG:NextNumber(-0.35, 0.35)), sk.color, {trans = 1, life = 1.45})
+						for _, f in ipairs({Enum.NormalId.Top, Enum.NormalId.Bottom}) do
+							local dc = Instance.new("Decal"); dc.Face = f; dc.Texture = galTex; dc.Transparency = 0.08; dc.Parent = disc
+						end
+						tween(disc, 1.25, {CFrame = disc.CFrame * CFrame.Angles(0, math.rad(540), 0), Size = Vector3.new(18, 0.2, 18)})
+					end
 					for j = 1, 6 do
 						task.delay(0.1 + j * 0.09, function()
 							local rr = rootOf(charOf(key)); if not rr then return end
@@ -7069,7 +7298,10 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 					end
 					task.delay(1.3, function()
 						local rr = rootOf(charOf(key))
-						if rr then FX.burst(rr.Position, 7, sk.color, sk.color2, 3) end
+						if rr then
+							if ultBoom then FX.flipId(ultBoom, rr.Position, 16) end
+							FX.burst(rr.Position, 7, sk.color, sk.color2, 3)
+						end
 					end)
 				end
 			end
@@ -7089,7 +7321,12 @@ FXRE.OnClientEvent:Connect(function(kind, p)
 					FX.chain(function() return skyPt end, function() local r = rootOf(tch); return r and r.Position end, 1.2, sk.color2)
 				end
 			end
-			task.delay(0.8, function() FX.burst(p.pos + Vector3.new(0, 3, 0), p.radius * 0.6, sk.color, sk.color2, 3); CAM.shakeAt(p.pos, 1.2, 100); SND.play("explode", p.pos, 1) end)
+			task.delay(0.8, function()
+				local ultBoom = AS.general("Ulti", "LedakanUlti")
+				if ultBoom then FX.flipId(ultBoom, p.pos + Vector3.new(0, 3, 0), p.radius * 1.4) end
+				FX.burst(p.pos + Vector3.new(0, 3, 0), p.radius * 0.6, sk.color, sk.color2, 3)
+				CAM.shakeAt(p.pos, 1.2, 100); SND.play("explode", p.pos, 1)
+			end)
 		end
 	elseif kind == "thunder" then
 		local sk = S.BY_ID[p.id or ""]
@@ -7349,17 +7586,19 @@ UIRE.OnClientEvent:Connect(function(kind, p)
 		local isFFA = tostring(p.team or ""):sub(1, 4) == "FFA_"
 		local mine = LP:GetAttribute("AP_Team") == p.team
 		local titleTxt = isFFA and (mine and "KAMU JUARA FFA!" or "PERTARUNGAN SELESAI!") or ("TIM " .. tm.name .. " MENANG!")
-		CLUI.gui.Enabled = false
+		if CLUI.setOpen then CLUI.setOpen(false) elseif CLUI.gui then CLUI.gui.Enabled = false end
 		UI.touchGui.Enabled = IS_TOUCH
 		UI.showBanner(titleTxt, tm.color, (mine and "GG! Kamu menang 🎉" or "Coba lagi ya!") .. "  +" .. (p.coins or 0) .. " 🪙", 5.5)
 		SND.play(mine and "cutin" or "explode", nil, 0.55, mine and 1.15 or 1.3)
 	elseif kind == "lobby" then
-		if ME.faceoff then ME.faceoff = nil; setControls(true) end
-		CLUI.gui.Enabled = false
+		ME.faceoff = nil; ME.busyUntil = 0; ME.busyMove = ""; ME.blocking = false; ME.running = false
+		CAM.cineFn = nil; CAM.introFn = nil
+		setControls(true)
+		if LP.Character then A.resetChar(LP.Character, LP) end
+		if CLUI.setOpen then CLUI.setOpen(false) elseif CLUI.gui then CLUI.gui.Enabled = false end
 		UI.touchGui.Enabled = IS_TOUCH
 		UI.hideRoster()
-		UI.lobbyTop.Visible = true
-		CAM.introFn = nil
+		UI.lobbyTop.Visible = not IS_TOUCH
 		SND.setMusic("lobbyMusic")
 	elseif kind == "openshop" then
 		SHOP.setOpen(true)
@@ -7518,20 +7757,7 @@ for id, b in pairs(UI.buttons) do
 		b.btn.Activated:Connect(function() doAction(id) end)
 	end
 end
--- Tombol PERINGKAT &amp; Klik PapanJuara untuk mengarahkan kamera ke peringkat
-local function setBoardFocus(on)
-	ME.boardFocus = on and myState() == "lobby"
-	if UI.setCloseRankVisible then UI.setCloseRankVisible(ME.boardFocus) end
-end
-if UI.rankBtn then UI.rankBtn.Activated:Connect(function() setBoardFocus(not ME.boardFocus) end) end
-if UI.closeRankBtn then UI.closeRankBtn.Activated:Connect(function() setBoardFocus(false) end) end
-task.spawn(function()
-	local lobby = workspace:WaitForChild("APLobby", 15)
-	local lb = lobby and lobby:WaitForChild("Leaderboard", 15)
-	local board = lb and lb:WaitForChild("PapanJuara", 15)
-	local cd = board and board:FindFirstChild("BoardClick")
-	if cd then cd.MouseClick:Connect(function() setBoardFocus(true) end) end
-end)
+-- PapanJuara: kamera fokus otomatis saat pemain mendekati papan peringkat
 
 -- ==================================================================
 -- ANIMASI GERAK BUATAN SENDIRI (idle, jalan gaya, lari anime, lompat,
@@ -7542,6 +7768,14 @@ local function hookCharReset(plr)
 	local function onSpawn(ch)
 		LOCO[ch] = nil; TRAILS[ch] = nil
 		A.resetChar(ch, plr)
+		if plr == LP then
+			local hum = ch:FindFirstChildOfClass("Humanoid") or ch:WaitForChild("Humanoid", 5)
+			if hum then
+				hum.Died:Connect(function()
+					ME.busyUntil = 0; ME.busyMove = ""; ME.blocking = false; ME.running = false; ME.faceoff = nil
+				end)
+			end
+		end
 	end
 	plr.CharacterAdded:Connect(onSpawn)
 	if plr.Character then task.defer(onSpawn, plr.Character) end
@@ -7552,7 +7786,7 @@ LP:GetAttributeChangedSignal("AP_State"):Connect(function()
 	local ch = LP.Character
 	if ch then LOCO[ch] = nil; A.resetChar(ch, LP) end
 end)
-local DUMMYBASE = setmetatable({}, {__mode = "k"})
+-- DUMMYBASE sudah dideklarasikan di atas (anti lexical nil)
 local function weaponOf(plr)
 	return plr and plr:GetAttribute("AP_Weapon") or "tinju"
 end
@@ -7726,6 +7960,8 @@ RunService.Stepped:Connect(function(_, dt)
 		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 		local root = rootOf(ch)
 		if ch and hum and root and getRig(ch).ok then
+			local animObj = hum:FindFirstChildOfClass("Animator")
+			if animObj and not animObj:GetAttribute("APHooked") then killRobloxAnimator(hum) end
 			local L = LOCO[ch]
 			if not L then
 				L = {cur = {}, ph = 0, seed = RNG:NextNumber(0, 6), grounded = true, minVy = 0}
@@ -7779,11 +8015,19 @@ RunService.Stepped:Connect(function(_, dt)
 				alpha = 1 - math.exp(-dt * 16)
 				maybeFidget(ch, plr, L)
 			end
-			-- sudut putar (salto/putaran 360) diambil jalur terpendek supaya tidak berputar balik
+			-- sudut putar (salto/putaran 360) diambil jalur terpendek + anti-NaN/infinite loop
 			for _, f in ipairs({"yaw", "lean"}) do
 				local tv = target[f] or 0
-				while L.cur[f] - tv &gt; math.pi do L.cur[f] -= 2 * math.pi end
-				while L.cur[f] - tv &lt; -math.pi do L.cur[f] += 2 * math.pi end
+				local cv = L.cur[f] or 0
+				if cv ~= cv then cv = 0 end
+				if tv == tv then
+					for _ = 1, 8 do
+						if cv - tv &gt; math.pi then cv -= 2 * math.pi
+						elseif cv - tv &lt; -math.pi then cv += 2 * math.pi
+						else break end
+					end
+				end
+				L.cur[f] = cv
 			end
 			for _, f in ipairs(A.FIELDS) do
 				local cv = L.cur[f]
@@ -7917,6 +8161,7 @@ RunService.Heartbeat:Connect(function()
 	elseif (LP:GetAttribute("AP_RootUntil") or 0) &gt; t then speed = 0; canJump = false; autoRot = false
 	elseif (LP:GetAttribute("AP_Stun") or 0) &gt; t then speed = 2.5; canJump = false
 	elseif ME.busyUntil &gt; t then
+		if ME.busyUntil - t &gt; 10 then ME.busyUntil = 0 end
 		local bm = ME.busyMove
 		if bm == "m1" then speed = 8
 		elseif bm == "proj" or bm == "buff" or bm == "aoe" then speed = 6
@@ -7945,7 +8190,7 @@ RunService.Heartbeat:Connect(function()
 		end
 	end
 	if ME.blocking and ((LP:GetAttribute("AP_Stun") or 0) &gt; t) then setBlock(false) end
-	-- papan juara: kamera mengarah halus saat mendekat ATAU saat diklik / tombol PERINGKAT
+	-- papan juara: kamera mengarah halus HANYA saat pemain mendekati papan peringkat
 	CAM.boardTarget = nil
 	if myState() == "lobby" and not anyModalOpen() and not CAM.gachaTarget then
 		local lobby = workspace:FindFirstChild("APLobby")
@@ -7954,13 +8199,10 @@ RunService.Heartbeat:Connect(function()
 		if board then
 			local front = board.Position + board.CFrame.LookVector * 12
 			local d = Vector3.new(root.Position.X - front.X, 0, root.Position.Z - front.Z).Magnitude
-			if ME.boardFocus or (d &lt; 11 and math.abs(root.Position.Y - board.Position.Y) &lt; 20) then
+			if d &lt; 11 and math.abs(root.Position.Y - board.Position.Y) &lt; 20 then
 				CAM.boardTarget = CFrame.lookAt(board.Position + board.CFrame.LookVector * 36 + Vector3.new(0, 1.5, 0), board.Position - Vector3.new(0, 1.5, 0))
 			end
 		end
-	elseif ME.boardFocus and myState() ~= "lobby" then
-		ME.boardFocus = false
-		if UI.setCloseRankVisible then UI.setCloseRankVisible(false) end
 	end
 	local inLobby = myState() == "lobby"
 	if not inLobby and anyModalOpen() then
@@ -7969,13 +8211,14 @@ RunService.Heartbeat:Connect(function()
 		if SHOP.gachaOpen and SHOP.openGacha then SHOP.openGacha(false) end
 		if SHOP.donateOpen and SHOP.openDonate then SHOP.openDonate(false) end
 		if SHOP.adminOpen and SHOP.setAdminOpen then SHOP.setAdminOpen(false) end
+		if SHOP.inviteOpen and SHOP.openInvite then SHOP.openInvite(false) end
 	end
 	local topSingleRow = not UI.topLay or UI.topLay.AbsoluteContentSize.Y &lt;= 40
-	if UI.rankBtn then UI.rankBtn.Visible = inLobby end
+	if UI.inviteBtn then UI.inviteBtn.Visible = inLobby end
 	if UI.invBtn then UI.invBtn.Visible = inLobby end
 	if UI.gachaBtn then UI.gachaBtn.Visible = inLobby end
 	if UI.shopBtn then UI.shopBtn.Visible = inLobby end
-	if UI.lobbyTop then UI.lobbyTop.Visible = inLobby and not IS_TOUCH and topSingleRow and not ME.boardFocus and not anyModalOpen() and not CAM.gachaTarget and (LP:GetAttribute("AP_Queue") == nil) end
+	if UI.lobbyTop then UI.lobbyTop.Visible = inLobby and not IS_TOUCH and topSingleRow and not anyModalOpen() and not CAM.gachaTarget and (LP:GetAttribute("AP_Queue") == nil) end
 end)
 
 -- HUD
@@ -8401,7 +8644,7 @@ local function slowGrade(dur)
 end
 
 -- ---------- ADU KEKUATAN: UI ----------
-local CLUI = {}
+-- CLUI sudah dideklarasikan di atas (anti lexical nil)
 do
 	local g = Instance.new("ScreenGui")
 	g.Name = "APClash"; g.ResetOnSpawn = false; g.IgnoreGuiInset = true; g.DisplayOrder = 12; g.Enabled = false
@@ -8430,6 +8673,12 @@ do
 	btn.BackgroundColor3 = Color3.fromRGB(255, 195, 45); btn.Parent = panel
 	UI.corner(btn, 22); UI.stroke(btn, 3.5, Color3.fromRGB(255, 245, 160))
 	UI.addShimmer(btn, Color3.new(1, 1, 1), 0.55, 1.3, 0.5, 2, 22)
+	local aduTex = AS.general("UI", "TombolAdu")
+	if aduTex then
+		local ai = Instance.new("ImageLabel"); ai.BackgroundTransparency = 1; ai.Image = aduTex; ai.ScaleType = Enum.ScaleType.Stretch
+		ai.ImageTransparency = 0.15; ai.Size = UDim2.fromScale(1, 1); ai.ZIndex = 1; ai.Parent = btn
+		UI.corner(ai, 22)
+	end
 	CLUI.btnTxt = UI.label(btn, IS_TOUCH and "TAP TERUS!" or "KLIK / SPASI TERUS!", UDim2.new(1, -20, 0.6, 0), UDim2.new(0, 10, 0.2, 0), Color3.new(1, 1, 1), Enum.Font.GothamBlack, nil, 2.5)
 	CLUI.btnTxt.ZIndex = 3
 	local bsc = Instance.new("UIScale"); bsc.Parent = btn
@@ -8767,8 +9016,15 @@ do
 		folder:SetAttribute("AuraId", auraId)
 		folder.Parent = root
 
+		local texSlot = "PartikelAura"
+		if a.special == "blackhole" then texSlot = "PartikelBlackHole"
+		elseif auraId == "aura_api" and gachaTex("AuraApi", "") ~= "" then texSlot = "AuraApi"
+		elseif auraId == "aura_listrik" and gachaTex("AuraListrik", "") ~= "" then texSlot = "AuraListrik"
+		elseif auraId == "aura_es" and gachaTex("AuraEs", "") ~= "" then texSlot = "AuraEs"
+		elseif auraId == "aura_galaksi" and gachaTex("AuraGalaksi", "") ~= "" then texSlot = "AuraGalaksi"
+		end
 		local pe = Instance.new("ParticleEmitter")
-		pe.Texture = gachaTex(a.special == "blackhole" and "PartikelBlackHole" or "PartikelAura", "rbxassetid://123348108171423")
+		pe.Texture = gachaTex(texSlot, gachaTex("PartikelAura", "rbxassetid://123348108171423"))
 		pe.Color = ColorSequence.new(a.c1, a.c2)
 		pe.LightEmission = 1
 		pe.Brightness = 2.4
@@ -8841,11 +9097,19 @@ do
 				mkAuraPart(folder, "FX" .. i, Enum.PartType.Ball, Vector3.new(sz, sz, sz), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0, true, (i % 2 == 1) and a.c1 or a.c2, isPlanet and 0.65 or 0.4)
 			end
 		elseif auraId == "aura_naga" then
-			pe.Rate = 30; pe.Speed = NumberRange.new(4, 9); pe.Acceleration = Vector3.new(0, 10, 0); pe.SpreadAngle = Vector2.new(45, 45)
-			pl.Color = a.c1; pl.Brightness = 2.4; pl.Range = 17
+			pe.Rate = 36; pe.Speed = NumberRange.new(5, 11); pe.Acceleration = Vector3.new(0, 12, 0); pe.SpreadAngle = Vector2.new(55, 55)
+			pl.Color = a.c1; pl.Brightness = 2.8; pl.Range = 22
 			for i = 1, 6 do
-				local segSz = 0.62 - (i - 1) * 0.06
-				mkAuraPart(folder, "FX" .. i, i == 1 and Enum.PartType.Ball or Enum.PartType.Block, Vector3.new(segSz, segSz * 0.85, segSz * 1.35), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0.05, i == 1 or i == 6, a.c1, 0.55)
+				local segSz = 0.78 - (i - 1) * 0.07
+				mkAuraPart(folder, "FX" .. i, i == 1 and Enum.PartType.Ball or Enum.PartType.Block, Vector3.new(segSz, segSz * 0.88, segSz * 1.45), (i % 2 == 1) and a.c1 or a.c2, Enum.Material.Neon, 0.04, i == 1 or i == 6, a.c1, 0.68)
+			end
+			local dragonTex = gachaTex("AuraNaga", "")
+			if dragonTex ~= "" then
+				local dCore = mkAuraPart(folder, "DragonSpirit", Enum.PartType.Ball, Vector3.new(0.4, 0.4, 0.4), a.c1, Enum.Material.Neon, 1, false)
+				local bb = Instance.new("BillboardGui"); bb.Name = "DragonBB"; bb.Size = UDim2.fromScale(13.5, 13.5)
+				bb.LightInfluence = 0; bb.AlwaysOnTop = false; bb.Adornee = dCore; bb.Parent = dCore
+				local img = Instance.new("ImageLabel"); img.Name = "DragonImg"; img.Size = UDim2.fromScale(1, 1)
+				img.BackgroundTransparency = 1; img.Image = dragonTex; img.ImageTransparency = 0.08; img.Parent = bb
 			end
 		elseif a.special == "blackhole" then
 			pe.Rate = 30; pe.Speed = NumberRange.new(1, 3.2)
@@ -8976,14 +9240,26 @@ do
 							end
 						end
 					elseif auraId == "aura_naga" then
+						local dCore = fx:FindFirstChild("DragonSpirit")
+						if dCore then
+							local bobY = 2.6 + math.sin(tNow * 2.2) * 0.65
+							dCore.CFrame = CFrame.new((root.CFrame * CFrame.new(0, bobY, 2.8)).Position)
+							local bb = dCore:FindFirstChild("DragonBB")
+							local dImg = bb and bb:FindFirstChild("DragonImg")
+							if bb then
+								local pulse = 13.0 + math.sin(tNow * 3.1) * 1.1
+								bb.Size = UDim2.fromScale(pulse, pulse)
+							end
+							if dImg then dImg.Rotation = math.sin(tNow * 1.6) * 8 end
+						end
 						for i = 1, 6 do
 							local p = fx:FindFirstChild("FX" .. i)
 							if p then
 								local phase = tNow * 4.6 - (i - 1) * 0.42
-								local rad = 2.6 + math.sin(phase * 0.6) * 0.35
-								local pos = basePos + Vector3.new(math.cos(phase) * rad, math.sin(phase * 0.75) * 1.85 + 0.3, math.sin(phase) * rad)
+								local rad = 3.0 + math.sin(phase * 0.6) * 0.45
+								local pos = basePos + Vector3.new(math.cos(phase) * rad, math.sin(phase * 0.75) * 2.0 + 0.4, math.sin(phase) * rad)
 								local nextPhase = phase + 0.15
-								local nextPos = basePos + Vector3.new(math.cos(nextPhase) * rad, math.sin(nextPhase * 0.75) * 1.85 + 0.3, math.sin(nextPhase) * rad)
+								local nextPos = basePos + Vector3.new(math.cos(nextPhase) * rad, math.sin(nextPhase * 0.75) * 2.0 + 0.4, math.sin(nextPhase) * rad)
 								p.CFrame = CFrame.lookAt(pos, nextPos)
 							end
 						end
